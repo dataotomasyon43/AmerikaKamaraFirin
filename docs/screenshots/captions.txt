@@ -1,0 +1,3 @@
+01-ana-ekran.png | Fırın operatör ekranı: kapı ve klepe kontrolü, bölge sıcaklıkları, canlı sıcaklık trendi ve reçete takibi
+02-receteler.png | Reçete ekranı: adım adım sıcaklık, süre ve baca açıklığı profilleri
+03-alarmlar.png | Alarm ekranı: aktif alarmların listesi ve alarm temizleme

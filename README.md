@@ -35,6 +35,14 @@ Bu proje, endüstriyel fırın kontrolü için hazırlanmış bir C# WPF masaüs
 
 > Kesin PLC adresleri, sıcaklık kontrol stratejisi ve güvenlik interlock'ları için kaynak kod ile PLC projesi birlikte incelenmelidir. README, tek başına makinenin güvenlik fonksiyonlarının doğrulandığı anlamına gelmez.
 
+## Ekran görüntüleri
+
+Görüntüler PLC'ye bağlanmadan, uydurma demo değerlerle üretilmiştir (`tools\screenshots.ps1`).
+
+![Ana ekran](docs/screenshots/01-ana-ekran.png)
+![Reçeteler](docs/screenshots/02-receteler.png)
+![Alarmlar](docs/screenshots/03-alarmlar.png)
+
 ## Derleme
 
 1. Windows üzerinde .NET 8 SDK kurun.
