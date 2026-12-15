@@ -1,0 +1,360 @@
+<Page
+    x:Class="AmerikaKamaraFirin.View.Modern.ModernMainPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:resx="clr-namespace:AmerikaKamaraFirin"
+    Title="ModernMainPage"
+    d:DesignHeight="626"
+    d:DesignWidth="1024"
+    FontFamily="Segoe UI"
+    Loaded="Page_Loaded"
+    mc:Ignorable="d">
+
+    <Page.Resources>
+        <ResourceDictionary>
+            <!--
+                Frame içindeki sayfa pencerenin kaynaklarını görmez (Frame kaynak aramasını Application'a atlatır).
+                Bu yüzden: [0] = renk teması (ModernMainWindow gezinmede ve tema değişiminde bunu değiştirir), [1] = stiller.
+            -->
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Temalar/Koyu.xaml" />
+                <ResourceDictionary Source="Temalar/Stiller.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+
+            <resx:ToplamSureConverter x:Key="ToplamSure" />
+
+            <Style x:Key="KapiButonStyle" BasedOn="{StaticResource CommandButtonStyle}" TargetType="{x:Type Button}">
+                <Setter Property="FontSize" Value="14" />
+                <Setter Property="Foreground" Value="{DynamicResource OkColor}" />
+            </Style>
+
+            <Style x:Key="KapiYaziStyle" TargetType="{x:Type TextBlock}">
+                <Setter Property="Margin" Value="0,6,0,0" />
+                <Setter Property="HorizontalAlignment" Value="Center" />
+                <Setter Property="FontSize" Value="14" />
+                <Setter Property="FontWeight" Value="Bold" />
+            </Style>
+
+            <Style x:Key="KlepeKutuStyle" BasedOn="{StaticResource CommandButtonStyle}" TargetType="{x:Type Button}">
+                <Setter Property="Width" Value="96" />
+                <Setter Property="Height" Value="50" />
+                <Setter Property="FontFamily" Value="Consolas" />
+                <Setter Property="FontSize" Value="24" />
+            </Style>
+
+            <!--  KAYDET: açıkken yeşil aktif görünüm, kilitliyken gri.  -->
+            <Style x:Key="KaydetButonStyle" BasedOn="{StaticResource CommandButtonStyle}" TargetType="{x:Type Button}">
+                <Setter Property="Foreground" Value="{DynamicResource OkColor}" />
+                <Setter Property="Tag" Value="Active" />
+                <Style.Triggers>
+                    <Trigger Property="IsEnabled" Value="False">
+                        <Setter Property="Foreground" Value="{DynamicResource SecondaryText}" />
+                        <Setter Property="Tag" Value="{x:Null}" />
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+
+            <Style x:Key="SicaklikEtiketStyle" TargetType="{x:Type TextBlock}">
+                <Setter Property="FontSize" Value="14" />
+                <Setter Property="Foreground" Value="{DynamicResource SecondaryText}" />
+            </Style>
+
+            <Style x:Key="SicaklikDegerStyle" TargetType="{x:Type TextBlock}">
+                <Setter Property="FontFamily" Value="Consolas" />
+                <Setter Property="FontSize" Value="24" />
+                <Setter Property="FontWeight" Value="Bold" />
+                <Setter Property="Text" Value="0 °C" />
+            </Style>
+
+            <Style x:Key="EksenYaziStyle" TargetType="{x:Type TextBlock}">
+                <Setter Property="FontSize" Value="14" />
+                <Setter Property="Foreground" Value="{DynamicResource SecondaryText}" />
+            </Style>
+
+            <DataTemplate x:Key="ReceteSablon">
+                <TextBlock>
+                    <TextBlock.Text>
+                        <MultiBinding StringFormat="{}{0} ({1})">
+                            <Binding Path="Adi" />
+                            <Binding Converter="{StaticResource ToplamSure}" Path="Adimlar" />
+                        </MultiBinding>
+                    </TextBlock.Text>
+                </TextBlock>
+            </DataTemplate>
+
+            <Style x:Key="ReceteComboItem" BasedOn="{StaticResource ModernComboBoxItem}" TargetType="{x:Type ComboBoxItem}">
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type ComboBoxItem}">
+                            <Border x:Name="Row" Padding="16,0" Background="Transparent">
+                                <ContentPresenter HorizontalAlignment="Left" VerticalAlignment="Center" />
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsHighlighted" Value="True">
+                                    <Setter TargetName="Row" Property="Background" Value="{DynamicResource PanelBorder}" />
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <!--  Reçete listesi: seçili öğe şablonla yazılır, uzun liste kaydırılır.  -->
+            <Style x:Key="ReceteComboBox" TargetType="{x:Type ComboBox}">
+                <Setter Property="Foreground" Value="{DynamicResource PrimaryText}" />
+                <Setter Property="FontSize" Value="18" />
+                <Setter Property="FontWeight" Value="Bold" />
+                <Setter Property="Cursor" Value="Hand" />
+                <Setter Property="ItemContainerStyle" Value="{StaticResource ReceteComboItem}" />
+                <Setter Property="ItemTemplate" Value="{StaticResource ReceteSablon}" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type ComboBox}">
+                            <Grid x:Name="Kok">
+                                <ToggleButton ClickMode="Press" Focusable="False" IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}">
+                                    <ToggleButton.Template>
+                                        <ControlTemplate TargetType="{x:Type ToggleButton}">
+                                            <Border x:Name="Cerceve" Background="{DynamicResource CardBackground}" BorderBrush="{DynamicResource PanelBorder}" BorderThickness="1" CornerRadius="8" />
+                                        </ControlTemplate>
+                                    </ToggleButton.Template>
+                                </ToggleButton>
+                                <Border x:Name="Vurgu" BorderBrush="{DynamicResource AccentColor}" BorderThickness="1" CornerRadius="8" IsHitTestVisible="False" />
+                                <ContentPresenter Margin="16,0,40,0" HorizontalAlignment="Left" VerticalAlignment="Center" Content="{TemplateBinding SelectionBoxItem}" ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}" IsHitTestVisible="False" />
+                                <Path Margin="0,0,16,0" HorizontalAlignment="Right" VerticalAlignment="Center" Data="M0,0 L5,5 L10,0" IsHitTestVisible="False" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" />
+                                <Popup AllowsTransparency="True" Focusable="False" IsOpen="{TemplateBinding IsDropDownOpen}" Placement="Bottom">
+                                    <Border MinWidth="{TemplateBinding ActualWidth}" Background="{DynamicResource CardBackground}" BorderBrush="{DynamicResource PanelBorder}" BorderThickness="1" CornerRadius="8">
+                                        <ScrollViewer MaxHeight="336" PanningMode="VerticalOnly" VerticalScrollBarVisibility="Auto">
+                                            <StackPanel IsItemsHost="True" />
+                                        </ScrollViewer>
+                                    </Border>
+                                </Popup>
+                            </Grid>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsEnabled" Value="False">
+                                    <Setter TargetName="Vurgu" Property="Visibility" Value="Collapsed" />
+                                    <Setter Property="Foreground" Value="{DynamicResource SecondaryText}" />
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+        </ResourceDictionary>
+    </Page.Resources>
+
+    <Canvas Width="1024" Height="626">
+
+        <!--  ===== Üst bölüm (322 px), sabit konumlar =====  -->
+        <Image Canvas.Left="312" Canvas.Top="36" Width="400" Height="275" Source="/View/Modern/images/firin.png" Stretch="Fill" />
+        <Image x:Name="solkapi" Canvas.Left="162" Canvas.Top="12" Width="150" Height="300" Source="/View/Modern/images/solacikassa.png" Stretch="Fill" />
+        <Image x:Name="sagkapi" Canvas.Left="712" Canvas.Top="12" Width="150" Height="300" Source="/View/Modern/images/sagacikassa.png" Stretch="Fill" />
+
+        <Image Canvas.Left="355" Canvas.Top="66" Width="100" Height="45" Source="/View/Modern/images/solKlepe.png" Stretch="Fill">
+            <Image.RenderTransform>
+                <RotateTransform x:Name="SolKlepeRotate" Angle="0" CenterX="10" CenterY="10" />
+            </Image.RenderTransform>
+        </Image>
+        <Image Canvas.Left="571" Canvas.Top="66" Width="100" Height="45" Source="/View/Modern/images/sagKlepe.png" Stretch="Fill">
+            <Image.RenderTransform>
+                <RotateTransform x:Name="SagKlepeRotate" Angle="0" CenterX="90" CenterY="10" />
+            </Image.RenderTransform>
+        </Image>
+
+        <Grid Canvas.Left="322" Canvas.Top="71" Width="80" Height="40">
+            <Image Source="/View/Modern/images/klepeMerkez.png" Stretch="Fill" />
+            <TextBlock x:Name="lblDamper1" Margin="0,0,0,2" HorizontalAlignment="Center" VerticalAlignment="Bottom" FontFamily="Consolas" FontSize="14" FontWeight="Bold" Foreground="#20252C" Text="0%" />
+        </Grid>
+        <Grid Canvas.Left="622" Canvas.Top="71" Width="80" Height="40">
+            <Image Source="/View/Modern/images/klepeMerkez.png" Stretch="Fill" />
+            <TextBlock x:Name="lblDamper2" Margin="0,0,0,2" HorizontalAlignment="Center" VerticalAlignment="Bottom" FontFamily="Consolas" FontSize="14" FontWeight="Bold" Foreground="#20252C" Text="0%" />
+        </Grid>
+
+        <!--  Klepe ayar kutuları (Numpad 0-100), çalışırken kilitli  -->
+        <Button x:Name="btnDamper1" Canvas.Left="322" Canvas.Top="6" Click="btnDamper_Click" Style="{StaticResource KlepeKutuStyle}">
+            <TextBlock x:Name="txtDamper1" Text="0" />
+        </Button>
+        <Button x:Name="btnDamper2" Canvas.Left="606" Canvas.Top="6" Click="btnDamper_Click" Style="{StaticResource KlepeKutuStyle}">
+            <TextBlock x:Name="txtDamper2" Text="0" />
+        </Button>
+
+        <!--  Sol üst kapı paneli: YUKARI, AŞAĞI  -->
+        <Border Canvas.Left="8" Canvas.Top="10" Width="150" Height="148" Padding="5" Style="{StaticResource CardStyle}">
+            <UniformGrid Columns="2">
+                <Button x:Name="btnSolYukari" Margin="1" Click="btnSolYukari_Click" Style="{StaticResource KapiButonStyle}">
+                    <StackPanel>
+                        <Path Data="M12,20 L12,4 M5,11 L12,4 L19,11" Style="{StaticResource ButtonIconPathStyle}" />
+                        <TextBlock Style="{StaticResource KapiYaziStyle}" Text="{x:Static resx:Resources.m_yukari}" />
+                    </StackPanel>
+                </Button>
+                <Button x:Name="btnSolAsagi" Margin="1" Click="btnSolAsagi_Click" Style="{StaticResource KapiButonStyle}">
+                    <StackPanel>
+                        <Path Data="M12,4 L12,20 M5,13 L12,20 L19,13" Style="{StaticResource ButtonIconPathStyle}" />
+                        <TextBlock Style="{StaticResource KapiYaziStyle}" Text="{x:Static resx:Resources.m_asagi}" />
+                    </StackPanel>
+                </Button>
+            </UniformGrid>
+        </Border>
+
+        <!--  Sol alt kapı paneli: AÇ (sol ok), KAPAT (sağ ok)  -->
+        <Border Canvas.Left="8" Canvas.Top="166" Width="150" Height="148" Padding="5" Style="{StaticResource CardStyle}">
+            <UniformGrid Rows="2">
+                <Button x:Name="btnSolAc" Margin="1" Click="btnSolAc_Click" Style="{StaticResource KapiButonStyle}">
+                    <StackPanel>
+                        <Path Data="M20,12 L4,12 M11,5 L4,12 L11,19" Style="{StaticResource ButtonIconPathStyle}" />
+                        <TextBlock Margin="0,2,0,0" Style="{StaticResource KapiYaziStyle}" Text="{x:Static resx:Resources.m_ac}" />
+                    </StackPanel>
+                </Button>
+                <Button x:Name="btnSolKapat" Margin="1" Click="btnSolKapat_Click" Style="{StaticResource KapiButonStyle}">
+                    <StackPanel>
+                        <Path Data="M4,12 L20,12 M13,5 L20,12 L13,19" Style="{StaticResource ButtonIconPathStyle}" />
+                        <TextBlock Margin="0,2,0,0" Style="{StaticResource KapiYaziStyle}" Text="{x:Static resx:Resources.m_kapat}" />
+                    </StackPanel>
+                </Button>
+            </UniformGrid>
+        </Border>
+
+        <!--  Sağ üst kapı paneli: AŞAĞI, YUKARI  -->
+        <Border Canvas.Left="866" Canvas.Top="10" Width="150" Height="148" Padding="5" Style="{StaticResource CardStyle}">
+            <UniformGrid Columns="2">
+                <Button x:Name="btnSagAsagi" Margin="1" Click="btnSagAsagi_Click" Style="{StaticResource KapiButonStyle}">
+                    <StackPanel>
+                        <Path Data="M12,4 L12,20 M5,13 L12,20 L19,13" Style="{StaticResource ButtonIconPathStyle}" />
+                        <TextBlock Style="{StaticResource KapiYaziStyle}" Text="{x:Static resx:Resources.m_asagi}" />
+                    </StackPanel>
+                </Button>
+                <Button x:Name="btnSagYukari" Margin="1" Click="btnSagYukari_Click" Style="{StaticResource KapiButonStyle}">
+                    <StackPanel>
+                        <Path Data="M12,20 L12,4 M5,11 L12,4 L19,11" Style="{StaticResource ButtonIconPathStyle}" />
+                        <TextBlock Style="{StaticResource KapiYaziStyle}" Text="{x:Static resx:Resources.m_yukari}" />
+                    </StackPanel>
+                </Button>
+            </UniformGrid>
+        </Border>
+
+        <!--  Sağ alt kapı paneli: AÇ (sağ ok), KAPAT (sol ok)  -->
+        <Border Canvas.Left="866" Canvas.Top="166" Width="150" Height="148" Padding="5" Style="{StaticResource CardStyle}">
+            <UniformGrid Rows="2">
+                <Button x:Name="btnSagAc" Margin="1" Click="btnSagAc_Click" Style="{StaticResource KapiButonStyle}">
+                    <StackPanel>
+                        <Path Data="M4,12 L20,12 M13,5 L20,12 L13,19" Style="{StaticResource ButtonIconPathStyle}" />
+                        <TextBlock Margin="0,2,0,0" Style="{StaticResource KapiYaziStyle}" Text="{x:Static resx:Resources.m_ac}" />
+                    </StackPanel>
+                </Button>
+                <Button x:Name="btnSagKapat" Margin="1" Click="btnSagKapat_Click" Style="{StaticResource KapiButonStyle}">
+                    <StackPanel>
+                        <Path Data="M20,12 L4,12 M11,5 L4,12 L11,19" Style="{StaticResource ButtonIconPathStyle}" />
+                        <TextBlock Margin="0,2,0,0" Style="{StaticResource KapiYaziStyle}" Text="{x:Static resx:Resources.m_kapat}" />
+                    </StackPanel>
+                </Button>
+            </UniformGrid>
+        </Border>
+
+        <!--  ===== Alt bölüm (292 px) =====  -->
+
+        <!--  Sol kart: durum, hedef satırı, sıcaklıklar, grafik  -->
+        <Border Canvas.Left="14" Canvas.Top="322" Width="704" Height="292" Style="{StaticResource CardStyle}">
+            <Grid Margin="16,10,16,10">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <TextBlock x:Name="txtDurum" Grid.Row="0" FontSize="20" FontWeight="Bold" Foreground="{DynamicResource ErrorColor}" Text="{x:Static resx:Resources.Machine_Statu}" TextTrimming="CharacterEllipsis" />
+
+                <TextBlock x:Name="txtHedefSatiri" Grid.Row="1" Margin="0,6,0,0" FontSize="17" Visibility="Hidden">
+                    <Run x:Name="runHedefEtiket" Foreground="{DynamicResource SecondaryText}" />
+                    <Run x:Name="runHedef" FontWeight="Bold" Foreground="{DynamicResource PrimaryText}" />
+                    <Run Text="    " />
+                    <Run x:Name="runSureEtiket" Foreground="{DynamicResource SecondaryText}" />
+                    <Run x:Name="runSure" FontWeight="Bold" Foreground="{DynamicResource PrimaryText}" />
+                    <Run Text="    " />
+                    <Run x:Name="runBacaEtiket" Foreground="{DynamicResource SecondaryText}" />
+                    <Run x:Name="runBaca" FontWeight="Bold" Foreground="{DynamicResource PrimaryText}" />
+                </TextBlock>
+
+                <Grid Grid.Row="2" Margin="0,8,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="130" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                    <!--  4 sıcaklık: Reçete G1, Grup 1, Reçete G2, Grup 2  -->
+                    <StackPanel Grid.Column="0" VerticalAlignment="Bottom">
+                        <Border Height="50" Padding="10,0,0,0" BorderBrush="{DynamicResource Recete1Color}" BorderThickness="4,0,0,0">
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Style="{StaticResource SicaklikEtiketStyle}" Text="{x:Static resx:Resources.receteDegeri}" />
+                                <TextBlock x:Name="lbl_tc1recete" Foreground="{DynamicResource Recete1Color}" Style="{StaticResource SicaklikDegerStyle}" />
+                            </StackPanel>
+                        </Border>
+                        <Border Height="50" Padding="10,0,0,0" BorderBrush="{DynamicResource Grup1Color}" BorderThickness="4,0,0,0">
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Style="{StaticResource SicaklikEtiketStyle}" Text="{x:Static resx:Resources.G1degeri}" />
+                                <TextBlock x:Name="lbl_tc1" Foreground="{DynamicResource Grup1Color}" Style="{StaticResource SicaklikDegerStyle}" />
+                            </StackPanel>
+                        </Border>
+                        <Border Height="50" Padding="10,0,0,0" BorderBrush="{DynamicResource Recete2Color}" BorderThickness="4,0,0,0">
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Style="{StaticResource SicaklikEtiketStyle}" Text="{x:Static resx:Resources.receteDegeri2}" />
+                                <TextBlock x:Name="lbl_tc2recete" Foreground="{DynamicResource Recete2Color}" Style="{StaticResource SicaklikDegerStyle}" />
+                            </StackPanel>
+                        </Border>
+                        <Border Height="50" Padding="10,0,0,0" BorderBrush="{DynamicResource Grup2Color}" BorderThickness="4,0,0,0">
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Style="{StaticResource SicaklikEtiketStyle}" Text="{x:Static resx:Resources.G2Degeri}" />
+                                <TextBlock x:Name="lbl_tc2" Foreground="{DynamicResource Grup2Color}" Style="{StaticResource SicaklikDegerStyle}" />
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+
+                    <!--  Grafik: eksen yazıları ve ızgara eksenCanvas'ta, eğriler trendGraph'ta (klasik hesap)  -->
+                    <Canvas Grid.Column="1" Width="542" Height="200" HorizontalAlignment="Left" VerticalAlignment="Bottom">
+                        <Canvas x:Name="eksenCanvas" Width="542" Height="200" />
+                        <Canvas x:Name="trendGraph" Canvas.Left="52" Canvas.Top="10" Width="476" Height="166" ClipToBounds="True" />
+                    </Canvas>
+                </Grid>
+            </Grid>
+        </Border>
+
+        <!--  Sağ kart: süreler, akımlar, reçete seçimi, KAYDET  -->
+        <Border Canvas.Left="730" Canvas.Top="322" Width="280" Height="292" Style="{StaticResource CardStyle}">
+            <DockPanel Margin="14" LastChildFill="True">
+                <Button x:Name="btnReceteSec" Height="52" Margin="0,12,0,0" Click="btnReceteSec_Click" DockPanel.Dock="Bottom" Style="{StaticResource KaydetButonStyle}">
+                    <StackPanel Orientation="Horizontal">
+                        <Path Margin="0,0,10,0" Data="M5,12 L10,17 L19,7" Style="{StaticResource ButtonIconPathStyle}" />
+                        <TextBlock VerticalAlignment="Center" x:Name="txtKaydet" />
+                    </StackPanel>
+                </Button>
+                <ComboBox x:Name="comboBox" Height="52" DockPanel.Dock="Bottom" Style="{StaticResource ReceteComboBox}" />
+                <TextBlock Margin="0,0,0,6" DockPanel.Dock="Bottom" FontSize="16" FontWeight="Bold" Foreground="{DynamicResource PrimaryText}" Text="{x:Static resx:Resources.recete_sec}" />
+
+                <StackPanel VerticalAlignment="Top">
+                    <Grid x:Name="ElapsedTime" Height="36" Visibility="Collapsed">
+                        <TextBlock VerticalAlignment="Center" FontSize="15" Foreground="{DynamicResource SecondaryText}" Text="{x:Static resx:Resources.gecenZaman}" />
+                        <TextBlock x:Name="txtGecenZaman" HorizontalAlignment="Right" VerticalAlignment="Center" FontFamily="Consolas" FontSize="22" FontWeight="Bold" Foreground="{DynamicResource PrimaryText}" Text="00:00:00" />
+                    </Grid>
+                    <Grid x:Name="ElapsedTimeStep" Height="36" Visibility="Collapsed">
+                        <TextBlock VerticalAlignment="Center" FontSize="15" Foreground="{DynamicResource SecondaryText}" Text="{x:Static resx:Resources.recipegecenZaman}" />
+                        <TextBlock x:Name="txtAdimGecenZaman" HorizontalAlignment="Right" VerticalAlignment="Center" FontFamily="Consolas" FontSize="22" FontWeight="Bold" Foreground="{DynamicResource PrimaryText}" Text="00:00:00" />
+                    </Grid>
+                    <UniformGrid Margin="0,4,0,0" Columns="2">
+                        <Border Height="36" Margin="0,0,5,0" Padding="10,0" Background="{DynamicResource AppBackground}" CornerRadius="6">
+                            <DockPanel>
+                                <TextBlock VerticalAlignment="Center" FontSize="14" Foreground="{DynamicResource SecondaryText}" Text="{x:Static resx:Resources.G1degeri}" />
+                                <TextBlock x:Name="lblG1Akim" HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="20" FontWeight="Bold" Foreground="{DynamicResource PrimaryText}" Text="0 A" />
+                            </DockPanel>
+                        </Border>
+                        <Border Height="36" Margin="5,0,0,0" Padding="10,0" Background="{DynamicResource AppBackground}" CornerRadius="6">
+                            <DockPanel>
+                                <TextBlock VerticalAlignment="Center" FontSize="14" Foreground="{DynamicResource SecondaryText}" Text="{x:Static resx:Resources.G2Degeri}" />
+                                <TextBlock x:Name="lblG2Akim" HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="20" FontWeight="Bold" Foreground="{DynamicResource PrimaryText}" Text="0 A" />
+                            </DockPanel>
+                        </Border>
+                    </UniformGrid>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+    </Canvas>
+</Page>

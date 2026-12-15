@@ -31,7 +31,8 @@ namespace AmerikaKamaraFirin.View.Modern
         {
             InitializeComponent();
             TemaUygula(MainPage.GetSetting("ModernAcik") == 1);
-            Pages.Navigate(new Page());
+            Pages.Navigated += (s, e) => TemaSayfayaUygula(e.Content);
+            Pages.Navigate(new ModernMainPage());
             Loaded += ModernMainWindow_Loaded;
             if (!debug)
                 this.WindowState = WindowState.Maximized;
@@ -114,12 +115,25 @@ namespace AmerikaKamaraFirin.View.Modern
         private void TemaUygula(bool acik)
         {
             acikTema = acik;
-            Resources.MergedDictionaries[0] = new ResourceDictionary
-            {
-                Source = new Uri($"/AmerikaKamaraFirin;component/View/Modern/Temalar/{(acik ? "Acik" : "Koyu")}.xaml", UriKind.Relative)
-            };
+            Resources.MergedDictionaries[0] = TemaSozlugu();
+            TemaSayfayaUygula(Pages.Content);
             // Koyu temada güneş (açığa geç), açık temada ay.
             temaSimge.Data = Geometry.Parse(acik ? AySimgesi : GunesSimgesi);
+        }
+
+        private ResourceDictionary TemaSozlugu() => new ResourceDictionary
+        {
+            Source = new Uri($"/AmerikaKamaraFirin;component/View/Modern/Temalar/{(acikTema ? "Acik" : "Koyu")}.xaml", UriKind.Relative)
+        };
+
+        /// <summary>
+        /// Frame içindeki sayfa pencere kaynaklarını görmediği için tema sayfanın kendi
+        /// MergedDictionaries[0] konumuna yazılır (modern sayfaların ortak düzeni).
+        /// </summary>
+        private void TemaSayfayaUygula(object? icerik)
+        {
+            if (icerik is Page p && p.Resources.MergedDictionaries.Count > 0)
+                p.Resources.MergedDictionaries[0] = TemaSozlugu();
         }
 
         private void btnTema_Click(object sender, RoutedEventArgs e)
@@ -133,8 +147,11 @@ namespace AmerikaKamaraFirin.View.Modern
             foreach (var btn in new[] { btnMainPage, btnAlarms, btnRecipe, btnSettings })
                 btn.Tag = btn == sender ? "Active" : null;
 
-            // Sayfalar sonraki görevlerde eklenecek.
-            Pages.Navigate(new Page());
+            // Diğer sayfalar sonraki görevlerde eklenecek.
+            if (sender == btnMainPage)
+                Pages.Navigate(new ModernMainPage());
+            else
+                Pages.Navigate(new Page());
         }
 
         private void Image_MouseDown(object sender, MouseButtonEventArgs e)

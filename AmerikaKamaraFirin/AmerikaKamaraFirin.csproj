@@ -108,6 +108,11 @@
   </ItemGroup>
 
   <ItemGroup>
+    <None Remove="View\Modern\images\*.png" />
+    <Resource Include="View\Modern\images\*.png" />
+  </ItemGroup>
+
+  <ItemGroup>
     <Compile Update="Resources.Designer.cs">
       <DesignTime>True</DesignTime>
       <AutoGen>True</AutoGen>

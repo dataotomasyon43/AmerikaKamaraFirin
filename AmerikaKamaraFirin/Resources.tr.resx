@@ -612,4 +612,16 @@
   <data name="m_resetle" xml:space="preserve">
     <value>RESETLE</value>
   </data>
+  <data name="m_yukari" xml:space="preserve">
+    <value>YUKARI</value>
+  </data>
+  <data name="m_asagi" xml:space="preserve">
+    <value>AŞAĞI</value>
+  </data>
+  <data name="m_ac" xml:space="preserve">
+    <value>AÇ</value>
+  </data>
+  <data name="m_kapat" xml:space="preserve">
+    <value>KAPAT</value>
+  </data>
 </root>

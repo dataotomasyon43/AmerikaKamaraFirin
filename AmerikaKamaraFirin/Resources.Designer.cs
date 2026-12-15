@@ -1511,5 +1511,29 @@ namespace AmerikaKamaraFirin {
                 return ResourceManager.GetString("m_resetle", resourceCulture);
             }
         }
+
+        public static string m_yukari {
+            get {
+                return ResourceManager.GetString("m_yukari", resourceCulture);
+            }
+        }
+
+        public static string m_asagi {
+            get {
+                return ResourceManager.GetString("m_asagi", resourceCulture);
+            }
+        }
+
+        public static string m_ac {
+            get {
+                return ResourceManager.GetString("m_ac", resourceCulture);
+            }
+        }
+
+        public static string m_kapat {
+            get {
+                return ResourceManager.GetString("m_kapat", resourceCulture);
+            }
+        }
     }
 }
