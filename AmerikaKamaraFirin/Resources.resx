@@ -579,4 +579,37 @@
   <data name="durakladi" xml:space="preserve">
     <value>Process paused</value>
   </data>
+  <data name="tema" xml:space="preserve">
+    <value>Theme</value>
+  </data>
+  <data name="tema_klasik" xml:space="preserve">
+    <value>Classic</value>
+  </data>
+  <data name="tema_modern" xml:space="preserve">
+    <value>Modern</value>
+  </data>
+  <data name="tema_kilitli" xml:space="preserve">
+    <value>The theme cannot be changed while the furnace is running or paused.</value>
+  </data>
+  <data name="m_kamaraFirini" xml:space="preserve">
+    <value>CHAMBER FURNACE</value>
+  </data>
+  <data name="m_anaSayfa" xml:space="preserve">
+    <value>HOME</value>
+  </data>
+  <data name="m_alarmlar" xml:space="preserve">
+    <value>ALARMS</value>
+  </data>
+  <data name="m_receteler" xml:space="preserve">
+    <value>RECIPES</value>
+  </data>
+  <data name="m_ayarlar" xml:space="preserve">
+    <value>SETTINGS</value>
+  </data>
+  <data name="m_sireniSustur" xml:space="preserve">
+    <value>SILENCE SIREN</value>
+  </data>
+  <data name="m_resetle" xml:space="preserve">
+    <value>RESET</value>
+  </data>
 </root>

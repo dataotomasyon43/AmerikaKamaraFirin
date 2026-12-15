@@ -579,4 +579,37 @@
   <data name="durakladi" xml:space="preserve">
     <value>İşlem Durakladı.</value>
   </data>
+  <data name="tema" xml:space="preserve">
+    <value>Tema</value>
+  </data>
+  <data name="tema_klasik" xml:space="preserve">
+    <value>Klasik</value>
+  </data>
+  <data name="tema_modern" xml:space="preserve">
+    <value>Modern</value>
+  </data>
+  <data name="tema_kilitli" xml:space="preserve">
+    <value>Fırın çalışırken veya duraklatılmışken tema değiştirilemez.</value>
+  </data>
+  <data name="m_kamaraFirini" xml:space="preserve">
+    <value>KAMARA FIRINI</value>
+  </data>
+  <data name="m_anaSayfa" xml:space="preserve">
+    <value>ANA SAYFA</value>
+  </data>
+  <data name="m_alarmlar" xml:space="preserve">
+    <value>ALARMLAR</value>
+  </data>
+  <data name="m_receteler" xml:space="preserve">
+    <value>REÇETELER</value>
+  </data>
+  <data name="m_ayarlar" xml:space="preserve">
+    <value>AYARLAR</value>
+  </data>
+  <data name="m_sireniSustur" xml:space="preserve">
+    <value>SİRENİ SUSTUR</value>
+  </data>
+  <data name="m_resetle" xml:space="preserve">
+    <value>RESETLE</value>
+  </data>
 </root>

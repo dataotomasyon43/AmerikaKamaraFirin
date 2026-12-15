@@ -1,0 +1,29 @@
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <SolidColorBrush x:Key="AppBackground" Color="#F0F2F5" />
+    <SolidColorBrush x:Key="HeaderBackground" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="SidebarBackground" Color="#E7EAEE" />
+    <SolidColorBrush x:Key="CardBackground" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="PanelBorder" Color="#D1D7DF" />
+    <SolidColorBrush x:Key="PrimaryText" Color="#20252C" />
+    <SolidColorBrush x:Key="SecondaryText" Color="#626D7A" />
+    <SolidColorBrush x:Key="AccentColor" Color="#F28C28" />
+    <SolidColorBrush x:Key="AccentText" Color="#A85500" />
+    <SolidColorBrush x:Key="WarningColor" Color="#B96A00" />
+    <SolidColorBrush x:Key="OkColor" Color="#1E7B34" />
+    <SolidColorBrush x:Key="ErrorColor" Color="#C62828" />
+
+    <SolidColorBrush x:Key="ModeKapaliColor" Color="#3A424D" />
+    <SolidColorBrush x:Key="ModeGuvenliColor" Color="#1E8E3E" />
+    <SolidColorBrush x:Key="ModeManuelColor" Color="#E07A10" />
+    <SolidColorBrush x:Key="ModeOtomatikColor" Color="#1565C0" />
+
+    <!--  Reçete ve grup sıcaklık/eğri renkleri  -->
+    <SolidColorBrush x:Key="Recete1Color" Color="#1E7B34" />
+    <SolidColorBrush x:Key="Grup1Color" Color="#8A6D00" />
+    <SolidColorBrush x:Key="Recete2Color" Color="#1565C0" />
+    <SolidColorBrush x:Key="Grup2Color" Color="#A85500" />
+
+</ResourceDictionary>

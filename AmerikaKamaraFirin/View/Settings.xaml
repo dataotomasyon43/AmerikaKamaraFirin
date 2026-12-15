@@ -66,5 +66,42 @@
             Click="button_Click"
             Content="."
             Foreground="White" />
+        <StackPanel
+            Margin="80,300,0,0"
+            HorizontalAlignment="Left"
+            VerticalAlignment="Top">
+            <StackPanel Orientation="Horizontal">
+                <Label
+                    VerticalAlignment="Center"
+                    Content="{x:Static resx:Resources.tema}"
+                    FontSize="20"
+                    FontWeight="Bold"
+                    Foreground="White" />
+                <Button
+                    x:Name="btn_temaKlasik"
+                    Width="120"
+                    Height="48"
+                    Margin="15,0,0,0"
+                    Click="btn_temaKlasik_Click"
+                    Content="{x:Static resx:Resources.tema_klasik}"
+                    FontSize="20"
+                    FontWeight="Bold" />
+                <Button
+                    x:Name="btn_temaModern"
+                    Width="120"
+                    Height="48"
+                    Margin="10,0,0,0"
+                    Click="btn_temaModern_Click"
+                    Content="{x:Static resx:Resources.tema_modern}"
+                    FontSize="20" />
+            </StackPanel>
+            <TextBlock
+                x:Name="txt_temaKilit"
+                Margin="5,10,0,0"
+                FontSize="16"
+                Foreground="Orange"
+                Text="{x:Static resx:Resources.tema_kilitli}"
+                Visibility="Collapsed" />
+        </StackPanel>
     </Grid>
 </Page>

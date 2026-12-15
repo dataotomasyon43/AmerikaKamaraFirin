@@ -1445,5 +1445,71 @@ namespace AmerikaKamaraFirin {
                 return ResourceManager.GetString("yukleniyor", resourceCulture);
             }
         }
+
+        public static string tema {
+            get {
+                return ResourceManager.GetString("tema", resourceCulture);
+            }
+        }
+
+        public static string tema_klasik {
+            get {
+                return ResourceManager.GetString("tema_klasik", resourceCulture);
+            }
+        }
+
+        public static string tema_modern {
+            get {
+                return ResourceManager.GetString("tema_modern", resourceCulture);
+            }
+        }
+
+        public static string tema_kilitli {
+            get {
+                return ResourceManager.GetString("tema_kilitli", resourceCulture);
+            }
+        }
+
+        public static string m_kamaraFirini {
+            get {
+                return ResourceManager.GetString("m_kamaraFirini", resourceCulture);
+            }
+        }
+
+        public static string m_anaSayfa {
+            get {
+                return ResourceManager.GetString("m_anaSayfa", resourceCulture);
+            }
+        }
+
+        public static string m_alarmlar {
+            get {
+                return ResourceManager.GetString("m_alarmlar", resourceCulture);
+            }
+        }
+
+        public static string m_receteler {
+            get {
+                return ResourceManager.GetString("m_receteler", resourceCulture);
+            }
+        }
+
+        public static string m_ayarlar {
+            get {
+                return ResourceManager.GetString("m_ayarlar", resourceCulture);
+            }
+        }
+
+        public static string m_sireniSustur {
+            get {
+                return ResourceManager.GetString("m_sireniSustur", resourceCulture);
+            }
+        }
+
+        public static string m_resetle {
+            get {
+                return ResourceManager.GetString("m_resetle", resourceCulture);
+            }
+        }
     }
 }

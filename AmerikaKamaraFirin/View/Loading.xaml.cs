@@ -80,7 +80,9 @@ namespace AmerikaKamaraFirin.View
             // Ana sayfaya geçiş
             Application.Current.Dispatcher.Invoke(() =>
             {
-                MainWindow mainPage = new MainWindow();
+                Window mainPage = TemaServisi.Secili == TemaServisi.Modern
+                    ? new Modern.ModernMainWindow()
+                    : new MainWindow();
                 mainPage.Show();
                 this.Close();
             });

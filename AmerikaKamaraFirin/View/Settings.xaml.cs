@@ -41,13 +41,31 @@ namespace AmerikaKamaraFirin.View
             txb_frekans.TextChanged += txb_frekans_TextChanged;
             txb_minTemp.TextChanged += txb_minTemp_TextChanged;
             txb_tempFark.TextChanged += txb_tempFark_TextChanged;
+
+            TemaKilidiGuncelle();
         }
 
         public void TimerAction()
         {
+            TemaKilidiGuncelle();
+        }
 
+        private void TemaKilidiGuncelle()
+        {
+            bool kilitli = TemaServisi.Kilitli;
+            btn_temaKlasik.IsEnabled = !kilitli;
+            btn_temaModern.IsEnabled = !kilitli;
+            txt_temaKilit.Visibility = kilitli ? Visibility.Visible : Visibility.Collapsed;
+        }
 
+        private void btn_temaKlasik_Click(object sender, RoutedEventArgs e)
+        {
+            TemaServisi.Degistir(TemaServisi.Klasik);
+        }
 
+        private void btn_temaModern_Click(object sender, RoutedEventArgs e)
+        {
+            TemaServisi.Degistir(TemaServisi.Modern);
         }
 
         private void txb_frekans_TextChanged(object sender, TextChangedEventArgs e)
