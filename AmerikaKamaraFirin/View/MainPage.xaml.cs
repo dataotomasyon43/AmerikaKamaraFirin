@@ -151,44 +151,10 @@ namespace AmerikaKamaraFirin.View
 
         public async void TimerAction()
         {
-            if (Plc.plcokundu)
+            if (FirinKontrol.AyarSenkronVeReceteBitti())
             {
-
-                int frek = GetSetting("Frekans");
-                int mtemp = GetSetting("MinTemp");
-                int tfark = GetSetting("TempFark");
-                bool degisti = false;
-                if (Plc.plcyazokundu)
-                {
-                    if (Plc.w_surucuFrekans != frek) degisti = true;
-                    if (Plc.w_tcfarkhata != tfark) degisti = true;
-                    if (Plc.w_minTemp != mtemp) degisti = true;
-                    if (degisti)
-                    {
-                        Array.Copy(Plc.writereadBuffer, Plc.writeBuffer, Plc.writereadBuffer.Length);
-                        Plc.plcoku = false;
-                        S7.SetDIntAt(Plc.writeBuffer, 38, tfark);
-                        S7.SetWordAt(Plc.writeBuffer, 48, (ushort)frek);
-                        S7.SetDIntAt(Plc.writeBuffer, 52, mtemp);
-                        Plc.plcyaz = true;
-                    }
-                }
-
-
-                if (Plc.r_receteTamam && Plc.plcyazokundu)
-                {
-
-                    var msg = new Message(AmerikaKamaraFirin.Resources.receteTamam);
-
-                    Array.Copy(Plc.writereadBuffer, Plc.writeBuffer, Plc.writereadBuffer.Length);
-                    Plc.plcoku = false;
-
-
-                    S7.SetBitAt(Plc.writeBuffer, 42, 5, false);
-
-                    Plc.plcyaz = true;
-                    msg.Show();
-                }
+                var msg = new Message(AmerikaKamaraFirin.Resources.receteTamam);
+                msg.Show();
             }
 
 
@@ -287,35 +253,7 @@ namespace AmerikaKamaraFirin.View
 
 
 
-            if (!Plc.r_veriGeldi && !Plc.plcyaz && Plc.plcyazokundu)
-            {
-
-                Array.Copy(Plc.writereadBuffer, Plc.writeBuffer, Plc.writereadBuffer.Length);
-                Plc.plcoku = false;
-
-                if (Plc.r_step < 0) Plc.r_step = 0;
-                if (Plc.r_step > 100) Plc.r_step = 0;
-
-                Plc.w_setTemp1 = Globals.seciliRecete.Adimlar[Plc.r_step].HedefSicaklik1;
-                Plc.w_setTemp2 = Globals.seciliRecete.Adimlar[Plc.r_step].HedefSicaklik2;
-                Plc.w_setTime = Globals.seciliRecete.Adimlar[Plc.r_step].SureDakika * 60;
-                Plc.w_damper1 = Globals.seciliRecete.Adimlar[Plc.r_step].BacaAciklik1;
-                Plc.w_damper3 = Globals.seciliRecete.Adimlar[Plc.r_step].BacaAciklik2;
-                Plc.w_adimSayisi = Globals.seciliRecete.Adimlar.Count();
-
-                S7.SetDIntAt(Plc.writeBuffer, 2, Plc.w_setTemp1);
-                S7.SetDIntAt(Plc.writeBuffer, 6, Plc.w_setTime);
-                S7.SetDIntAt(Plc.writeBuffer, 10, Plc.w_setTemp2);
-                S7.SetDIntAt(Plc.writeBuffer, 22, Plc.w_damper1);
-                S7.SetDIntAt(Plc.writeBuffer, 26, Plc.w_damper3);
-                S7.SetBitAt(Plc.writeBuffer, 42, 2, true);
-                S7.SetBitAt(Plc.writeBuffer, 42, 3, true);
-                S7.SetDIntAt(Plc.writeBuffer, 38, 10);
-                S7.SetDIntAt(Plc.writeBuffer, 64, Plc.w_adimSayisi);
-
-                Plc.plcyaz = true;
-
-            }
+            FirinKontrol.AdimYukle();
 
             if (Plc.plcokundu && Plc.r_firinDurum)
             {
