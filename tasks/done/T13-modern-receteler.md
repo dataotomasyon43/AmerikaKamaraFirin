@@ -21,3 +21,15 @@ Ekran görüntüsü aracı, geçici proje veya klasör KURMA; görsel kontrol T1
 
 ## Verify
 `dotnet build AmerikaKamaraFirin.sln -v q --nologo`
+
+
+## Result (2026-12-16 11:29, sonnet)
+Local build: dotnet ok
+
+STATUS: SUCCESS
+Files changed: `AmerikaKamaraFirin/View/Modern/ModernRecipe.xaml`, `ModernRecipe.xaml.cs`, `ModernReceteDuzenle.xaml`, `ModernReceteDuzenle.xaml.cs` (yeni); `View/Modern/ModernMainWindow.xaml.cs` (REÇETELER menüsü yeni sayfaya bağlandı); `View/Modern/Temalar/Stiller.xaml` (`OutlineButtonStyle` eklendi)
+Build/Test: `dotnet build ../AmerikaKamaraFirin.sln -v q --nologo` → başarılı, 0 hata, 180 uyarı (yeni dosyaların adı uyarılarda bulunmadı). `.csproj` SDK tipinde olduğu için `<Compile Include>` eklenmedi.
+Remaining:
+- Arayüz çalıştırılmadı; görsel kontrol T15'te. Kabul ölçütü (3. adım silinince 1-4 numaralama) yalnız kod üzerinden kontrol edildi.
+- Tasarımdan fark: baca sütun başlıkları "Baca G1 (%)" yerine iki satır ("Baca Açıklığı (%)" / "Grup 1"), çünkü kısa metin için resx anahtarı yok.
+- Klasikteki davranış korundu: EKLE sonrası sıcaklık ve süre kutuları boşalır; 0 süreli adım kabul edilir (T16 konusu).

@@ -150,6 +150,8 @@ namespace AmerikaKamaraFirin.View.Modern
             // Diğer sayfalar sonraki görevlerde eklenecek.
             if (sender == btnMainPage)
                 Pages.Navigate(new ModernMainPage());
+            else if (sender == btnRecipe)
+                Pages.Navigate(new ModernRecipe());
             else
                 Pages.Navigate(new Page());
         }

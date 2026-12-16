@@ -1,0 +1,26 @@
+<Page
+    x:Class="AmerikaKamaraFirin.View.Modern.ModernRecipe"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    Title="ModernRecipe"
+    d:DesignHeight="626"
+    d:DesignWidth="1024"
+    FontFamily="Segoe UI"
+    mc:Ignorable="d">
+
+    <Page.Resources>
+        <ResourceDictionary>
+            <!--  [0] = renk teması (ModernMainWindow değiştirir), [1] = stiller.  -->
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Temalar/Koyu.xaml" />
+                <ResourceDictionary Source="Temalar/Stiller.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Page.Resources>
+
+    <ScrollViewer HorizontalScrollBarVisibility="Disabled" PanningMode="VerticalOnly" VerticalScrollBarVisibility="Auto">
+        <WrapPanel x:Name="kartlar" Margin="14,18,0,4" ItemHeight="198" ItemWidth="328" />
+    </ScrollViewer>
+</Page>
