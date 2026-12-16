@@ -20,13 +20,19 @@ namespace AmerikaKamaraFirin.View.Modern
 
         bool ilkacilis = true;
         bool acikTema;
+        string? gizlenenHata;
+        bool gizlenirkenSiren;
 
         public ModernMainWindow()
         {
             FirinKontrol.AktifReceteYukle();
             InitializeComponent();
             TemaUygula(MainPage.GetSetting("ModernAcik") == 1);
-            Pages.Navigated += (s, e) => TemaSayfayaUygula(e.Content);
+            Pages.Navigated += (s, e) =>
+            {
+                TemaSayfayaUygula(e.Content);
+                AlarmCubuguGuncelle();
+            };
             Pages.Navigate(new ModernMainPage());
             Loaded += ModernMainWindow_Loaded;
             if (!App.GelistirmeKlasoru)
@@ -93,7 +99,10 @@ namespace AmerikaKamaraFirin.View.Modern
 
         private void AlarmCubuguGuncelle()
         {
-            alarmCubugu.Visibility = Globals.HataIcerigi != "" || Plc.r_siren ? Visibility.Visible : Visibility.Collapsed;
+            // Kapatılan kutu, yeni bir alarm gelene veya siren yeniden başlayana kadar gizli kalır. Alarmlar sayfasında gösterilmez.
+            bool gizli = gizlenenHata == Globals.HataIcerigi && (!Plc.r_siren || gizlenirkenSiren);
+            bool alarmVar = Globals.HataIcerigi != "" || Plc.r_siren;
+            alarmCubugu.Visibility = alarmVar && !gizli && Pages.Content is not ModernAlarms ? Visibility.Visible : Visibility.Collapsed;
             btnSiren.Visibility = Plc.r_siren ? Visibility.Visible : Visibility.Collapsed;
 
             // Kayıt biçimi: "/yyyy-MM-dd HH:mm:ss - mesaj" (Globals.UpdateStatus)
@@ -108,6 +117,18 @@ namespace AmerikaKamaraFirin.View.Modern
 
             txtAlarmAdi.Text = ad != "" ? ad : AmerikaKamaraFirin.Resources.m_alarmlar;
             txtAlarmSaati.Text = saat;
+        }
+
+        private void btnAlarmGizle_Click(object sender, RoutedEventArgs e)
+        {
+            gizlenenHata = Globals.HataIcerigi;
+            gizlenirkenSiren = Plc.r_siren;
+            AlarmCubuguGuncelle();
+        }
+
+        private void alarmMetni_Click(object sender, MouseButtonEventArgs e)
+        {
+            btnNavbar_Click(btnAlarms, e);
         }
 
         private void TemaUygula(bool acik)
@@ -142,10 +163,9 @@ namespace AmerikaKamaraFirin.View.Modern
 
         private void btnNavbar_Click(object sender, RoutedEventArgs e)
         {
-            bool ayarlar = sender == btnSettings || sender == btnSettingsAlarm;
             foreach (var btn in new[] { btnMainPage, btnAlarms, btnRecipe })
                 btn.Tag = btn == sender ? "Active" : null;
-            btnSettings.Tag = btnSettingsAlarm.Tag = ayarlar ? "Active" : null;
+            btnSettings.Tag = sender == btnSettings ? "Active" : null;
 
             if (sender == btnMainPage)
                 Pages.Navigate(new ModernMainPage());

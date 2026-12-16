@@ -116,8 +116,6 @@ The HOME screen shows both doors, both flue dampers, temperatures, the recipe gr
 = Settings
 - Pump Speed (0 - 60 Hz): speed of the hydraulic door pump.
 - Theme: Classic or Modern. It cannot be changed while the furnace is running or paused.
-- Service values and UPDATE are opened by authorized service personnel only.
-- UPDATE installs a new program version from the internet, only when you confirm it. Recipes and settings are kept.
 
 = Support
 SER-MAK Makine - www.sermakmakina.com.tr - info@srmmakina.com

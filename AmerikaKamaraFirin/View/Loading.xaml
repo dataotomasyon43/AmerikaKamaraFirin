@@ -21,8 +21,8 @@
 
     <Grid>
         <Image
-            gif:AnimationBehavior.SourceUri="/View/images/3.gif"
-            Source="/View/images/3.gif"
+            gif:AnimationBehavior.SourceUri="/View/images/loading.gif"
+            Source="/View/images/loading.gif"
             Stretch="Fill" />
         <Border CornerRadius="0" Opacity="0.6">
             <Border.Background>

@@ -116,8 +116,6 @@ ANA SAYFA iki kapıyı, iki baca klapesini, sıcaklıkları, reçete grafiğini,
 = Ayarlar
 - Pompa Hızı (0 - 60 Hz): hidrolik kapı pompasının hızı.
 - Tema: Klasik veya Modern. Fırın çalışırken veya duraklatılmışken değiştirilemez.
-- Servis değerleri ve GÜNCELLE yalnızca yetkili servis personeli tarafından açılır.
-- GÜNCELLE, yalnızca siz onaylarsanız internetten yeni program sürümü kurar. Reçeteler ve ayarlar korunur.
 
 = Destek
 SER-MAK Makine - www.sermakmakina.com.tr - info@srmmakina.com

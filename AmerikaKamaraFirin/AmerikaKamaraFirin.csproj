@@ -14,7 +14,6 @@
     <None Remove="View\firin.png" />
     <None Remove="View\images\1.gif" />
     <None Remove="View\images\2.gif" />
-    <None Remove="View\images\3.gif" />
     <None Remove="View\images\AddBtn.png" />
     <None Remove="View\images\background.png" />
     <None Remove="View\images\background2.png" />
@@ -55,7 +54,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Resource Include="View\images\3.gif" />
+    <Resource Include="View\images\loading.gif" />
     <Resource Include="View\images\AddBtn.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>

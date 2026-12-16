@@ -49,33 +49,38 @@
             </Grid>
         </Border>
 
-        <!--  Alarm çubuğu: üst çubuğun yerine gelir  -->
-        <Border x:Name="alarmCubugu" Grid.Row="0" Background="#43211F" BorderBrush="#FF6B6B" BorderThickness="0,0,0,3" Visibility="Collapsed">
-            <DockPanel LastChildFill="True">
-                <Path Width="44" Height="40" Margin="16,0,0,0" VerticalAlignment="Center" Data="M22,3 L42,37 L2,37 Z M22,15 L22,25 M22,31 L22,31.5" Stroke="#FF6B6B" StrokeEndLineCap="Round" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeThickness="3" />
-                <Button x:Name="btnSettingsAlarm" Width="56" Height="56" Margin="0,0,10,0" Click="btnNavbar_Click" VerticalAlignment="Center" DockPanel.Dock="Right" Style="{StaticResource CommandButtonStyle}">
-                    <Path Data="M12,15 A3,3 0 1 1 12,9 A3,3 0 1 1 12,15 M10,2 L14,2 L14.6,5 L16.5,6 L19.4,5 L21.4,8.5 L19,10.6 L19,13.4 L21.4,15.5 L19.4,19 L16.5,18 L14.6,19 L14,22 L10,22 L9.4,19 L7.5,18 L4.6,19 L2.6,15.5 L5,13.4 L5,10.6 L2.6,8.5 L4.6,5 L7.5,6 L9.4,5 Z" Style="{StaticResource ButtonIconPathStyle}" />
-                </Button>
-                <Button x:Name="btnReset" Width="160" Height="54" Margin="0,0,10,0" VerticalAlignment="Center" Click="btnReset_Click" DockPanel.Dock="Right" Foreground="#FF7B7B" Style="{StaticResource CommandButtonStyle}" Tag="Active">
-                    <StackPanel Orientation="Horizontal">
-                        <Path Margin="0,0,8,0" Data="M5,12 A7,7 0 1 0 8,6.2 M8,2 L8,6.5 L12.5,6.5" Style="{StaticResource ButtonIconPathStyle}" />
-                        <TextBlock VerticalAlignment="Center" FontSize="16" Text="{x:Static resx:Resources.m_resetle}" />
-                    </StackPanel>
-                </Button>
-                <Button x:Name="btnSiren" Width="196" Height="54" Margin="0,0,12,0" VerticalAlignment="Center" Click="btnSiren_Click" DockPanel.Dock="Right" Foreground="#FFB347" Style="{StaticResource CommandButtonStyle}" Visibility="Collapsed">
-                    <StackPanel Orientation="Horizontal">
-                        <Path Margin="0,0,8,0" Data="M3,9 L7,9 L12,5 L12,19 L7,15 L3,15 Z M16,9 L22,15 M22,9 L16,15" Style="{StaticResource ButtonIconPathStyle}" />
-                        <TextBlock VerticalAlignment="Center" FontSize="16" Text="{x:Static resx:Resources.m_sireniSustur}" />
-                    </StackPanel>
-                </Button>
-                <StackPanel Margin="14,0,12,0" VerticalAlignment="Center">
-                    <TextBlock x:Name="txtAlarmAdi" FontSize="22" FontWeight="Bold" Foreground="White" TextTrimming="CharacterEllipsis" />
-                    <TextBlock x:Name="txtAlarmSaati" FontSize="15" Foreground="#E8D5D3" />
-                </StackPanel>
-            </DockPanel>
-        </Border>
-
         <Frame x:Name="Pages" Grid.Row="1" NavigationUIVisibility="Hidden" />
+
+        <!--  Alarm kutusu: sayfanın ortasında, arkası hafif görünür; üst çubuk açık kalır.  -->
+        <Grid x:Name="alarmCubugu" Grid.Row="1" Width="560" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed">
+            <Border Background="{DynamicResource CardBackground}" CornerRadius="16" Opacity="0.93" />
+            <Border BorderBrush="{DynamicResource ErrorColor}" BorderThickness="2" CornerRadius="16" />
+            <StackPanel Margin="20,14,20,20">
+                <DockPanel>
+                    <Button Width="48" Height="48" Click="btnAlarmGizle_Click" Content="✕" DockPanel.Dock="Right" VerticalAlignment="Top" Style="{StaticResource CommandButtonStyle}" />
+                    <Path Width="44" Height="40" Margin="0,4,14,0" VerticalAlignment="Top" Data="M22,3 L42,37 L2,37 Z M22,15 L22,25 M22,31 L22,31.5" DockPanel.Dock="Left" Stroke="{DynamicResource ErrorColor}" StrokeEndLineCap="Round" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeThickness="3" />
+                    <!--  Dokununca alarmlar sayfası  -->
+                    <StackPanel Background="Transparent" MouseLeftButtonUp="alarmMetni_Click">
+                        <TextBlock x:Name="txtAlarmAdi" FontSize="22" FontWeight="Bold" Foreground="{DynamicResource PrimaryText}" TextWrapping="Wrap" />
+                        <TextBlock x:Name="txtAlarmSaati" Margin="0,4,0,0" FontSize="15" Foreground="{DynamicResource SecondaryText}" />
+                    </StackPanel>
+                </DockPanel>
+                <StackPanel Margin="0,18,0,0" HorizontalAlignment="Center" Orientation="Horizontal">
+                    <Button x:Name="btnSiren" Width="230" Height="58" Margin="0,0,14,0" Click="btnSiren_Click" Foreground="{DynamicResource WarningColor}" Style="{StaticResource CommandButtonStyle}" Visibility="Collapsed">
+                        <StackPanel Orientation="Horizontal">
+                            <Path Margin="0,0,8,0" Data="M3,9 L7,9 L12,5 L12,19 L7,15 L3,15 Z M16,9 L22,15 M22,9 L16,15" Style="{StaticResource ButtonIconPathStyle}" />
+                            <TextBlock VerticalAlignment="Center" FontSize="16" Text="{x:Static resx:Resources.m_sireniSustur}" />
+                        </StackPanel>
+                    </Button>
+                    <Button x:Name="btnReset" Width="180" Height="58" Click="btnReset_Click" Foreground="{DynamicResource ErrorColor}" Style="{StaticResource CommandButtonStyle}" Tag="Active">
+                        <StackPanel Orientation="Horizontal">
+                            <Path Margin="0,0,8,0" Data="M5,12 A7,7 0 1 0 8,6.2 M8,2 L8,6.5 L12.5,6.5" Style="{StaticResource ButtonIconPathStyle}" />
+                            <TextBlock VerticalAlignment="Center" FontSize="16" Text="{x:Static resx:Resources.m_resetle}" />
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+            </StackPanel>
+        </Grid>
 
         <TextBlock x:Name="lbl_geriSayim" Grid.Row="1" HorizontalAlignment="Center" VerticalAlignment="Center" FontFamily="Consolas" FontSize="80" FontWeight="Bold" Foreground="{DynamicResource ErrorColor}" IsHitTestVisible="False" Visibility="Hidden" />
 
