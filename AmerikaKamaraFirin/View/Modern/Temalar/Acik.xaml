@@ -26,4 +26,7 @@
     <SolidColorBrush x:Key="Recete2Color" Color="#1565C0" />
     <SolidColorBrush x:Key="Grup2Color" Color="#A85500" />
 
+    <SolidColorBrush x:Key="LogoMarkColor" Color="#20252C" />
+    <SolidColorBrush x:Key="LogoAccentColor" Color="#D4A604" />
+
 </ResourceDictionary>

@@ -7,6 +7,7 @@
     xmlns:local="clr-namespace:AmerikaKamaraFirin"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:resx="clr-namespace:AmerikaKamaraFirin"
+    xmlns:uc="clr-namespace:AmerikaKamaraFirin.View.UControl"
     Title="Loading"
     Width="1024"
     Height="768"
@@ -156,6 +157,8 @@
                 </StackPanel>
 
 
+
+                <uc:DataLogo Grid.Row="1" Width="150" Margin="0,0,24,0" HorizontalAlignment="Right" VerticalAlignment="Bottom" />
 
                 <Grid Grid.Row="2">
                     <TextBlock

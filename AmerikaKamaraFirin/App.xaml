@@ -4,6 +4,9 @@
              xmlns:local="clr-namespace:AmerikaKamaraFirin"
              StartupUri="View/Loading.xaml">
     <Application.Resources>
+        <!--  Data Otomasyon logosu; modern temalar bunları değiştirir.  -->
+        <SolidColorBrush x:Key="LogoMarkColor" Color="#C7CDD3"/>
+        <SolidColorBrush x:Key="LogoAccentColor" Color="#D4A604"/>
         <Style x:Key="FlatComboBox" TargetType="ComboBox">
             <Setter Property="SnapsToDevicePixels" Value="True"/>
             <Setter Property="OverridesDefaultStyle" Value="True"/>

@@ -3,6 +3,7 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:resx="clr-namespace:AmerikaKamaraFirin"
+    xmlns:uc="clr-namespace:AmerikaKamaraFirin.View.UControl"
     Title="MainWindow"
     Width="1024"
     Height="768"
@@ -34,6 +35,7 @@
                     <Image Width="66" Height="60" Margin="10,0,0,0" Cursor="Hand" MouseDown="Image_MouseDown" Source="/View/images/logo.png" Stretch="Fill" />
                     <TextBlock Margin="12,0,0,0" VerticalAlignment="Center" FontSize="20" FontWeight="Bold" Foreground="{DynamicResource PrimaryText}" Text="{x:Static resx:Resources.m_kamaraFirini}" />
                 </StackPanel>
+                <uc:DataLogo Height="62" HorizontalAlignment="Center" VerticalAlignment="Center" />
                 <StackPanel Margin="0,0,10,0" HorizontalAlignment="Right" VerticalAlignment="Center" Orientation="Horizontal">
                     <Button x:Name="btnTema" Width="56" Height="56" Margin="0,0,12,0" Click="btnTema_Click" Style="{StaticResource CommandButtonStyle}">
                         <Path x:Name="temaSimge" Style="{StaticResource ButtonIconPathStyle}" />
