@@ -144,8 +144,10 @@ namespace AmerikaKamaraFirin.View.Modern
 
         private void btnNavbar_Click(object sender, RoutedEventArgs e)
         {
-            foreach (var btn in new[] { btnMainPage, btnAlarms, btnRecipe, btnSettings })
+            bool ayarlar = sender == btnSettings || sender == btnSettingsAlarm;
+            foreach (var btn in new[] { btnMainPage, btnAlarms, btnRecipe })
                 btn.Tag = btn == sender ? "Active" : null;
+            btnSettings.Tag = btnSettingsAlarm.Tag = ayarlar ? "Active" : null;
 
             if (sender == btnMainPage)
                 Pages.Navigate(new ModernMainPage());

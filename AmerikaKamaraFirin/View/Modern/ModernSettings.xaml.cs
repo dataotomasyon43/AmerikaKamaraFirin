@@ -36,6 +36,8 @@ namespace AmerikaKamaraFirin.View.Modern
         {
             satirMinTemp.Visibility = gorunum;
             satirTempFark.Visibility = gorunum;
+            satirGuncelle.Visibility = gorunum;
+            txtSurum.Text = "v" + GuncellemeServisi.MevcutSurum;
         }
 
         private void TemaDurumuGuncelle()
@@ -82,6 +84,48 @@ namespace AmerikaKamaraFirin.View.Modern
         private void btnTemaModern_Click(object sender, RoutedEventArgs e)
         {
             TemaServisi.Degistir(TemaServisi.Modern);
+        }
+
+        private async void btnGuncelle_Click(object sender, RoutedEventArgs e)
+        {
+            if (FirinMesgul()) return;
+
+            btnGuncelle.IsEnabled = false;
+            try
+            {
+                txtGuncelleme.Text = AmerikaKamaraFirin.Resources.m_denetleniyor;
+                var yeni = await GuncellemeServisi.Denetle();
+                if (yeni == null)
+                {
+                    txtGuncelleme.Text = AmerikaKamaraFirin.Resources.m_guncel;
+                    return;
+                }
+
+                txtGuncelleme.Text = "v" + yeni.Value.Surum;
+                var cevap = MessageBox.Show(string.Format(AmerikaKamaraFirin.Resources.m_guncellensinMi, yeni.Value.Surum),
+                    AmerikaKamaraFirin.Resources.m_guncelle, MessageBoxButton.YesNo, MessageBoxImage.Question);
+                if (cevap != MessageBoxResult.Yes || FirinMesgul()) return;
+
+                txtGuncelleme.Text = AmerikaKamaraFirin.Resources.m_indiriliyor;
+                await GuncellemeServisi.IndirVeKur(yeni.Value.Adres);
+                Application.Current.Shutdown();
+            }
+            catch (Exception ex)
+            {
+                txtGuncelleme.Text = AmerikaKamaraFirin.Resources.m_guncellemeHatasi + " " + ex.Message;
+            }
+            finally
+            {
+                btnGuncelle.IsEnabled = true;
+            }
+        }
+
+        /// <summary>Güncelleme programı yeniden başlattığı için fırın çalışırken yapılmaz.</summary>
+        private bool FirinMesgul()
+        {
+            if (!TemaServisi.Kilitli) return false;
+            txtGuncelleme.Text = AmerikaKamaraFirin.Resources.m_guncellemeKilitli;
+            return true;
         }
 
         private void btnServis_Click(object sender, RoutedEventArgs e)

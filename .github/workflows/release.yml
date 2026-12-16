@@ -1,0 +1,27 @@
+name: Build and Release
+
+on:
+  push:
+    branches: [main, modern-tema]
+    paths: ['AmerikaKamaraFirin/**', '.github/workflows/release.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - name: Publish
+        run: dotnet publish AmerikaKamaraFirin/AmerikaKamaraFirin.csproj -c Release -r win-x64 --self-contained false -p:Version=1.0.${{ github.run_number }} -o publish
+      - name: Zip
+        run: Compress-Archive -Path publish/* -DestinationPath AmerikaKamaraFirin.zip
+      - name: Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create v1.0.${{ github.run_number }} AmerikaKamaraFirin.zip --target ${{ github.sha }} --title "v1.0.${{ github.run_number }}" --generate-notes

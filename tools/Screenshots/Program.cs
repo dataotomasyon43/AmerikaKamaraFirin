@@ -129,6 +129,8 @@ internal static class Program
         {
             ((UIElement)page.FindName("satirMinTemp")).Visibility = Visibility.Visible;
             ((UIElement)page.FindName("satirTempFark")).Visibility = Visibility.Visible;
+            ((UIElement)page.FindName("satirGuncelle")).Visibility = Visibility.Visible;
+            ((TextBlock)page.FindName("txtSurum")).Text = "v1.0.0";
         });
 
         // Açık tema tasarımı (10) fırın durmuşken

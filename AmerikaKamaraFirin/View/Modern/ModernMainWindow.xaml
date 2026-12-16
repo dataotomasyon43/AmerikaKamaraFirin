@@ -42,6 +42,9 @@
                         <ComboBoxItem Content="EN" Tag="en-US" />
                         <ComboBoxItem Content="TR" Tag="tr-TR" />
                     </ComboBox>
+                    <Button x:Name="btnSettings" Width="56" Height="56" Margin="12,0,0,0" Click="btnNavbar_Click" Style="{StaticResource CommandButtonStyle}">
+                        <Path Data="M12,15 A3,3 0 1 1 12,9 A3,3 0 1 1 12,15 M10,2 L14,2 L14.6,5 L16.5,6 L19.4,5 L21.4,8.5 L19,10.6 L19,13.4 L21.4,15.5 L19.4,19 L16.5,18 L14.6,19 L14,22 L10,22 L9.4,19 L7.5,18 L4.6,19 L2.6,15.5 L5,13.4 L5,10.6 L2.6,8.5 L4.6,5 L7.5,6 L9.4,5 Z" Style="{StaticResource ButtonIconPathStyle}" />
+                    </Button>
                 </StackPanel>
             </Grid>
         </Border>
@@ -50,6 +53,9 @@
         <Border x:Name="alarmCubugu" Grid.Row="0" Background="#43211F" BorderBrush="#FF6B6B" BorderThickness="0,0,0,3" Visibility="Collapsed">
             <DockPanel LastChildFill="True">
                 <Path Width="44" Height="40" Margin="16,0,0,0" VerticalAlignment="Center" Data="M22,3 L42,37 L2,37 Z M22,15 L22,25 M22,31 L22,31.5" Stroke="#FF6B6B" StrokeEndLineCap="Round" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeThickness="3" />
+                <Button x:Name="btnSettingsAlarm" Width="56" Height="56" Margin="0,0,10,0" Click="btnNavbar_Click" VerticalAlignment="Center" DockPanel.Dock="Right" Style="{StaticResource CommandButtonStyle}">
+                    <Path Data="M12,15 A3,3 0 1 1 12,9 A3,3 0 1 1 12,15 M10,2 L14,2 L14.6,5 L16.5,6 L19.4,5 L21.4,8.5 L19,10.6 L19,13.4 L21.4,15.5 L19.4,19 L16.5,18 L14.6,19 L14,22 L10,22 L9.4,19 L7.5,18 L4.6,19 L2.6,15.5 L5,13.4 L5,10.6 L2.6,8.5 L4.6,5 L7.5,6 L9.4,5 Z" Style="{StaticResource ButtonIconPathStyle}" />
+                </Button>
                 <Button x:Name="btnReset" Width="160" Height="54" Margin="0,0,10,0" VerticalAlignment="Center" Click="btnReset_Click" DockPanel.Dock="Right" Foreground="#FF7B7B" Style="{StaticResource CommandButtonStyle}" Tag="Active">
                     <StackPanel Orientation="Horizontal">
                         <Path Margin="0,0,8,0" Data="M5,12 A7,7 0 1 0 8,6.2 M8,2 L8,6.5 L12.5,6.5" Style="{StaticResource ButtonIconPathStyle}" />
@@ -75,7 +81,7 @@
 
         <!--  Alt menü  -->
         <Border Grid.Row="2" Background="{DynamicResource SidebarBackground}">
-            <UniformGrid Columns="4">
+            <UniformGrid Columns="3">
                 <Button x:Name="btnMainPage" Click="btnNavbar_Click" Style="{StaticResource NavButtonStyle}" Tag="Active">
                     <StackPanel Orientation="Horizontal">
                         <Path Margin="0,0,10,0" Data="M3,11 L12,3 L21,11 M5,9.5 L5,21 L10,21 L10,15 L14,15 L14,21 L19,21 L19,9.5" Style="{StaticResource ButtonIconPathStyle}" />
@@ -92,12 +98,6 @@
                     <StackPanel Orientation="Horizontal">
                         <Path Margin="0,0,10,0" Data="M5,3 L19,3 L19,21 L5,21 Z M9,8 L15,8 M9,12 L15,12 M9,16 L13,16" Style="{StaticResource ButtonIconPathStyle}" />
                         <TextBlock VerticalAlignment="Center" Text="{x:Static resx:Resources.m_receteler}" />
-                    </StackPanel>
-                </Button>
-                <Button x:Name="btnSettings" Click="btnNavbar_Click" Style="{StaticResource NavButtonStyle}">
-                    <StackPanel Orientation="Horizontal">
-                        <Path Margin="0,0,10,0" Data="M3,6 L13,6 M18,6 L21,6 M16,4 L16,8 M3,12 L6,12 M11,12 L21,12 M9,10 L9,14 M3,18 L14,18 M19,18 L21,18 M17,16 L17,20" Style="{StaticResource ButtonIconPathStyle}" />
-                        <TextBlock VerticalAlignment="Center" Text="{x:Static resx:Resources.m_ayarlar}" />
                     </StackPanel>
                 </Button>
             </UniformGrid>

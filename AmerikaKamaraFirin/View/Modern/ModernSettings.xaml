@@ -119,6 +119,16 @@
                     </DockPanel>
                 </Border>
 
+                <Border x:Name="satirGuncelle" Style="{StaticResource SatirCizgisi}" Visibility="Collapsed">
+                    <DockPanel>
+                        <Button x:Name="btnGuncelle" Width="170" Height="60" Margin="0,0,56,0" Click="btnGuncelle_Click" DockPanel.Dock="Right" Content="{x:Static resx:Resources.m_guncelle}" Style="{StaticResource CommandButtonStyle}" />
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock x:Name="txtSurum" Style="{StaticResource BaslikStyle}" />
+                            <TextBlock x:Name="txtGuncelleme" Style="{StaticResource AltYaziStyle}" TextWrapping="Wrap" />
+                        </StackPanel>
+                    </DockPanel>
+                </Border>
+
                 <Border Style="{StaticResource SatirCizgisi}">
                     <DockPanel>
                         <Button x:Name="btnTemaModern" Width="150" Height="60" Click="btnTemaModern_Click" DockPanel.Dock="Right" Style="{StaticResource CommandButtonStyle}" />

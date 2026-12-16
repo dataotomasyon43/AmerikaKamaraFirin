@@ -645,4 +645,25 @@
   <data name="m_temaYenidenAcilir" xml:space="preserve">
     <value>The program restarts after a change</value>
   </data>
+  <data name="m_guncelle" xml:space="preserve">
+    <value>UPDATE</value>
+  </data>
+  <data name="m_denetleniyor" xml:space="preserve">
+    <value>Checking...</value>
+  </data>
+  <data name="m_guncel" xml:space="preserve">
+    <value>The program is up to date</value>
+  </data>
+  <data name="m_guncellensinMi" xml:space="preserve">
+    <value>Install version {0}? The program will restart.</value>
+  </data>
+  <data name="m_indiriliyor" xml:space="preserve">
+    <value>Downloading...</value>
+  </data>
+  <data name="m_guncellemeHatasi" xml:space="preserve">
+    <value>Update failed:</value>
+  </data>
+  <data name="m_guncellemeKilitli" xml:space="preserve">
+    <value>Cannot update while the oven is running</value>
+  </data>
 </root>

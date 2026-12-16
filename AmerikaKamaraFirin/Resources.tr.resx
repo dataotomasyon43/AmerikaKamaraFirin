@@ -645,4 +645,25 @@
   <data name="m_temaYenidenAcilir" xml:space="preserve">
     <value>Değişince program yeniden açılır</value>
   </data>
+  <data name="m_guncelle" xml:space="preserve">
+    <value>GÜNCELLE</value>
+  </data>
+  <data name="m_denetleniyor" xml:space="preserve">
+    <value>Denetleniyor...</value>
+  </data>
+  <data name="m_guncel" xml:space="preserve">
+    <value>Program güncel</value>
+  </data>
+  <data name="m_guncellensinMi" xml:space="preserve">
+    <value>{0} sürümü kurulsun mu? Program yeniden başlayacak.</value>
+  </data>
+  <data name="m_indiriliyor" xml:space="preserve">
+    <value>İndiriliyor...</value>
+  </data>
+  <data name="m_guncellemeHatasi" xml:space="preserve">
+    <value>Güncelleme başarısız:</value>
+  </data>
+  <data name="m_guncellemeKilitli" xml:space="preserve">
+    <value>Fırın çalışırken güncelleme yapılamaz</value>
+  </data>
 </root>

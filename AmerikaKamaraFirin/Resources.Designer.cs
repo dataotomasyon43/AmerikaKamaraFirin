@@ -1494,6 +1494,48 @@ namespace AmerikaKamaraFirin {
             }
         }
 
+        public static string m_guncelle {
+            get {
+                return ResourceManager.GetString("m_guncelle", resourceCulture);
+            }
+        }
+        
+        public static string m_denetleniyor {
+            get {
+                return ResourceManager.GetString("m_denetleniyor", resourceCulture);
+            }
+        }
+        
+        public static string m_guncel {
+            get {
+                return ResourceManager.GetString("m_guncel", resourceCulture);
+            }
+        }
+        
+        public static string m_guncellensinMi {
+            get {
+                return ResourceManager.GetString("m_guncellensinMi", resourceCulture);
+            }
+        }
+        
+        public static string m_indiriliyor {
+            get {
+                return ResourceManager.GetString("m_indiriliyor", resourceCulture);
+            }
+        }
+        
+        public static string m_guncellemeHatasi {
+            get {
+                return ResourceManager.GetString("m_guncellemeHatasi", resourceCulture);
+            }
+        }
+        
+        public static string m_guncellemeKilitli {
+            get {
+                return ResourceManager.GetString("m_guncellemeKilitli", resourceCulture);
+            }
+        }
+        
         public static string m_ayarlar {
             get {
                 return ResourceManager.GetString("m_ayarlar", resourceCulture);
