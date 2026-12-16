@@ -4,8 +4,10 @@ using System.Reflection;
 using System.Text.Json;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Documents;
 using AmerikaKamaraFirin;
 using AmerikaKamaraFirin.View;
+using AmerikaKamaraFirin.View.Modern;
 
 namespace MYG.Screenshots;
 
@@ -26,12 +28,15 @@ internal static class Program
         var outDir = Path.GetFullPath(args.Length > 0 ? args[0] : Path.Combine("docs", "screenshots"));
         try
         {
-            Shot.Watchdog(90);
+            Shot.Watchdog(120);
             var tr = new CultureInfo("tr-TR");
             CultureInfo.DefaultThreadCurrentCulture = tr;
             CultureInfo.DefaultThreadCurrentUICulture = tr;
             Thread.CurrentThread.CurrentCulture = tr;
             Thread.CurrentThread.CurrentUICulture = tr;
+
+            // lang.txt ve status_log.txt göreli yolla okunur/yazılır: gerçek dosyalara dokunulmasın
+            Environment.CurrentDirectory = AppDomain.CurrentDomain.BaseDirectory;
 
             Shot.UseResourcesOf(typeof(App).Assembly);
             // Uygulamanın kaynakları (App.xaml) yüklenir ama açılış kodu (StartupUri = Loading: PLC bağlantısı) ÇALIŞMAZ
@@ -79,6 +84,8 @@ internal static class Program
             Shot.Save(host, Path.Combine(outDir, "03-alarmlar.png"));
             host.Close();
 
+            ModernShots(Path.Combine(outDir, "modern"));
+
             Demo.Cleanup();
             Environment.Exit(0);
             return 0;
@@ -90,6 +97,101 @@ internal static class Program
             return 1;
         }
     }
+
+    /// <summary>Modern tema ekranları (dosya numaraları docs/tasarim ile aynı).</summary>
+    private static void ModernShots(string dir)
+    {
+        Demo.Cleanup();
+        Demo.CreateRecipes();
+
+        Demo.FillStopped();
+        ModernShot(dir, "01-ana-sayfa-durmus.png", null);
+
+        Demo.FillPlcValues();
+        ModernShot(dir, "02-ana-sayfa-calisiyor.png", null);
+
+        Demo.FillAlarms();
+        SetPlc("r_siren", true);
+        ModernShot(dir, "03-ana-sayfa-alarm.png", null);
+        ModernShot(dir, "06-alarmlar.png", "btnAlarms");
+        Demo.CreateStatusLog();
+        ModernShot(dir, "07-gecmis-alarmlar.png", "btnAlarms", page => Click(page, "btnGecmis"));
+
+        Globals.HataIcerigi = "";
+        SetPlc("r_siren", false);
+        ModernShot(dir, "04-receteler.png", "btnRecipe");
+        ModernEditShot(dir, "05-recete-duzenle.png");
+
+        // Ayarlar tasarımdaki gibi fırın durmuşken
+        Demo.FillStopped();
+        ModernShot(dir, "08-ayarlar.png", "btnSettings");
+        ModernShot(dir, "09-ayarlar-servis.png", "btnSettings", page =>
+        {
+            ((UIElement)page.FindName("satirMinTemp")).Visibility = Visibility.Visible;
+            ((UIElement)page.FindName("satirTempFark")).Visibility = Visibility.Visible;
+        });
+
+        // Açık tema tasarımı (10) fırın durmuşken
+        MainPage.SetSetting("ModernAcik", 1);
+        ModernShot(dir, "10-acik-tema.png", null);
+        MainPage.SetSetting("ModernAcik", 0);
+    }
+
+    private static Window OpenModern(string navButton, out ModernMainWindow window)
+    {
+        window = new ModernMainWindow(); // Loaded çalışmaz: zamanlayıcılar ve PLC döngüsü başlamaz
+        ((ComboBox)window.FindName("cmbLanguage")).SelectedIndex = 1; // TR
+        var host = Shot.Adopt(window, 1024, 768);
+        if (navButton != null)
+            Invoke(window, "btnNavbar_Click", window.FindName(navButton), new RoutedEventArgs());
+        Shot.Pump(800);
+        return host;
+    }
+
+    private static void ModernShot(string dir, string file, string navButton, Action<Page> prepare = null)
+    {
+        var host = OpenModern(navButton, out var window);
+        prepare?.Invoke((Page)((Frame)window.FindName("Pages")).Content);
+        Invoke(window, "UItimerTick", null, EventArgs.Empty); // alarm çubuğu, sayfa TimerAction'ı, geri sayım
+        Shot.Pump(300);
+        Shot.Save(host, Path.Combine(dir, file));
+        host.Close();
+    }
+
+    /// <summary>Düzenleme penceresi modaldır: içeriği reçeteler sayfasının üstüne bindirilip çizilir.</summary>
+    private static void ModernEditShot(string dir, string file)
+    {
+        var host = OpenModern("btnRecipe", out _);
+
+        var edit = new ModernReceteDuzenle(Demo.FirstRecipe);
+        var content = (UIElement)edit.Content;
+        var resources = edit.Resources;
+        edit.Content = null;
+        edit.Resources = new ResourceDictionary();
+        var overlay = new Border { Background = edit.Background, Child = content, Resources = resources };
+        TextElement.SetFontFamily(overlay, edit.FontFamily);
+
+        var root = (Border)host.Content;
+        var main = root.Child;
+        root.Child = null;
+        var grid = new Grid();
+        grid.Children.Add(main);
+        grid.Children.Add(overlay);
+        root.Child = grid;
+
+        Shot.Pump(800);
+        Shot.Save(host, Path.Combine(dir, file));
+        host.Close();
+    }
+
+    private static void Click(Page page, string button)
+    {
+        ((Button)page.FindName(button)).RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Primitives.ButtonBase.ClickEvent));
+        Shot.Pump(300);
+    }
+
+    private static void Invoke(object target, string method, params object[] args) =>
+        target.GetType().GetMethod(method, Private)!.Invoke(target, args);
 
     private static MainWindow NewWindow(string activePage)
     {
@@ -162,6 +264,7 @@ internal static class Demo
         Program.SetPlc("r_veriGeldi", true);
         Program.SetPlc("r_step", step);
         Program.SetPlc("r_total_elapsed_time", (int)elapsedSec);
+        Program.SetPlc("r_elapsedTime", 2400); // ilk iki adım 80 dk; aktif adımda 40 dk
         Program.SetPlc("r_Tc1", (int)Math.Round(tc1));
         Program.SetPlc("r_Tc2", (int)Math.Round(tc2));
         Program.SetPlc("r_Tc1recete", 213);
@@ -220,8 +323,40 @@ internal static class Demo
                             + "/2025-03-14 09:47:03 - TC2 sıcaklık sensörü hatalı";
     }
 
+    public static Recete FirstRecipe => Recipes[0];
+
+    /// <summary>Fırın durmuş: canlı veri yok, klepe ayarları settings.xml'den.</summary>
+    public static void FillStopped()
+    {
+        FillPlcValues(); // kapılar ve klepeler
+        Globals.LiveDataList = [];
+        Globals.lastRecordedTime = 0;
+        Program.SetPlc("r_firinDurum", false);
+        Program.SetPlc("r_step", 0);
+        Program.SetPlc("r_total_elapsed_time", 0);
+        Program.SetPlc("r_Tc1", 24);
+        Program.SetPlc("r_Tc2", 23);
+        Program.SetPlc("r_Tc1recete", 0);
+        Program.SetPlc("r_Tc2recete", 0);
+        Program.SetPlc("r_akim1Ort", 0);
+        Program.SetPlc("r_akim2Ort", 0);
+        Program.SetPlc("w_surucuFrekans", (ushort)50);
+        Program.SetPlc("w_minTemp", 150);
+        Program.SetPlc("w_tcfarkhata", 15);
+    }
+
+    public static void CreateStatusLog() =>
+        File.WriteAllLines(Path.Combine(BaseDir, "status_log.txt"),
+        [
+            "2025-03-12 16:05:11 - Fan termik hatası",
+            "2025-03-13 08:30:45 - Acil stop basıldı",
+            "2025-03-14 09:42:17 - Grup 2 Faz 3 akım hatası",
+            "2025-03-14 09:47:03 - TC2 sıcaklık sensörü hatalı",
+        ]);
+
     public static void Cleanup()
     {
+        try { File.Delete(Path.Combine(BaseDir, "status_log.txt")); } catch { }
         Globals.HataIcerigi = "";
         try { Directory.Delete(RecipesDir, recursive: true); } catch { }
         try { File.Delete(Path.Combine(BaseDir, "settings.xml")); } catch { }
