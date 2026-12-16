@@ -333,6 +333,7 @@ namespace AmerikaKamaraFirin.View.Modern
 
             // Reçete G1 eğrisi
             var polyline = YeniEgri("Recete1Color");
+            polyline.StrokeThickness = 4; // G2 ile çakışınca G1 de görünsün
             double now = 0;
             polyline.Points.Add(new Point(0, h));
             foreach (var adim in adimlar)
