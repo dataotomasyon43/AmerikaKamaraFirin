@@ -65,7 +65,7 @@ namespace AmerikaKamaraFirin.View.Modern
             int max = buton == btnFrekans ? 60 : buton == btnMinTemp ? 900 : 200;
             string eski = buton.Content?.ToString() ?? "";
 
-            var num = new Numpad(eski, 0, max);
+            var num = new Numpad(eski, buton == btnTempFark ? 5 : 0, max);
             if (num.ShowDialog() != true || num.GirilenMetin == eski) return;
 
             buton.Content = num.GirilenMetin;
@@ -88,44 +88,9 @@ namespace AmerikaKamaraFirin.View.Modern
 
         private async void btnGuncelle_Click(object sender, RoutedEventArgs e)
         {
-            if (FirinMesgul()) return;
-
             btnGuncelle.IsEnabled = false;
-            try
-            {
-                txtGuncelleme.Text = AmerikaKamaraFirin.Resources.m_denetleniyor;
-                var yeni = await GuncellemeServisi.Denetle();
-                if (yeni == null)
-                {
-                    txtGuncelleme.Text = AmerikaKamaraFirin.Resources.m_guncel;
-                    return;
-                }
-
-                txtGuncelleme.Text = "v" + yeni.Value.Surum;
-                var cevap = MessageBox.Show(string.Format(AmerikaKamaraFirin.Resources.m_guncellensinMi, yeni.Value.Surum),
-                    AmerikaKamaraFirin.Resources.m_guncelle, MessageBoxButton.YesNo, MessageBoxImage.Question);
-                if (cevap != MessageBoxResult.Yes || FirinMesgul()) return;
-
-                txtGuncelleme.Text = AmerikaKamaraFirin.Resources.m_indiriliyor;
-                await GuncellemeServisi.IndirVeKur(yeni.Value.Adres);
-                Application.Current.Shutdown();
-            }
-            catch (Exception ex)
-            {
-                txtGuncelleme.Text = AmerikaKamaraFirin.Resources.m_guncellemeHatasi + " " + ex.Message;
-            }
-            finally
-            {
-                btnGuncelle.IsEnabled = true;
-            }
-        }
-
-        /// <summary>Güncelleme programı yeniden başlattığı için fırın çalışırken yapılmaz.</summary>
-        private bool FirinMesgul()
-        {
-            if (!TemaServisi.Kilitli) return false;
-            txtGuncelleme.Text = AmerikaKamaraFirin.Resources.m_guncellemeKilitli;
-            return true;
+            await GuncellemeServisi.ElleGuncelle(m => txtGuncelleme.Text = m);
+            btnGuncelle.IsEnabled = true;
         }
 
         private void btnServis_Click(object sender, RoutedEventArgs e)

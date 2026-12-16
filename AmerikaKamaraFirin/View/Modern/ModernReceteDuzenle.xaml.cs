@@ -77,7 +77,7 @@ namespace AmerikaKamaraFirin.View.Modern
 
         private static string? DegerIste(Button buton)
         {
-            var num = new Numpad(buton.Content?.ToString() ?? "", 0, UstSinir((string)buton.Tag));
+            var num = new Numpad(buton.Content?.ToString() ?? "", (string)buton.Tag == "Sure" ? 1 : 0, UstSinir((string)buton.Tag));
             return num.ShowDialog() == true ? num.GirilenMetin : null;
         }
 
@@ -135,7 +135,7 @@ namespace AmerikaKamaraFirin.View.Modern
         {
             if (int.TryParse(yeniSicaklik1.Content.ToString(), out int sicaklik1) &&
                 int.TryParse(yeniSicaklik2.Content.ToString(), out int sicaklik2) &&
-                int.TryParse(yeniSure.Content.ToString(), out int sure) &&
+                int.TryParse(yeniSure.Content.ToString(), out int sure) && sure >= 1 &&
                 int.TryParse(yeniBaca1.Content.ToString(), out int baca1) &&
                 int.TryParse(yeniBaca2.Content.ToString(), out int baca2))
             {
@@ -163,6 +163,12 @@ namespace AmerikaKamaraFirin.View.Modern
 
         private void Kaydet_Click(object sender, RoutedEventArgs e)
         {
+            if (kopya.Adimlar.Any(a => a.SureDakika < 1))
+            {
+                MessageBox.Show(AmerikaKamaraFirin.Resources.m_adimSuresiEnAz);
+                return;
+            }
+
             if (kopya.Adi != eskiAd)
             {
                 // Reçete adı değiştiğinde eski dosyayı sil

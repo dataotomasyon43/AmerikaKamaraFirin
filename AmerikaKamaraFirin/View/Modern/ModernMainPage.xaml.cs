@@ -59,12 +59,6 @@ namespace AmerikaKamaraFirin.View.Modern
 
         public void TimerAction()
         {
-            if (FirinKontrol.AyarSenkronVeReceteBitti())
-            {
-                var msg = new Message(Res.receteTamam);
-                msg.Show();
-            }
-
             // ---- Fırın durumu, hedef satırı, kilitler ----
             bool durduruldu = !Plc.r_firinDurum && Plc.r_total_elapsed_time == 0;
             string durumBaslik = Res.Machine_Statu.Replace(" :", ":");
@@ -127,8 +121,6 @@ namespace AmerikaKamaraFirin.View.Modern
             }
 
             // ---- Adım yükleme ve canlı grafik ----
-            FirinKontrol.AdimYukle();
-
             if (Plc.plcokundu && Plc.r_firinDurum)
             {
                 double toplamSure = Globals.seciliRecete?.Adimlar?.Sum(a => a.SureDakika) * 60 ?? 3600;
@@ -254,6 +246,7 @@ namespace AmerikaKamaraFirin.View.Modern
         private void btnReceteSec_Click(object sender, RoutedEventArgs e)
         {
             // Klasik btnReceteSec_Click ile aynı iş.
+            FirinKontrol.AktifReceteSec(comboBox.SelectedItem as Recete);
             CreateTrendCanvas();
             Globals.comboIndex = comboBox.SelectedIndex;
             Globals.LiveDataList.Clear();
@@ -287,10 +280,7 @@ namespace AmerikaKamaraFirin.View.Modern
                 }
             }
 
-            if (comboBox.Items.Count == 0)
-                return;
-
-            comboBox.SelectedIndex = comboBox.Items.Count > Globals.comboIndex && Globals.comboIndex >= 0 ? Globals.comboIndex : 0;
+            FirinKontrol.SayfaReceteSecimi(comboBox);
         }
 
         // ---- Grafik: klasik MainPage hesabı + eksen yazıları ----
@@ -303,7 +293,6 @@ namespace AmerikaKamaraFirin.View.Modern
             trendGraph.Children.Clear();
             eksenCanvas.Children.Clear();
 
-            Globals.seciliRecete = comboBox.SelectedItem as Recete;
             if (Globals.seciliRecete == null || Globals.seciliRecete.Adimlar == null || Globals.seciliRecete.Adimlar.Count < 1)
                 return;
 

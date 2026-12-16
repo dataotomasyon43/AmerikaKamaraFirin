@@ -132,6 +132,8 @@ namespace AmerikaKamaraFirin
         //-----------------------------------------------------------------------------------------------------------------------------------------------
 
         public static bool plcoku = false;
+        /// <summary>Açılıştan beri fırın durumu PLC'den en az bir kez okundu mu.</summary>
+        public static bool durumOkundu = false;
         public static bool plcokundu = false;
         public static bool plcyazokundu = false;
         public static bool plcyaz = false;
@@ -184,6 +186,7 @@ namespace AmerikaKamaraFirin
                 {
                     deneme = 0;
                     plcokundu = true;
+                    durumOkundu = true;
                     if (Globals.seciliRecete != null && Globals.seciliRecete.Adimlar.Count > 0)
                     {
                         double toplamSureSn = Globals.seciliRecete.Adimlar.Sum(a => a.SureDakika) * 60;

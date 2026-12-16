@@ -640,7 +640,7 @@
     <value>900 at most</value>
   </data>
   <data name="m_aralik0_200" xml:space="preserve">
-    <value>Between 0 and 200</value>
+    <value>Between 5 and 200</value>
   </data>
   <data name="m_temaYenidenAcilir" xml:space="preserve">
     <value>The program restarts after a change</value>
@@ -665,5 +665,14 @@
   </data>
   <data name="m_guncellemeKilitli" xml:space="preserve">
     <value>Cannot update while the oven is running</value>
+  </data>
+  <data name="m_adimReceteYok" xml:space="preserve">
+    <value>Step not loaded: no recipe selected</value>
+  </data>
+  <data name="m_adimAralikDisi" xml:space="preserve">
+    <value>Step not loaded: step number is outside the recipe</value>
+  </data>
+  <data name="m_adimSuresiEnAz" xml:space="preserve">
+    <value>Step duration must be at least 1 minute</value>
   </data>
 </root>

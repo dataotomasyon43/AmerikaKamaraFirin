@@ -29,6 +29,7 @@ namespace AmerikaKamaraFirin.View.Modern
 
         public ModernMainWindow()
         {
+            FirinKontrol.AktifReceteYukle();
             InitializeComponent();
             TemaUygula(MainPage.GetSetting("ModernAcik") == 1);
             Pages.Navigated += (s, e) => TemaSayfayaUygula(e.Content);
@@ -74,6 +75,9 @@ namespace AmerikaKamaraFirin.View.Modern
         private void UItimerTick(object? sender, EventArgs e)
         {
             AlarmCubuguGuncelle();
+
+            if (FirinKontrol.Tik())
+                new Message(AmerikaKamaraFirin.Resources.receteTamam).Show();
 
             var currentPage = Pages.Content as dynamic;
             if (currentPage != null && currentPage?.GetType().GetMethod("TimerAction") != null)

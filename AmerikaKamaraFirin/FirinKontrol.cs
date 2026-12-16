@@ -1,19 +1,140 @@
 using AmerikaKamaraFirin.View;
 using Sharp7;
+using System.IO;
+using System.Text.Json;
+using System.Windows.Controls;
+using Resources = AmerikaKamaraFirin.Resources;
 
 namespace AmerikaKamaraFirin
 {
     /// <summary>
     /// Klasik ve modern arayüzün ortak kullandığı PLC işlemleri.
-    /// Gövdeler klasik ekranlardaki karşılıklarından birebir taşınmıştır (davranış aynı).
     /// </summary>
     internal static class FirinKontrol
     {
+        private static bool receteBittiBildirildi;
+        private static bool adimHatasiBildirildi;
+
+        private static string AktifReceteYolu => Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "AktifRecete.json");
+
+        /// <summary>Fırın çalışıyor/duraklatılmış ya da durumu henüz PLC'den okunmadı: aktif reçete değiştirilmez.</summary>
+        private static bool Mesgul => !Plc.durumOkundu || TemaServisi.Kilitli;
+
+        /// <summary>
+        /// Ana pencerenin her UI tikinde, hangi sayfa açık olursa olsun çağrılır.
+        /// Reçete yeni tamamlandıysa bir kez true döner.
+        /// </summary>
+        public static bool Tik()
+        {
+            bool receteBitti = AyarSenkronVeReceteBitti();
+            AktifReceteTazele();
+            AdimYukle();
+            return receteBitti;
+        }
+
+        /// <summary>Açılışta, KAYDET ile saklanan reçete kopyasını yükler.</summary>
+        public static void AktifReceteYukle()
+        {
+            if (!File.Exists(AktifReceteYolu)) return;
+            try
+            {
+                var recete = JsonSerializer.Deserialize<Recete>(File.ReadAllText(AktifReceteYolu));
+                if (recete?.Adimlar?.Count > 0) Globals.seciliRecete = recete;
+            }
+            catch (Exception ex)
+            {
+                Globals.UpdateStatus($"{Resources.recete_okunurken_hata_olustu}: {ex.Message}", true);
+            }
+        }
+
+        /// <summary>KAYDET: reçetenin tam kopyasını aktif yapar ve dosyaya yazar.</summary>
+        public static void AktifReceteSec(Recete? recete)
+        {
+            if (recete == null) return;
+            string json = JsonSerializer.Serialize(recete);
+            Globals.seciliRecete = JsonSerializer.Deserialize<Recete>(json)!;
+            try
+            {
+                File.WriteAllText(AktifReceteYolu + ".tmp", json);
+                File.Move(AktifReceteYolu + ".tmp", AktifReceteYolu, true);
+            }
+            catch (Exception ex)
+            {
+                Globals.UpdateStatus($"AktifRecete.json: {ex.Message}", true);
+            }
+        }
+
+        /// <summary>
+        /// Ana sayfa açılırken listedeki seçimi ada göre yapar. Fırın durmuşken listedeki güncel hali aktif olur;
+        /// çalışırken veya duraklatılmışken aktif reçete değişmez.
+        /// </summary>
+        public static void SayfaReceteSecimi(ComboBox liste)
+        {
+            var aktif = Globals.seciliRecete;
+            var ayni = liste.Items.OfType<Recete>().FirstOrDefault(r => r.Adi == aktif?.Adi);
+
+            if (aktif != null && ayni != null)
+            {
+                liste.SelectedItem = ayni;
+                if (!Mesgul) Uygula(ayni);
+                return;
+            }
+
+            if (aktif != null && Mesgul)
+            {
+                liste.Items.Add(aktif); // silinmiş veya adı değişmiş olsa da çalışan reçete görünür
+                liste.SelectedItem = aktif;
+                return;
+            }
+
+            // Aktif reçete yok ya da fırın dururken silinmiş: sıra numarasıyla seçim.
+            if (liste.Items.Count > 0)
+                liste.SelectedIndex = Globals.comboIndex >= 0 && Globals.comboIndex < liste.Items.Count ? Globals.comboIndex : 0;
+
+            if (liste.SelectedItem is Recete secilen)
+            {
+                if (aktif == null) Globals.seciliRecete = secilen;
+                else Uygula(secilen);
+            }
+            else if (!Mesgul)
+            {
+                Globals.seciliRecete = null;
+                try { File.Delete(AktifReceteYolu); } catch { }
+            }
+        }
+
+        private static void Uygula(Recete recete)
+        {
+            // Kayıt dosyası yoksa (henüz KAYDET yapılmadı) yalnız bellekte tutulur.
+            if (File.Exists(AktifReceteYolu)) AktifReceteSec(recete);
+            else Globals.seciliRecete = recete;
+        }
+
+        /// <summary>Fırın dururken aktif reçete düzenlendiyse, sayfa açılmadan da yeni değerler kullanılır.</summary>
+        private static void AktifReceteTazele()
+        {
+            var aktif = Globals.seciliRecete;
+            if (Mesgul || aktif == null || !File.Exists(AktifReceteYolu)) return;
+
+            string yol = Path.Combine(MainPage.RecipesFolder, Globals.RemoveTurkishAndSpecialChars(aktif.Adi) + ".json");
+            try
+            {
+                if (!File.Exists(yol)) return;
+                var disk = JsonSerializer.Deserialize<Recete>(File.ReadAllText(yol));
+                if (disk?.Adi == aktif.Adi && JsonSerializer.Serialize(disk) != JsonSerializer.Serialize(aktif))
+                    AktifReceteSec(disk);
+            }
+            catch { } // dosya o an yazılıyor olabilir; sonraki tikte yeniden denenir
+        }
+
+        /// <summary>PLC'ye yazılacak TC fark eşiği; 1 ve altı PLC haberleşme döngüsünü durdurur.</summary>
+        private static int TempFarkAyari => Math.Clamp(MainPage.GetSetting("TempFark"), 5, 200);
+
         /// <summary>
         /// MainPage.TimerAction başındaki ayar senkronu + reçete tamam bitinin temizlenmesi.
-        /// Reçete tamamlandıysa true döner; mesajı çağıran sayfa gösterir.
+        /// Reçete tamamlandıysa bir kez true döner.
         /// </summary>
-        public static bool AyarSenkronVeReceteBitti()
+        private static bool AyarSenkronVeReceteBitti()
         {
             bool receteBitti = false;
 
@@ -22,7 +143,7 @@ namespace AmerikaKamaraFirin
 
                 int frek = MainPage.GetSetting("Frekans");
                 int mtemp = MainPage.GetSetting("MinTemp");
-                int tfark = MainPage.GetSetting("TempFark");
+                int tfark = TempFarkAyari;
                 bool degisti = false;
                 if (Plc.plcyazokundu)
                 {
@@ -51,7 +172,12 @@ namespace AmerikaKamaraFirin
                     S7.SetBitAt(Plc.writeBuffer, 42, 5, false);
 
                     Plc.plcyaz = true;
-                    receteBitti = true;
+                    receteBitti = !receteBittiBildirildi;
+                    receteBittiBildirildi = true;
+                }
+                else if (!Plc.r_receteTamam)
+                {
+                    receteBittiBildirildi = false;
                 }
             }
 
@@ -59,18 +185,33 @@ namespace AmerikaKamaraFirin
         }
 
         /// <summary>
-        /// Seçili reçetenin aktif adımını PLC'ye yükler (MainPage.TimerAction'dan aynen taşındı).
+        /// Seçili reçetenin aktif adımını PLC istediğinde yükler. Geçersiz veride PLC'ye yazmaz.
         /// </summary>
-        public static void AdimYukle()
+        private static void AdimYukle()
         {
-            if (!Plc.r_veriGeldi && !Plc.plcyaz && Plc.plcyazokundu)
+            if (Plc.durumOkundu && !Plc.r_veriGeldi && !Plc.plcyaz && Plc.plcyazokundu)
             {
+                var adimlar = Globals.seciliRecete?.Adimlar;
+                int step = Plc.r_step;
+
+                // PLC son adımdan sonra r_step = adım sayısı yapıp reçeteyi bitirir.
+                if (adimlar?.Count > 0 && step == adimlar.Count) return;
+
+                string? hata =
+                    adimlar == null || adimlar.Count == 0 ? Resources.m_adimReceteYok :
+                    step < 0 || step >= adimlar.Count ? Resources.m_adimAralikDisi :
+                    adimlar[step].SureDakika < 1 ? Resources.m_adimSuresiEnAz : null;
+
+                if (hata != null)
+                {
+                    if (!adimHatasiBildirildi) Globals.UpdateStatus(hata, true);
+                    adimHatasiBildirildi = true;
+                    return;
+                }
+                adimHatasiBildirildi = false;
 
                 Array.Copy(Plc.writereadBuffer, Plc.writeBuffer, Plc.writereadBuffer.Length);
                 Plc.plcoku = false;
-
-                if (Plc.r_step < 0) Plc.r_step = 0;
-                if (Plc.r_step > 100) Plc.r_step = 0;
 
                 Plc.w_setTemp1 = Globals.seciliRecete.Adimlar[Plc.r_step].HedefSicaklik1;
                 Plc.w_setTemp2 = Globals.seciliRecete.Adimlar[Plc.r_step].HedefSicaklik2;
@@ -86,7 +227,7 @@ namespace AmerikaKamaraFirin
                 S7.SetDIntAt(Plc.writeBuffer, 26, Plc.w_damper3);
                 S7.SetBitAt(Plc.writeBuffer, 42, 2, true);
                 S7.SetBitAt(Plc.writeBuffer, 42, 3, true);
-                S7.SetDIntAt(Plc.writeBuffer, 38, 10);
+                S7.SetDIntAt(Plc.writeBuffer, 38, TempFarkAyari);
                 S7.SetDIntAt(Plc.writeBuffer, 64, Plc.w_adimSayisi);
 
                 Plc.plcyaz = true;

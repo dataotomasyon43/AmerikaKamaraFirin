@@ -122,12 +122,20 @@ namespace AmerikaKamaraFirin.View
                 if (txb.Name == "txb_frekans") max = 60;
                 if (txb.Name == "txb_minTemp") max = 900;
                 if (txb.Name == "txb_tempFark") max = 200;
-                num = new Numpad(txb.Text,0,max);
+                int min = txb.Name == "txb_tempFark" ? 5 : 0;
+                num = new Numpad(txb.Text,min,max);
                 if (num.ShowDialog() == true)
                 {
                     txb.Text = num.GirilenMetin;
                 }
             }
+        }
+
+        private async void btn_guncelle_Click(object sender, RoutedEventArgs e)
+        {
+            btn_guncelle.IsEnabled = false;
+            await GuncellemeServisi.ElleGuncelle(m => txt_guncelleme.Text = m);
+            btn_guncelle.IsEnabled = true;
         }
 
         private void button_Click(object sender, RoutedEventArgs e)
@@ -142,6 +150,8 @@ namespace AmerikaKamaraFirin.View
                         txb_minTemp.Visibility = Visibility.Visible;
                         lbl_tempFark.Visibility = Visibility.Visible;
                         txb_tempFark.Visibility= Visibility.Visible;
+                        pnl_guncelle.Visibility = Visibility.Visible;
+                        txt_surum.Text = "v" + GuncellemeServisi.MevcutSurum;
                     }
                 }
             

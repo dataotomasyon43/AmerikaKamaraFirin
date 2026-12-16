@@ -20,3 +20,18 @@ Oku: `FirinKontrol.cs`, `Plc.cs`, `Globals.cs`, iki ana pencere ve iki ana sayfa
 ## Verify
 `dotnet build AmerikaKamaraFirin.sln -v q --nologo`
 `dotnet run --project tools/Screenshots -c Release -- docs/screenshots`
+
+## Sonuç
+- FirinKontrol.Tik() iki ana pencerenin UItimerTick'inden çağrılır (ayar senkronu, reçete bitti, adım yükleme).
+- Aktif reçete `AktifRecete.json` (program klasörü). Durum PLC'den okunmadan, çalışırken ve duraklatılmışken değişmez.
+- DB38 = TempFark (5-200'e sınırlı). Adım süresi en az 1 dk; geçersiz adımda PLC'ye yazılmaz, alarm bir kez.
+- r_step = adım sayısı PLC'nin normal bitişidir (Main bloğu): yazılmaz, alarm verilmez.
+
+Sahada denenecekler (hepsi donanimda dogrulanmadi):
+- Adım geçişi Ayarlar sayfası açıkken
+- Pişirim ortasında programı kapat/aç
+- Duraklat/devam
+- Reçete sonunda "tamamlandı" mesajı bir kez, sahte alarm yok
+- Süresi/adımı geçersiz reçetede alarm
+
+Build/Test: build 0 hata; PLC'siz geçici test programıyla 17 kontrol geçti.

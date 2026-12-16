@@ -103,5 +103,36 @@
                 Text="{x:Static resx:Resources.tema_kilitli}"
                 Visibility="Collapsed" />
         </StackPanel>
+        <StackPanel
+            x:Name="pnl_guncelle"
+            Margin="80,430,0,0"
+            HorizontalAlignment="Left"
+            VerticalAlignment="Top"
+            Orientation="Horizontal"
+            Visibility="Collapsed">
+            <Button
+                x:Name="btn_guncelle"
+                Width="170"
+                Height="48"
+                Click="btn_guncelle_Click"
+                Content="{x:Static resx:Resources.m_guncelle}"
+                FontSize="20"
+                FontWeight="Bold" />
+            <TextBlock
+                x:Name="txt_surum"
+                Margin="15,0,0,0"
+                VerticalAlignment="Center"
+                FontSize="20"
+                FontWeight="Bold"
+                Foreground="White" />
+            <TextBlock
+                x:Name="txt_guncelleme"
+                Width="520"
+                Margin="15,0,0,0"
+                VerticalAlignment="Center"
+                FontSize="16"
+                Foreground="White"
+                TextWrapping="Wrap" />
+        </StackPanel>
     </Grid>
 </Page>

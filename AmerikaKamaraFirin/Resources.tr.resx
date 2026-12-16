@@ -640,7 +640,7 @@
     <value>En çok 900</value>
   </data>
   <data name="m_aralik0_200" xml:space="preserve">
-    <value>0 ile 200 arası</value>
+    <value>5 ile 200 arası</value>
   </data>
   <data name="m_temaYenidenAcilir" xml:space="preserve">
     <value>Değişince program yeniden açılır</value>
@@ -665,5 +665,14 @@
   </data>
   <data name="m_guncellemeKilitli" xml:space="preserve">
     <value>Fırın çalışırken güncelleme yapılamaz</value>
+  </data>
+  <data name="m_adimReceteYok" xml:space="preserve">
+    <value>Adım yüklenemedi: seçili reçete yok</value>
+  </data>
+  <data name="m_adimAralikDisi" xml:space="preserve">
+    <value>Adım yüklenemedi: adım numarası reçete dışında</value>
+  </data>
+  <data name="m_adimSuresiEnAz" xml:space="preserve">
+    <value>Adım süresi en az 1 dakika olmalı</value>
   </data>
 </root>

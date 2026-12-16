@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Linq;
 using System.IO;
 using System.Linq.Expressions;
 using System.Text.Json;
@@ -28,6 +29,12 @@ namespace AmerikaKamaraFirin.View
 
         private void Save_Click(object sender, RoutedEventArgs e)
         {
+            if (_recete.Adimlar.Any(a => a.SureDakika < 1))
+            {
+                MessageBox.Show(AmerikaKamaraFirin.Resources.m_adimSuresiEnAz);
+                return;
+            }
+
             _recete.Adi = txtReceteAdi.Text;
 
             if (_recete.Adi != eskirecete)
@@ -93,7 +100,7 @@ namespace AmerikaKamaraFirin.View
         {
             if (int.TryParse(txtYeniSicaklik1.Text, out int sicaklik1) &&
                 int.TryParse(txtYeniSicaklik2.Text, out int sicaklik2) &&
-                int.TryParse(txtYeniSure.Text, out int sure) &&
+                int.TryParse(txtYeniSure.Text, out int sure) && sure >= 1 &&
                 int.TryParse(txtYeniBaca1.Text, out int baca1) &&
                 int.TryParse(txtYeniBaca2.Text, out int baca2))
             {
@@ -165,7 +172,8 @@ namespace AmerikaKamaraFirin.View
                 else if(txb.Name == "hedefBaca2") maxx = 100;
 
 
-                num = new Numpad(txb.Text, 0, maxx);
+                int minn = txb.Name is "txtYeniSure" or "hedefSure" ? 1 : 0;
+                num = new Numpad(txb.Text, minn, maxx);
                 if (num.ShowDialog() == true)
                 {
                     txb.Text = num.GirilenMetin;

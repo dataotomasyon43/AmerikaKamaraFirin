@@ -62,6 +62,7 @@ namespace AmerikaKamaraFirin.View
 
         public MainWindow()
         {
+            FirinKontrol.AktifReceteYukle();
             InitializeComponent();
             DataContext = this; // Binding için
             Loaded += MainWindow_Loaded;
@@ -109,6 +110,9 @@ namespace AmerikaKamaraFirin.View
             {
                 txbError.Visibility = Visibility.Hidden;
             }
+            if (FirinKontrol.Tik())
+                new Message(AmerikaKamaraFirin.Resources.receteTamam).Show();
+
             var currentPage = Pages.Content as dynamic;
             if (currentPage != null && currentPage?.GetType().GetMethod("TimerAction") != null)
             {

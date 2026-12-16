@@ -151,14 +151,6 @@ namespace AmerikaKamaraFirin.View
 
         public async void TimerAction()
         {
-            if (FirinKontrol.AyarSenkronVeReceteBitti())
-            {
-                var msg = new Message(AmerikaKamaraFirin.Resources.receteTamam);
-                msg.Show();
-            }
-
-
-
             if (Plc.r_firinDurum)
             {
                 string statuMachine = AmerikaKamaraFirin.Resources.Machine_Statu + " " + AmerikaKamaraFirin.Resources.calisiyor + "(" + AmerikaKamaraFirin.Resources.adim + ":" + Plc.r_step + ")";
@@ -167,7 +159,7 @@ namespace AmerikaKamaraFirin.View
                 ElapsedTime.Visibility = Visibility.Visible;
                 ElapsedTimeStep.Visibility = Visibility.Visible;
 
-                if (Globals.seciliRecete != null)
+                if (Globals.seciliRecete != null && Plc.r_step >= 0 && Plc.r_step < Globals.seciliRecete.Adimlar.Count)
                 {
                     statuMachine2 = "    " + AmerikaKamaraFirin.Resources.hedef_sicaklik + " : " + Globals.seciliRecete.Adimlar[Plc.r_step].HedefSicaklik1 + " - " + Globals.seciliRecete.Adimlar[Plc.r_step].HedefSicaklik2;
                     statuMachine2 = statuMachine2 + "    " + AmerikaKamaraFirin.Resources.sure + " : " + Globals.seciliRecete.Adimlar[Plc.r_step].SureDakika;
@@ -252,8 +244,6 @@ namespace AmerikaKamaraFirin.View
 
 
 
-
-            FirinKontrol.AdimYukle();
 
             if (Plc.plcokundu && Plc.r_firinDurum)
             {
@@ -362,20 +352,12 @@ namespace AmerikaKamaraFirin.View
                     MessageBox.Show($"{AmerikaKamaraFirin.Resources.recete_okunurken_hata_olustu}:\n{ex.Message}");
                 }
             }
-            if (comboBox.Items.Count > Globals.comboIndex)
-            {
-                comboBox.SelectedIndex = Globals.comboIndex;
-            }
-            else
-            {
-                comboBox.SelectedIndex = 0;
-            }
+            FirinKontrol.SayfaReceteSecimi(comboBox);
         }
         public void CreateTrendCanvas()
         {
             trendGraph.Children.Clear();
 
-            Globals.seciliRecete = comboBox.SelectedItem as Recete;
             if (Globals.seciliRecete == null || Globals.seciliRecete.Adimlar == null || Globals.seciliRecete.Adimlar.Count < 1)
                 return;
 
@@ -580,6 +562,7 @@ namespace AmerikaKamaraFirin.View
 
         private void btnReceteSec_Click(object sender, RoutedEventArgs e)
         {
+            FirinKontrol.AktifReceteSec(comboBox.SelectedItem as Recete);
             CreateTrendCanvas();
             Globals.comboIndex = comboBox.SelectedIndex;
             Globals.LiveDataList.Clear();
