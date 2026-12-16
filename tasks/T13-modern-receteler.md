@@ -6,6 +6,8 @@ max_turns: 30
 
 Oku: `docs/tasarim/TASARIM.md` (bölüm 2), `docs/tasarim/04-receteler.png`, `05-recete-duzenle.png`, `View/Recipe.xaml.cs`, `View/ReceteDuzenle.xaml.cs`, `Adim.cs`, `Recete.cs`, `View/Modern/Temalar/Stiller.xaml`.
 
+Ekran görüntüsü aracı, geçici proje veya klasör KURMA; görsel kontrol T15'in işi.
+
 ## Yap
 - `View/Modern/ModernRecipe.xaml(.cs)` ve `View/Modern/ModernReceteDuzenle.xaml(.cs)`.
 - Dosya adı, JSON biçimi, silme onayı ve yeni reçete davranışı klasikle aynı; iki tema aynı reçete dosyalarını kullanır.
