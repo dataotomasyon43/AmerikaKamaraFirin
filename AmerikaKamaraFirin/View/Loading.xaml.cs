@@ -13,12 +13,6 @@ namespace AmerikaKamaraFirin.View
     /// </summary>
     public partial class Loading : Window
     {
-#if DEBUG
-        bool debug = true;
-#else
-        bool debug = false;
-#endif
-
 
         int DelayCarpan = 1;
 
@@ -26,7 +20,7 @@ namespace AmerikaKamaraFirin.View
         {
             InitializeComponent();
             StartLoading();
-            if (!debug)
+            if (!App.GelistirmeKlasoru)
                 this.WindowState = WindowState.Maximized;
 
         }

@@ -12,6 +12,11 @@ namespace AmerikaKamaraFirin
     public partial class App : Application
     {
 
+        /// <summary>Program derleme çıktısından (bin\Debug, bin\Release) çalışıyorsa pencere modunda, başka yerde tam ekran açılır.</summary>
+        public static bool GelistirmeKlasoru { get; } =
+            AppContext.BaseDirectory.Contains(@"\bin\Release\", StringComparison.OrdinalIgnoreCase) ||
+            AppContext.BaseDirectory.Contains(@"\bin\Debug\", StringComparison.OrdinalIgnoreCase);
+
         protected override void OnStartup(StartupEventArgs e)
         {
             base.OnStartup(e);

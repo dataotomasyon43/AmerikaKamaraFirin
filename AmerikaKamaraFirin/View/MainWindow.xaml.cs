@@ -27,12 +27,6 @@ namespace AmerikaKamaraFirin.View
         private DispatcherTimer UItimer;
         private Timer ThreadTimer;
 
-#if DEBUG
-        bool debug = true;
-#else
-        bool debug = false;
-#endif
-
         bool ilkacilis = true;
 
         private static string lastErrorMessage = string.Empty;  
@@ -66,7 +60,7 @@ namespace AmerikaKamaraFirin.View
             InitializeComponent();
             DataContext = this; // Binding için
             Loaded += MainWindow_Loaded;
-            if (!debug)
+            if (!App.GelistirmeKlasoru)
                 this.WindowState = WindowState.Maximized;
         }
         private void MainWindow_Loaded(object sender, RoutedEventArgs e)

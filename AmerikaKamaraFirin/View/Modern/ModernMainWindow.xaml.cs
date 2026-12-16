@@ -18,12 +18,6 @@ namespace AmerikaKamaraFirin.View.Modern
         private DispatcherTimer UItimer;
         private Timer ThreadTimer;
 
-#if DEBUG
-        bool debug = true;
-#else
-        bool debug = false;
-#endif
-
         bool ilkacilis = true;
         bool acikTema;
 
@@ -35,7 +29,7 @@ namespace AmerikaKamaraFirin.View.Modern
             Pages.Navigated += (s, e) => TemaSayfayaUygula(e.Content);
             Pages.Navigate(new ModernMainPage());
             Loaded += ModernMainWindow_Loaded;
-            if (!debug)
+            if (!App.GelistirmeKlasoru)
                 this.WindowState = WindowState.Maximized;
         }
 
