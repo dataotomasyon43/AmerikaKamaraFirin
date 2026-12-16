@@ -14,6 +14,7 @@ namespace AmerikaKamaraFirin.View
         public Keyboard(string str)
         {
             InitializeComponent();
+            TusTakimiTemasi.Uygula(this);
             KeyText.Text = str;
             KeyText.SelectAll();
         }

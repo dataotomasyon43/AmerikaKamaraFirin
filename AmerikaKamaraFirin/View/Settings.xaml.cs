@@ -32,10 +32,8 @@ namespace AmerikaKamaraFirin.View
         }
         private void Page_Loaded(object sender, RoutedEventArgs e)
         {
-            lbl_minTemp.Visibility = Visibility.Hidden;
-            txb_minTemp.Visibility = Visibility.Hidden;
-            lbl_tempFark.Visibility = Visibility.Hidden;
-            txb_tempFark.Visibility = Visibility.Hidden;
+            card_minTemp.Visibility = Visibility.Hidden;
+            card_tempFark.Visibility = Visibility.Hidden;
 
             txb_frekans.Text = Plc.w_surucuFrekans.ToString();
             txb_minTemp.Text = Plc.w_minTemp.ToString();
@@ -146,10 +144,8 @@ namespace AmerikaKamaraFirin.View
                 {
                     if(num.GirilenMetin == ServisSifresi)
                     {
-                        lbl_minTemp.Visibility = Visibility.Visible;
-                        txb_minTemp.Visibility = Visibility.Visible;
-                        lbl_tempFark.Visibility = Visibility.Visible;
-                        txb_tempFark.Visibility= Visibility.Visible;
+                        card_minTemp.Visibility = Visibility.Visible;
+                        card_tempFark.Visibility = Visibility.Visible;
                         pnl_guncelle.Visibility = Visibility.Visible;
                         txt_surum.Text = "v" + GuncellemeServisi.MevcutSurum;
                     }

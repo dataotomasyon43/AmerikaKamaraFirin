@@ -17,6 +17,7 @@ namespace AmerikaKamaraFirin.View
         public Numpad(string str, int minValue = 0, int maxValue = 100)
         {
             InitializeComponent();
+            TusTakimiTemasi.Uygula(this);
             miniValue = minValue;
             maxiValue = maxValue;
             lbl_min_value.Content = minValue.ToString();
