@@ -141,7 +141,7 @@
             <Label
                 x:Name="lblDamper1"
                 Grid.Column="2"
-                Margin="39,88,339,215"
+                Margin="39,88,319,215"
                 Padding="0"
                 Content="0"
                 FontWeight="Bold"
@@ -174,7 +174,7 @@
             <Label
                 x:Name="lblDamper2"
                 Grid.Column="2"
-                Margin="340,88,38,215"
+                Margin="340,88,18,215"
                 Padding="0"
                 Content="0"
                 FontWeight="Bold"
