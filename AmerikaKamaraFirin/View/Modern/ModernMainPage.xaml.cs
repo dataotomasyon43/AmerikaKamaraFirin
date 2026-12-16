@@ -29,6 +29,7 @@ namespace AmerikaKamaraFirin.View.Modern
         public ModernMainPage()
         {
             InitializeComponent();
+            comboBox.SelectionChanged += (s, e) => KaydetUyarisiGuncelle();
 
             var kultur = CultureInfo.CurrentUICulture;
             txtKaydet.Text = Res.kaydet.Trim().ToUpper(kultur);
@@ -55,6 +56,7 @@ namespace AmerikaKamaraFirin.View.Modern
 
             LoadLiveDataFromJson();
             DrawOldDataOnGraph();
+            KaydetUyarisiGuncelle();
         }
 
         public void TimerAction()
@@ -243,11 +245,20 @@ namespace AmerikaKamaraFirin.View.Modern
 
         // ---- Reçete seçimi ----
 
+        /// <summary>Listede aktif olandan başka reçete seçiliyse başlık yerine "KAYDET'e basın" uyarısı gösterilir.</summary>
+        private void KaydetUyarisiGuncelle()
+        {
+            bool bekliyor = FirinKontrol.KayitBekliyor(comboBox.SelectedItem);
+            txtReceteSec.Text = bekliyor ? Res.m_kaydetUyari : Res.recete_sec;
+            txtReceteSec.SetResourceReference(TextBlock.ForegroundProperty, bekliyor ? "WarningColor" : "PrimaryText");
+        }
+
         private void btnReceteSec_Click(object sender, RoutedEventArgs e)
         {
             // Klasik btnReceteSec_Click ile aynı iş.
             FirinKontrol.AktifReceteSec(comboBox.SelectedItem as Recete);
             CreateTrendCanvas();
+            KaydetUyarisiGuncelle();
             Globals.comboIndex = comboBox.SelectedIndex;
             Globals.LiveDataList.Clear();
             Globals.lastRecordedTime = 0;

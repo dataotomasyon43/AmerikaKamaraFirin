@@ -681,4 +681,7 @@
   <data name="m_gecerliDeger" xml:space="preserve">
     <value>Please enter a valid temperature and a duration of at least 1 minute.</value>
   </data>
+  <data name="m_kaydetUyari" xml:space="preserve">
+    <value>Press SAVE to activate</value>
+  </data>
 </root>

@@ -37,6 +37,7 @@ namespace AmerikaKamaraFirin.View
         public MainPage()
         {
             InitializeComponent();
+            comboBox.SelectionChanged += (s, e) => KaydetUyarisiGuncelle();
 
         }
         private void Page_Loaded(object sender, RoutedEventArgs e)
@@ -49,6 +50,7 @@ namespace AmerikaKamaraFirin.View
 
             LoadLiveDataFromJson(); // geri yükleme
             DrawOldDataOnGraph();   // geçmiş grafiği çiz
+            KaydetUyarisiGuncelle();
         }
 
 
@@ -560,10 +562,19 @@ namespace AmerikaKamaraFirin.View
             Plc.plcyaz = true;
         }
 
+        /// <summary>Listede aktif olandan başka reçete seçiliyse başlık yerine "KAYDET'e basın" uyarısı gösterilir.</summary>
+        private void KaydetUyarisiGuncelle()
+        {
+            bool bekliyor = FirinKontrol.KayitBekliyor(comboBox.SelectedItem);
+            lblReceteSec.Content = bekliyor ? AmerikaKamaraFirin.Resources.m_kaydetUyari : AmerikaKamaraFirin.Resources.recete_sec;
+            lblReceteSec.Foreground = bekliyor ? Brushes.Orange : Brushes.White;
+        }
+
         private void btnReceteSec_Click(object sender, RoutedEventArgs e)
         {
             FirinKontrol.AktifReceteSec(comboBox.SelectedItem as Recete);
             CreateTrendCanvas();
+            KaydetUyarisiGuncelle();
             Globals.comboIndex = comboBox.SelectedIndex;
             Globals.LiveDataList.Clear();
             Globals.lastRecordedTime = 0;

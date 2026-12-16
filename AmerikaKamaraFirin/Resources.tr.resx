@@ -681,4 +681,7 @@
   <data name="m_gecerliDeger" xml:space="preserve">
     <value>Geçerli bir sıcaklık ve en az 1 dakikalık süre giriniz.</value>
   </data>
+  <data name="m_kaydetUyari" xml:space="preserve">
+    <value>Aktif etmek için KAYDET'e basın</value>
+  </data>
 </root>

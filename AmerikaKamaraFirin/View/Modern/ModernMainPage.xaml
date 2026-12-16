@@ -336,7 +336,7 @@
                     </StackPanel>
                 </Button>
                 <ComboBox x:Name="comboBox" Height="52" DockPanel.Dock="Bottom" Style="{StaticResource ReceteComboBox}" />
-                <TextBlock Margin="0,0,0,6" DockPanel.Dock="Bottom" FontSize="16" FontWeight="Bold" Foreground="{DynamicResource PrimaryText}" Text="{x:Static resx:Resources.recete_sec}" />
+                <TextBlock x:Name="txtReceteSec" Margin="0,0,0,6" DockPanel.Dock="Bottom" FontSize="16" FontWeight="Bold" Foreground="{DynamicResource PrimaryText}" Text="{x:Static resx:Resources.recete_sec}" />
 
                 <StackPanel VerticalAlignment="Top">
                     <Grid x:Name="ElapsedTime" Height="36" Visibility="Collapsed">

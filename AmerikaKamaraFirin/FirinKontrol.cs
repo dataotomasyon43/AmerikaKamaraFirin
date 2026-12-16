@@ -47,6 +47,9 @@ namespace AmerikaKamaraFirin
             }
         }
 
+        /// <summary>Listede seçili reçete henüz aktif değil (KAYDET'e basılmadı).</summary>
+        public static bool KayitBekliyor(object? secili) => secili is Recete r && r.Adi != Globals.seciliRecete?.Adi;
+
         /// <summary>KAYDET: reçetenin tam kopyasını aktif yapar ve dosyaya yazar.</summary>
         public static void AktifReceteSec(Recete? recete)
         {
