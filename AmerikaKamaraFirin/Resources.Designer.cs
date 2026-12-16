@@ -510,6 +510,18 @@ namespace AmerikaKamaraFirin {
             }
         }
         
+        public static string asiri_sicaklik {
+            get {
+                return ResourceManager.GetString("asiri_sicaklik", resourceCulture);
+            }
+        }
+        
+        public static string hata_kilitli {
+            get {
+                return ResourceManager.GetString("hata_kilitli", resourceCulture);
+            }
+        }
+        
         /// <summary>
         ///   General System Error! benzeri yerelleştirilmiş bir dize arar.
         /// </summary>

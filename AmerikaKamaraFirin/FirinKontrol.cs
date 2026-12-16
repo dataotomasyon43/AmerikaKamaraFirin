@@ -133,6 +133,43 @@ namespace AmerikaKamaraFirin
         /// <summary>PLC'ye yazılacak TC fark eşiği; 1 ve altı PLC haberleşme döngüsünü durdurur.</summary>
         private static int TempFarkAyari => Math.Clamp(MainPage.GetSetting("TempFark"), 5, 200);
 
+        private const int MaxSicaklikPayi = 50;
+        private static int maxSicaklik;
+        private static DateTime maxSicaklikZamani;
+
+        /// <summary>
+        /// Aşırı sıcaklık sınırı: kayıtlı bütün reçetelerin ve aktif reçetenin en yüksek hedefi + 50.
+        /// Dosyalar 5 saniyede bir okunur. Hiç reçete yoksa 0 döner ve PLC'ye yazılmaz.
+        /// </summary>
+        private static int MaxSicaklikSiniri()
+        {
+            if (DateTime.UtcNow - maxSicaklikZamani < TimeSpan.FromSeconds(5)) return maxSicaklik;
+            maxSicaklikZamani = DateTime.UtcNow;
+
+            int enYuksek = EnYuksekHedef(Globals.seciliRecete);
+            bool okunamadi = false;
+            try
+            {
+                if (Directory.Exists(MainPage.RecipesFolder))
+                {
+                    foreach (string dosya in Directory.GetFiles(MainPage.RecipesFolder, "*.json"))
+                    {
+                        try { enYuksek = Math.Max(enYuksek, EnYuksekHedef(JsonSerializer.Deserialize<Recete>(File.ReadAllText(dosya)))); }
+                        catch { okunamadi = true; }
+                    }
+                }
+            }
+            catch { okunamadi = true; }
+
+            int yeni = enYuksek > 0 ? enYuksek + MaxSicaklikPayi : 0;
+            // Dosya o an yazılıyor olabilir: eksik okumayla sınır düşürülmez.
+            maxSicaklik = okunamadi ? Math.Max(yeni, maxSicaklik) : yeni;
+            return maxSicaklik;
+        }
+
+        private static int EnYuksekHedef(Recete? recete) =>
+            recete?.Adimlar?.Select(a => Math.Max(a.HedefSicaklik1, a.HedefSicaklik2)).DefaultIfEmpty(0).Max() ?? 0;
+
         /// <summary>
         /// MainPage.TimerAction başındaki ayar senkronu + reçete tamam bitinin temizlenmesi.
         /// Reçete tamamlandıysa bir kez true döner.
@@ -147,12 +184,14 @@ namespace AmerikaKamaraFirin
                 int frek = MainPage.GetSetting("Frekans");
                 int mtemp = MainPage.GetSetting("MinTemp");
                 int tfark = TempFarkAyari;
+                int maxSic = MaxSicaklikSiniri();
                 bool degisti = false;
                 if (Plc.plcyazokundu)
                 {
                     if (Plc.w_surucuFrekans != frek) degisti = true;
                     if (Plc.w_tcfarkhata != tfark) degisti = true;
                     if (Plc.w_minTemp != mtemp) degisti = true;
+                    if (maxSic > 0 && Plc.w_Group1Current != maxSic) degisti = true;
                     if (degisti)
                     {
                         Array.Copy(Plc.writereadBuffer, Plc.writeBuffer, Plc.writereadBuffer.Length);
@@ -160,6 +199,7 @@ namespace AmerikaKamaraFirin
                         S7.SetDIntAt(Plc.writeBuffer, 38, tfark);
                         S7.SetWordAt(Plc.writeBuffer, 48, (ushort)frek);
                         S7.SetDIntAt(Plc.writeBuffer, 52, mtemp);
+                        if (maxSic > 0) S7.SetDIntAt(Plc.writeBuffer, 14, maxSic); // DB3 Group1Current = aşırı sıcaklık sınırı
                         Plc.plcyaz = true;
                     }
                 }

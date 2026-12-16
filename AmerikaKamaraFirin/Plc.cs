@@ -423,7 +423,10 @@ namespace AmerikaKamaraFirin
         public static void CheckPlcErrors()
         {
             if (Plc.r_error)
-                Globals.UpdateStatus(Resources.genel_sistem_hatasi, true);
+                Globals.UpdateStatus(Resources.asiri_sicaklik, true); // DB2 Error = AsiriSicaklik
+
+            if (Plc.r_Error_1 && !Plc.r_error && !Plc.r_emergencyPano)
+                Globals.UpdateStatus(Resources.hata_kilitli, true);
 
             if (Plc.r_emergencyPano)
                 Globals.UpdateStatus(Resources.acil_stop_aktif, true);

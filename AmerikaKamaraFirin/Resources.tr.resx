@@ -519,6 +519,12 @@
   <data name="OutOfRange" xml:space="preserve">
     <value>Değer Aralık Dışında</value>
   </data>
+  <data name="asiri_sicaklik" xml:space="preserve">
+    <value>Fırın aşırı ısındı! Isıtma kesildi.</value>
+  </data>
+  <data name="hata_kilitli" xml:space="preserve">
+    <value>Güvenlik hatası kilitli. Nedeni giderip RESET'e basın.</value>
+  </data>
   <data name="genel_sistem_hatasi" xml:space="preserve">
     <value>Genel Sistem Hatası!</value>
   </data>
