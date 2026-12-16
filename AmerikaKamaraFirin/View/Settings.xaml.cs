@@ -21,6 +21,9 @@ namespace AmerikaKamaraFirin.View
     /// </summary>
     public partial class Settings : Page
     {
+        /// <summary>Servis alanları şifresi; modern Ayarlar sayfası da bunu kullanır.</summary>
+        internal const string ServisSifresi = "1453";
+
         Numpad num;
 
         public Settings()
@@ -133,7 +136,7 @@ namespace AmerikaKamaraFirin.View
                 num = new Numpad("", 0, max);
                 if (num.ShowDialog() == true)
                 {
-                    if(num.GirilenMetin == "1453")
+                    if(num.GirilenMetin == ServisSifresi)
                     {
                         lbl_minTemp.Visibility = Visibility.Visible;
                         txb_minTemp.Visibility = Visibility.Visible;

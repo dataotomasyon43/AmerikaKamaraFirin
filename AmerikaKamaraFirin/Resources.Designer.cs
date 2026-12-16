@@ -1535,5 +1535,47 @@ namespace AmerikaKamaraFirin {
                 return ResourceManager.GetString("m_kapat", resourceCulture);
             }
         }
+
+        public static string m_pompaHizi {
+            get {
+                return ResourceManager.GetString("m_pompaHizi", resourceCulture);
+            }
+        }
+
+        public static string m_minKapiSicaklik {
+            get {
+                return ResourceManager.GetString("m_minKapiSicaklik", resourceCulture);
+            }
+        }
+
+        public static string m_tcToleransi {
+            get {
+                return ResourceManager.GetString("m_tcToleransi", resourceCulture);
+            }
+        }
+
+        public static string m_aralik0_60 {
+            get {
+                return ResourceManager.GetString("m_aralik0_60", resourceCulture);
+            }
+        }
+
+        public static string m_enCok900 {
+            get {
+                return ResourceManager.GetString("m_enCok900", resourceCulture);
+            }
+        }
+
+        public static string m_aralik0_200 {
+            get {
+                return ResourceManager.GetString("m_aralik0_200", resourceCulture);
+            }
+        }
+
+        public static string m_temaYenidenAcilir {
+            get {
+                return ResourceManager.GetString("m_temaYenidenAcilir", resourceCulture);
+            }
+        }
     }
 }

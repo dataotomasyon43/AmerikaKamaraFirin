@@ -624,4 +624,25 @@
   <data name="m_kapat" xml:space="preserve">
     <value>KAPAT</value>
   </data>
+  <data name="m_pompaHizi" xml:space="preserve">
+    <value>Pompa Hızı</value>
+  </data>
+  <data name="m_minKapiSicaklik" xml:space="preserve">
+    <value>Minimum Kapı Açma Sıcaklığı</value>
+  </data>
+  <data name="m_tcToleransi" xml:space="preserve">
+    <value>Termokupl Hata Toleransı</value>
+  </data>
+  <data name="m_aralik0_60" xml:space="preserve">
+    <value>0 ile 60 arası</value>
+  </data>
+  <data name="m_enCok900" xml:space="preserve">
+    <value>En çok 900</value>
+  </data>
+  <data name="m_aralik0_200" xml:space="preserve">
+    <value>0 ile 200 arası</value>
+  </data>
+  <data name="m_temaYenidenAcilir" xml:space="preserve">
+    <value>Değişince program yeniden açılır</value>
+  </data>
 </root>

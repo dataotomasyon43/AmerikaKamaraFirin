@@ -624,4 +624,25 @@
   <data name="m_kapat" xml:space="preserve">
     <value>CLOSE</value>
   </data>
+  <data name="m_pompaHizi" xml:space="preserve">
+    <value>Pump Speed</value>
+  </data>
+  <data name="m_minKapiSicaklik" xml:space="preserve">
+    <value>Minimum Door Opening Temperature</value>
+  </data>
+  <data name="m_tcToleransi" xml:space="preserve">
+    <value>Thermocouple Error Tolerance</value>
+  </data>
+  <data name="m_aralik0_60" xml:space="preserve">
+    <value>Between 0 and 60</value>
+  </data>
+  <data name="m_enCok900" xml:space="preserve">
+    <value>900 at most</value>
+  </data>
+  <data name="m_aralik0_200" xml:space="preserve">
+    <value>Between 0 and 200</value>
+  </data>
+  <data name="m_temaYenidenAcilir" xml:space="preserve">
+    <value>The program restarts after a change</value>
+  </data>
 </root>

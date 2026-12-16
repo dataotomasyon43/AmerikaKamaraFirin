@@ -147,13 +147,14 @@ namespace AmerikaKamaraFirin.View.Modern
             foreach (var btn in new[] { btnMainPage, btnAlarms, btnRecipe, btnSettings })
                 btn.Tag = btn == sender ? "Active" : null;
 
-            // Diğer sayfalar sonraki görevlerde eklenecek.
             if (sender == btnMainPage)
                 Pages.Navigate(new ModernMainPage());
+            else if (sender == btnAlarms)
+                Pages.Navigate(new ModernAlarms());
             else if (sender == btnRecipe)
                 Pages.Navigate(new ModernRecipe());
             else
-                Pages.Navigate(new Page());
+                Pages.Navigate(new ModernSettings());
         }
 
         private void Image_MouseDown(object sender, MouseButtonEventArgs e)

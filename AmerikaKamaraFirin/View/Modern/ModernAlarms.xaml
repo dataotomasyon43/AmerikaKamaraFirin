@@ -1,0 +1,128 @@
+<Page
+    x:Class="AmerikaKamaraFirin.View.Modern.ModernAlarms"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:resx="clr-namespace:AmerikaKamaraFirin"
+    Title="ModernAlarms"
+    d:DesignHeight="626"
+    d:DesignWidth="1024"
+    FontFamily="Segoe UI"
+    mc:Ignorable="d">
+
+    <Page.Resources>
+        <ResourceDictionary>
+            <!--  [0] = renk teması (ModernMainWindow değiştirir), [1] = stiller.  -->
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Temalar/Koyu.xaml" />
+                <ResourceDictionary Source="Temalar/Stiller.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+
+            <Style x:Key="SekmeStyle" TargetType="{x:Type Button}">
+                <Setter Property="Foreground" Value="{DynamicResource PrimaryText}" />
+                <Setter Property="FontSize" Value="18" />
+                <Setter Property="FontWeight" Value="Bold" />
+                <Setter Property="Cursor" Value="Hand" />
+                <Setter Property="Focusable" Value="False" />
+                <Setter Property="Stylus.IsPressAndHoldEnabled" Value="False" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type Button}">
+                            <Grid>
+                                <Border x:Name="Govde" Background="Transparent" BorderBrush="{DynamicResource PanelBorder}" BorderThickness="1,1,1,0" CornerRadius="8,8,0,0" />
+                                <Border x:Name="Cizgi" Height="8" VerticalAlignment="Top" BorderBrush="{DynamicResource AccentColor}" BorderThickness="0,4,0,0" CornerRadius="8,8,0,0" Visibility="Collapsed" />
+                                <ContentPresenter Margin="24,0" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Grid>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="Tag" Value="Active">
+                                    <Setter TargetName="Govde" Property="Background" Value="{DynamicResource CardBackground}" />
+                                    <Setter TargetName="Cizgi" Property="Visibility" Value="Visible" />
+                                    <Setter Property="Foreground" Value="{DynamicResource AccentText}" />
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <Style x:Key="SatirStyle" TargetType="{x:Type ListBoxItem}">
+                <Setter Property="Focusable" Value="False" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type ListBoxItem}">
+                            <Border MinHeight="55" BorderBrush="{DynamicResource PanelBorder}" BorderThickness="0,0,0,1">
+                                <ContentPresenter VerticalAlignment="Center" />
+                            </Border>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <DataTemplate x:Key="AktifSatir">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="260" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Margin="16,0,0,0" VerticalAlignment="Center" FontFamily="Consolas" FontSize="18" FontWeight="Bold" Foreground="{DynamicResource SecondaryText}" Text="{Binding Zaman}" />
+                    <TextBlock Grid.Column="1" Margin="0,8,12,8" VerticalAlignment="Center" FontSize="19" FontWeight="Bold" Foreground="{DynamicResource ErrorColor}" Text="{Binding Mesaj}" TextWrapping="Wrap" />
+                </Grid>
+            </DataTemplate>
+
+            <DataTemplate x:Key="GecmisSatir">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="260" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Margin="16,0,0,0" VerticalAlignment="Center" FontFamily="Consolas" FontSize="18" FontWeight="Bold" Foreground="{DynamicResource SecondaryText}" Text="{Binding Zaman}" />
+                    <TextBlock Grid.Column="1" Margin="0,8,12,8" VerticalAlignment="Center" FontSize="19" FontWeight="Bold" Foreground="{DynamicResource PrimaryText}" Text="{Binding Mesaj}" TextWrapping="Wrap" />
+                </Grid>
+            </DataTemplate>
+
+            <Style x:Key="ListeStyle" TargetType="{x:Type ListBox}">
+                <Setter Property="Background" Value="Transparent" />
+                <Setter Property="BorderThickness" Value="0" />
+                <Setter Property="Padding" Value="0" />
+                <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                <Setter Property="ItemContainerStyle" Value="{StaticResource SatirStyle}" />
+                <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled" />
+                <Setter Property="ScrollViewer.PanningMode" Value="VerticalOnly" />
+                <Setter Property="VirtualizingPanel.ScrollUnit" Value="Pixel" />
+            </Style>
+        </ResourceDictionary>
+    </Page.Resources>
+
+    <Grid Margin="16,16,16,17">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="55" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Orientation="Horizontal">
+            <Button x:Name="btnAktif" MinWidth="125" Click="btnSekme_Click" Content="{x:Static resx:Resources.AktifAlarm}" Style="{StaticResource SekmeStyle}" Tag="Active" />
+            <Button x:Name="btnGecmis" MinWidth="125" Margin="6,0,0,0" Click="btnSekme_Click" Content="{x:Static resx:Resources.GecmisAlarm}" Style="{StaticResource SekmeStyle}" />
+        </StackPanel>
+
+        <Border Grid.Row="1" Style="{StaticResource CardStyle}">
+            <Grid>
+                <Grid x:Name="aktifAlan">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="88" />
+                    </Grid.RowDefinitions>
+                    <ListBox x:Name="lstAktif" ItemTemplate="{StaticResource AktifSatir}" Style="{StaticResource ListeStyle}" />
+                    <Button x:Name="btnTemizle" Grid.Row="1" Width="260" Height="58" Margin="0,0,14,14" HorizontalAlignment="Right" VerticalAlignment="Bottom" Click="btnTemizle_Click" Foreground="{DynamicResource ErrorColor}" Style="{StaticResource CommandButtonStyle}" Visibility="Collapsed">
+                        <StackPanel Orientation="Horizontal">
+                            <Path Margin="0,0,8,0" Data="M5,12 A7,7 0 1 0 8,6.2 M8,2 L8,6.5 L12.5,6.5" Style="{StaticResource ButtonIconPathStyle}" />
+                            <TextBlock x:Name="txtTemizle" VerticalAlignment="Center" FontSize="16" />
+                        </StackPanel>
+                    </Button>
+                </Grid>
+
+                <ListBox x:Name="lstGecmis" ItemTemplate="{StaticResource GecmisSatir}" Style="{StaticResource ListeStyle}" Visibility="Collapsed" />
+            </Grid>
+        </Border>
+    </Grid>
+</Page>
