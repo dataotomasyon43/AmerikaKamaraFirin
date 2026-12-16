@@ -1,0 +1,967 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Document>
+  <Engineering version="V18" />
+  <SW.Blocks.FB ID="0">
+    <AttributeList>
+      <AutoNumber>true</AutoNumber>
+      <HeaderAuthor />
+      <HeaderFamily />
+      <HeaderName />
+      <HeaderVersion>0.1</HeaderVersion>
+      <Interface><Sections xmlns="http://www.siemens.com/automation/Openness/SW/Interface/v5">
+  <Section Name="Input">
+    <Member Name="m20.2" Datatype="Bool" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+    </Member>
+  </Section>
+  <Section Name="Output" />
+  <Section Name="InOut" />
+  <Section Name="Static" />
+  <Section Name="Temp" />
+  <Section Name="Constant" />
+</Sections></Interface>
+      <IsIECCheckEnabled>false</IsIECCheckEnabled>
+      <IsRetainMemResEnabled>false</IsRetainMemResEnabled>
+      <MemoryLayout>Optimized</MemoryLayout>
+      <MemoryReserve>100</MemoryReserve>
+      <Name>Group2Control</Name>
+      <Namespace />
+      <Number>2</Number>
+      <ProgrammingLanguage>LAD</ProgrammingLanguage>
+      <SetENOAutomatically>false</SetENOAutomatically>
+      <UDABlockProperties />
+      <UDAEnableTagReadback>false</UDAEnableTagReadback>
+    </AttributeList>
+    <ObjectList>
+      <MultilingualText ID="1" CompositionName="Comment">
+        <ObjectList>
+          <MultilingualTextItem ID="2" CompositionName="Items">
+            <AttributeList>
+              <Culture>en-US</Culture>
+              <Text />
+            </AttributeList>
+          </MultilingualTextItem>
+        </ObjectList>
+      </MultilingualText>
+      <SW.Blocks.CompileUnit ID="3" CompositionName="CompileUnits">
+        <AttributeList>
+          <NetworkSource><FlgNet xmlns="http://www.siemens.com/automation/Openness/SW/NetworkSource/FlgNet/v4">
+  <Parts>
+    <Access Scope="GlobalVariable" UId="21">
+      <Symbol>
+        <Component Name="Group2Enable" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="22">
+      <Symbol>
+        <Component Name="pidSetTempFark2_Q" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="23">
+      <Symbol>
+        <Component Name="pidSetTempFark2_Q" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="24">
+      <Symbol>
+        <Component Name="ElapsedSecond" />
+      </Symbol>
+    </Access>
+    <Access Scope="LiteralConstant" UId="25">
+      <Constant>
+        <ConstantType>Real</ConstantType>
+        <ConstantValue>1.0</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="GlobalVariable" UId="26">
+      <Symbol>
+        <Component Name="currentTemp2" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="27">
+      <Symbol>
+        <Component Name="baslangicTemp2" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="28">
+      <Symbol>
+        <Component Name="Group2Enable" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="29">
+      <Symbol>
+        <Component Name="PcdenYazilacak" />
+        <Component Name="SetTemp2" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="30">
+      <Symbol>
+        <Component Name="baslangicTemp2" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="31">
+      <Symbol>
+        <Component Name="SetTemp2Real" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="32">
+      <Symbol>
+        <Component Name="Group2Enable" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="33">
+      <Symbol>
+        <Component Name="PcdenYazilacak" />
+        <Component Name="SetTime" />
+      </Symbol>
+    </Access>
+    <Access Scope="LiteralConstant" UId="34">
+      <Constant>
+        <ConstantType>DInt</ConstantType>
+        <ConstantValue>0</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="GlobalVariable" UId="35">
+      <Symbol>
+        <Component Name="SetTemp2Real" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="36">
+      <Symbol>
+        <Component Name="PcdenYazilacak" />
+        <Component Name="SetTime" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="37">
+      <Symbol>
+        <Component Name="Ramp2Temp" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="38">
+      <Symbol>
+        <Component Name="Group2Enable" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="39">
+      <Symbol>
+        <Component Name="ElapsedSecond" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="40">
+      <Symbol>
+        <Component Name="Ramp2Temp" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="41">
+      <Symbol>
+        <Component Name="elapsed-ramp2" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="42">
+      <Symbol>
+        <Component Name="elapsed-ramp2" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="43">
+      <Symbol>
+        <Component Name="baslangicTemp2" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="44">
+      <Symbol>
+        <Component Name="pidSetTemp2" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="45">
+      <Symbol>
+        <Component Name="pidSetTemp2" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="46">
+      <Symbol>
+        <Component Name="currentTemp2" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="47">
+      <Symbol>
+        <Component Name="pidout2" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="48">
+      <Symbol>
+        <Component Name="Group2Enable" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="49">
+      <Symbol>
+        <Component Name="pidout2" />
+      </Symbol>
+    </Access>
+    <Access Scope="LiteralConstant" UId="50">
+      <Constant>
+        <ConstantType>DInt</ConstantType>
+        <ConstantValue>0</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LiteralConstant" UId="51">
+      <Constant>
+        <ConstantType>DInt</ConstantType>
+        <ConstantValue>0</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="GlobalVariable" UId="52">
+      <Symbol>
+        <Component Name="pidout2" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="53">
+      <Symbol>
+        <Component Name="Group2Enable" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="54">
+      <Symbol>
+        <Component Name="pidout2" />
+      </Symbol>
+    </Access>
+    <Access Scope="LiteralConstant" UId="55">
+      <Constant>
+        <ConstantType>DInt</ConstantType>
+        <ConstantValue>100</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LiteralConstant" UId="56">
+      <Constant>
+        <ConstantType>DInt</ConstantType>
+        <ConstantValue>100</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="GlobalVariable" UId="57">
+      <Symbol>
+        <Component Name="pidout2" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="58">
+      <Symbol>
+        <Component Name="Group2Enable" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="59">
+      <Symbol>
+        <Component Name="pidout2" />
+      </Symbol>
+    </Access>
+    <Access Scope="LiteralConstant" UId="60">
+      <Constant>
+        <ConstantType>DInt</ConstantType>
+        <ConstantValue>10</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="GlobalVariable" UId="61">
+      <Symbol>
+        <Component Name="pidout/20-2" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="62">
+      <Symbol>
+        <Component Name="pidout/20-2" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="63">
+      <Symbol>
+        <Component Name="pidouttime2" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="64">
+      <Symbol>
+        <Component Name="Group2Enable" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="65">
+      <Symbol>
+        <Component Name="pwmtimerun2" />
+      </Symbol>
+    </Access>
+    <Access Scope="TypedConstant" UId="66">
+      <Constant>
+        <ConstantValue>T#1000ms</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="GlobalVariable" UId="67">
+      <Symbol>
+        <Component Name="gpwmtimeret2" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="68">
+      <Symbol>
+        <Component Name="trigclk2" />
+      </Symbol>
+    </Access>
+    <Access Scope="LiteralConstant" UId="69">
+      <Constant>
+        <ConstantType>DInt</ConstantType>
+        <ConstantValue>1000</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="GlobalVariable" UId="70">
+      <Symbol>
+        <Component Name="gpwmtimeret2" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="71">
+      <Symbol>
+        <Component Name="gpwmtimeret2down" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="72">
+      <Symbol>
+        <Component Name="gpwmtimeret2down" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="73">
+      <Symbol>
+        <Component Name="pidouttime2" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="74">
+      <Symbol>
+        <Component Name="2GrupSSR" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="75">
+      <Symbol>
+        <Component Name="Group2Enable" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="76">
+      <Symbol>
+        <Component Name="trigclk2" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="77">
+      <Symbol>
+        <Component Name="trigq2" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="78">
+      <Symbol>
+        <Component Name="Group2Enable" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="79">
+      <Symbol>
+        <Component Name="trigq2" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="80">
+      <Symbol>
+        <Component Name="pwmtimerun2" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="81">
+      <Symbol>
+        <Component Name="Group2Enable" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="82">
+      <Symbol>
+        <Component Name="trigq2" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="83">
+      <Symbol>
+        <Component Name="pwmtimerun2" />
+      </Symbol>
+    </Access>
+    <Part Name="R_TRIG" Version="1.0" UId="84">
+      <Instance Scope="GlobalVariable" UId="85">
+        <Component Name="pidSetTempFark2" />
+      </Instance>
+    </Part>
+    <Part Name="Contact" UId="86" />
+    <Part Name="Le" UId="87">
+      <TemplateValue Name="SrcType" Type="Type">Real</TemplateValue>
+    </Part>
+    <Part Name="Move" UId="88" DisabledENO="true">
+      <TemplateValue Name="Card" Type="Cardinality">1</TemplateValue>
+    </Part>
+    <Part Name="Contact" UId="89" />
+    <Part Name="Sub" UId="90" DisabledENO="true">
+      <AutomaticTyped Name="SrcType" />
+    </Part>
+    <Part Name="Contact" UId="91" />
+    <Part Name="Gt" UId="92">
+      <TemplateValue Name="SrcType" Type="Type">DInt</TemplateValue>
+    </Part>
+    <Part Name="Div" UId="93" DisabledENO="true">
+      <AutomaticTyped Name="SrcType" />
+    </Part>
+    <Part Name="Contact" UId="94" />
+    <Part Name="Mul" UId="95" DisabledENO="true">
+      <TemplateValue Name="Card" Type="Cardinality">2</TemplateValue>
+      <AutomaticTyped Name="SrcType" />
+    </Part>
+    <Part Name="Add" UId="96" DisabledENO="true">
+      <TemplateValue Name="Card" Type="Cardinality">2</TemplateValue>
+      <AutomaticTyped Name="SrcType" />
+    </Part>
+    <Part Name="PID_Temp" Version="1.1" UId="97">
+      <Instance Scope="GlobalVariable" UId="98">
+        <Component Name="PID_Temp_2" />
+      </Instance>
+    </Part>
+    <Part Name="Contact" UId="99" />
+    <Part Name="Lt" UId="100">
+      <TemplateValue Name="SrcType" Type="Type">DInt</TemplateValue>
+    </Part>
+    <Part Name="Move" UId="101" DisabledENO="true">
+      <TemplateValue Name="Card" Type="Cardinality">1</TemplateValue>
+    </Part>
+    <Part Name="Contact" UId="102" />
+    <Part Name="Gt" UId="103">
+      <TemplateValue Name="SrcType" Type="Type">DInt</TemplateValue>
+    </Part>
+    <Part Name="Move" UId="104" DisabledENO="true">
+      <TemplateValue Name="Card" Type="Cardinality">1</TemplateValue>
+    </Part>
+    <Part Name="Contact" UId="105" />
+    <Part Name="Mul" UId="106" DisabledENO="true">
+      <TemplateValue Name="Card" Type="Cardinality">2</TemplateValue>
+      <AutomaticTyped Name="SrcType" />
+    </Part>
+    <Part Name="T_CONV" Version="1.2" UId="107">
+      <TemplateValue Name="src_type" Type="Type">UDInt</TemplateValue>
+      <TemplateValue Name="dest_type" Type="Type">Time</TemplateValue>
+    </Part>
+    <Part Name="Contact" UId="108" />
+    <Part Name="Contact" UId="109" />
+    <Part Name="TON" Version="1.0" UId="110">
+      <Instance Scope="GlobalVariable" UId="111">
+        <Component Name="Group2PwmTimer" />
+      </Instance>
+      <TemplateValue Name="time_type" Type="Type">Time</TemplateValue>
+    </Part>
+    <Part Name="Coil" UId="112" />
+    <Part Name="Sub" UId="113" DisabledENO="true">
+      <AutomaticTyped Name="SrcType" />
+    </Part>
+    <Part Name="Le" UId="114">
+      <TemplateValue Name="SrcType" Type="Type">Time</TemplateValue>
+    </Part>
+    <Part Name="Coil" UId="115" />
+    <Part Name="Contact" UId="116" />
+    <Part Name="R_TRIG" Version="1.0" UId="117">
+      <Instance Scope="GlobalVariable" UId="118">
+        <Component Name="Group2RTrig" />
+      </Instance>
+    </Part>
+    <Part Name="Contact" UId="119" />
+    <Part Name="Contact" UId="120" />
+    <Part Name="RCoil" UId="121" />
+    <Part Name="Contact" UId="122" />
+    <Part Name="Contact" UId="123">
+      <Negated Name="operand" />
+    </Part>
+    <Part Name="SCoil" UId="124" />
+  </Parts>
+  <Wires>
+    <Wire UId="148">
+      <Powerrail />
+      <NameCon UId="84" Name="en" />
+      <NameCon UId="89" Name="in" />
+      <NameCon UId="91" Name="in" />
+      <NameCon UId="94" Name="in" />
+      <NameCon UId="99" Name="in" />
+      <NameCon UId="102" Name="in" />
+      <NameCon UId="105" Name="in" />
+      <NameCon UId="108" Name="in" />
+      <NameCon UId="116" Name="in" />
+      <NameCon UId="119" Name="in" />
+      <NameCon UId="122" Name="in" />
+    </Wire>
+    <Wire UId="149">
+      <IdentCon UId="21" />
+      <NameCon UId="84" Name="CLK" />
+    </Wire>
+    <Wire UId="150">
+      <NameCon UId="84" Name="eno" />
+      <NameCon UId="86" Name="in" />
+    </Wire>
+    <Wire UId="151">
+      <NameCon UId="84" Name="Q" />
+      <IdentCon UId="22" />
+    </Wire>
+    <Wire UId="152">
+      <IdentCon UId="23" />
+      <NameCon UId="86" Name="operand" />
+    </Wire>
+    <Wire UId="153">
+      <NameCon UId="86" Name="out" />
+      <NameCon UId="87" Name="pre" />
+    </Wire>
+    <Wire UId="154">
+      <IdentCon UId="24" />
+      <NameCon UId="87" Name="in1" />
+    </Wire>
+    <Wire UId="155">
+      <IdentCon UId="25" />
+      <NameCon UId="87" Name="in2" />
+    </Wire>
+    <Wire UId="156">
+      <NameCon UId="87" Name="out" />
+      <NameCon UId="88" Name="en" />
+    </Wire>
+    <Wire UId="157">
+      <IdentCon UId="26" />
+      <NameCon UId="88" Name="in" />
+    </Wire>
+    <Wire UId="158">
+      <NameCon UId="88" Name="out1" />
+      <IdentCon UId="27" />
+    </Wire>
+    <Wire UId="159">
+      <IdentCon UId="28" />
+      <NameCon UId="89" Name="operand" />
+    </Wire>
+    <Wire UId="160">
+      <NameCon UId="89" Name="out" />
+      <NameCon UId="90" Name="en" />
+    </Wire>
+    <Wire UId="161">
+      <IdentCon UId="29" />
+      <NameCon UId="90" Name="in1" />
+    </Wire>
+    <Wire UId="162">
+      <IdentCon UId="30" />
+      <NameCon UId="90" Name="in2" />
+    </Wire>
+    <Wire UId="163">
+      <NameCon UId="90" Name="out" />
+      <IdentCon UId="31" />
+    </Wire>
+    <Wire UId="164">
+      <IdentCon UId="32" />
+      <NameCon UId="91" Name="operand" />
+    </Wire>
+    <Wire UId="165">
+      <NameCon UId="91" Name="out" />
+      <NameCon UId="92" Name="pre" />
+    </Wire>
+    <Wire UId="166">
+      <IdentCon UId="33" />
+      <NameCon UId="92" Name="in1" />
+    </Wire>
+    <Wire UId="167">
+      <IdentCon UId="34" />
+      <NameCon UId="92" Name="in2" />
+    </Wire>
+    <Wire UId="168">
+      <NameCon UId="92" Name="out" />
+      <NameCon UId="93" Name="en" />
+    </Wire>
+    <Wire UId="169">
+      <IdentCon UId="35" />
+      <NameCon UId="93" Name="in1" />
+    </Wire>
+    <Wire UId="170">
+      <IdentCon UId="36" />
+      <NameCon UId="93" Name="in2" />
+    </Wire>
+    <Wire UId="171">
+      <NameCon UId="93" Name="out" />
+      <IdentCon UId="37" />
+    </Wire>
+    <Wire UId="172">
+      <IdentCon UId="38" />
+      <NameCon UId="94" Name="operand" />
+    </Wire>
+    <Wire UId="173">
+      <NameCon UId="94" Name="out" />
+      <NameCon UId="95" Name="en" />
+    </Wire>
+    <Wire UId="174">
+      <IdentCon UId="39" />
+      <NameCon UId="95" Name="in1" />
+    </Wire>
+    <Wire UId="175">
+      <IdentCon UId="40" />
+      <NameCon UId="95" Name="in2" />
+    </Wire>
+    <Wire UId="176">
+      <NameCon UId="95" Name="eno" />
+      <NameCon UId="96" Name="en" />
+    </Wire>
+    <Wire UId="177">
+      <NameCon UId="95" Name="out" />
+      <IdentCon UId="41" />
+    </Wire>
+    <Wire UId="178">
+      <IdentCon UId="42" />
+      <NameCon UId="96" Name="in1" />
+    </Wire>
+    <Wire UId="179">
+      <IdentCon UId="43" />
+      <NameCon UId="96" Name="in2" />
+    </Wire>
+    <Wire UId="180">
+      <NameCon UId="96" Name="eno" />
+      <NameCon UId="97" Name="en" />
+    </Wire>
+    <Wire UId="181">
+      <NameCon UId="96" Name="out" />
+      <IdentCon UId="44" />
+    </Wire>
+    <Wire UId="182">
+      <IdentCon UId="45" />
+      <NameCon UId="97" Name="Setpoint" />
+    </Wire>
+    <Wire UId="183">
+      <IdentCon UId="46" />
+      <NameCon UId="97" Name="Input" />
+    </Wire>
+    <Wire UId="184">
+      <OpenCon UId="125" />
+      <NameCon UId="97" Name="Input_PER" />
+    </Wire>
+    <Wire UId="185">
+      <OpenCon UId="126" />
+      <NameCon UId="97" Name="Disturbance" />
+    </Wire>
+    <Wire UId="186">
+      <OpenCon UId="127" />
+      <NameCon UId="97" Name="ManualEnable" />
+    </Wire>
+    <Wire UId="187">
+      <OpenCon UId="128" />
+      <NameCon UId="97" Name="ManualValue" />
+    </Wire>
+    <Wire UId="188">
+      <OpenCon UId="129" />
+      <NameCon UId="97" Name="ErrorAck" />
+    </Wire>
+    <Wire UId="189">
+      <OpenCon UId="130" />
+      <NameCon UId="97" Name="Reset" />
+    </Wire>
+    <Wire UId="190">
+      <OpenCon UId="131" />
+      <NameCon UId="97" Name="ModeActivate" />
+    </Wire>
+    <Wire UId="191">
+      <OpenCon UId="132" />
+      <NameCon UId="97" Name="Mode" />
+    </Wire>
+    <Wire UId="192">
+      <OpenCon UId="133" />
+      <NameCon UId="97" Name="Master" />
+    </Wire>
+    <Wire UId="193">
+      <OpenCon UId="134" />
+      <NameCon UId="97" Name="Slave" />
+    </Wire>
+    <Wire UId="194">
+      <NameCon UId="97" Name="ScaledInput" />
+      <OpenCon UId="135" />
+    </Wire>
+    <Wire UId="195">
+      <NameCon UId="97" Name="OutputHeat" />
+      <IdentCon UId="47" />
+    </Wire>
+    <Wire UId="196">
+      <NameCon UId="97" Name="OutputCool" />
+      <OpenCon UId="136" />
+    </Wire>
+    <Wire UId="197">
+      <NameCon UId="97" Name="OutputHeat_PER" />
+      <OpenCon UId="137" />
+    </Wire>
+    <Wire UId="198">
+      <NameCon UId="97" Name="OutputCool_PER" />
+      <OpenCon UId="138" />
+    </Wire>
+    <Wire UId="199">
+      <NameCon UId="97" Name="OutputHeat_PWM" />
+      <OpenCon UId="139" />
+    </Wire>
+    <Wire UId="200">
+      <NameCon UId="97" Name="OutputCool_PWM" />
+      <OpenCon UId="140" />
+    </Wire>
+    <Wire UId="201">
+      <NameCon UId="97" Name="SetpointLimit_H" />
+      <OpenCon UId="141" />
+    </Wire>
+    <Wire UId="202">
+      <NameCon UId="97" Name="SetpointLimit_L" />
+      <OpenCon UId="142" />
+    </Wire>
+    <Wire UId="203">
+      <NameCon UId="97" Name="InputWarning_H" />
+      <OpenCon UId="143" />
+    </Wire>
+    <Wire UId="204">
+      <NameCon UId="97" Name="InputWarning_L" />
+      <OpenCon UId="144" />
+    </Wire>
+    <Wire UId="205">
+      <NameCon UId="97" Name="State" />
+      <OpenCon UId="145" />
+    </Wire>
+    <Wire UId="206">
+      <NameCon UId="97" Name="Error" />
+      <OpenCon UId="146" />
+    </Wire>
+    <Wire UId="207">
+      <NameCon UId="97" Name="ErrorBits" />
+      <OpenCon UId="147" />
+    </Wire>
+    <Wire UId="208">
+      <IdentCon UId="48" />
+      <NameCon UId="99" Name="operand" />
+    </Wire>
+    <Wire UId="209">
+      <NameCon UId="99" Name="out" />
+      <NameCon UId="100" Name="pre" />
+    </Wire>
+    <Wire UId="210">
+      <IdentCon UId="49" />
+      <NameCon UId="100" Name="in1" />
+    </Wire>
+    <Wire UId="211">
+      <IdentCon UId="50" />
+      <NameCon UId="100" Name="in2" />
+    </Wire>
+    <Wire UId="212">
+      <NameCon UId="100" Name="out" />
+      <NameCon UId="101" Name="en" />
+    </Wire>
+    <Wire UId="213">
+      <IdentCon UId="51" />
+      <NameCon UId="101" Name="in" />
+    </Wire>
+    <Wire UId="214">
+      <NameCon UId="101" Name="out1" />
+      <IdentCon UId="52" />
+    </Wire>
+    <Wire UId="215">
+      <IdentCon UId="53" />
+      <NameCon UId="102" Name="operand" />
+    </Wire>
+    <Wire UId="216">
+      <NameCon UId="102" Name="out" />
+      <NameCon UId="103" Name="pre" />
+    </Wire>
+    <Wire UId="217">
+      <IdentCon UId="54" />
+      <NameCon UId="103" Name="in1" />
+    </Wire>
+    <Wire UId="218">
+      <IdentCon UId="55" />
+      <NameCon UId="103" Name="in2" />
+    </Wire>
+    <Wire UId="219">
+      <NameCon UId="103" Name="out" />
+      <NameCon UId="104" Name="en" />
+    </Wire>
+    <Wire UId="220">
+      <IdentCon UId="56" />
+      <NameCon UId="104" Name="in" />
+    </Wire>
+    <Wire UId="221">
+      <NameCon UId="104" Name="out1" />
+      <IdentCon UId="57" />
+    </Wire>
+    <Wire UId="222">
+      <IdentCon UId="58" />
+      <NameCon UId="105" Name="operand" />
+    </Wire>
+    <Wire UId="223">
+      <NameCon UId="105" Name="out" />
+      <NameCon UId="106" Name="en" />
+    </Wire>
+    <Wire UId="224">
+      <IdentCon UId="59" />
+      <NameCon UId="106" Name="in1" />
+    </Wire>
+    <Wire UId="225">
+      <IdentCon UId="60" />
+      <NameCon UId="106" Name="in2" />
+    </Wire>
+    <Wire UId="226">
+      <NameCon UId="106" Name="eno" />
+      <NameCon UId="107" Name="en" />
+    </Wire>
+    <Wire UId="227">
+      <NameCon UId="106" Name="out" />
+      <IdentCon UId="61" />
+    </Wire>
+    <Wire UId="228">
+      <IdentCon UId="62" />
+      <NameCon UId="107" Name="IN" />
+    </Wire>
+    <Wire UId="229">
+      <NameCon UId="107" Name="OUT" />
+      <IdentCon UId="63" />
+    </Wire>
+    <Wire UId="230">
+      <IdentCon UId="64" />
+      <NameCon UId="108" Name="operand" />
+    </Wire>
+    <Wire UId="231">
+      <NameCon UId="108" Name="out" />
+      <NameCon UId="109" Name="in" />
+      <NameCon UId="113" Name="en" />
+      <NameCon UId="114" Name="pre" />
+    </Wire>
+    <Wire UId="232">
+      <IdentCon UId="65" />
+      <NameCon UId="109" Name="operand" />
+    </Wire>
+    <Wire UId="233">
+      <NameCon UId="109" Name="out" />
+      <NameCon UId="110" Name="IN" />
+    </Wire>
+    <Wire UId="234">
+      <IdentCon UId="66" />
+      <NameCon UId="110" Name="PT" />
+    </Wire>
+    <Wire UId="235">
+      <NameCon UId="110" Name="Q" />
+      <NameCon UId="112" Name="in" />
+    </Wire>
+    <Wire UId="236">
+      <NameCon UId="110" Name="ET" />
+      <IdentCon UId="67" />
+    </Wire>
+    <Wire UId="237">
+      <IdentCon UId="68" />
+      <NameCon UId="112" Name="operand" />
+    </Wire>
+    <Wire UId="238">
+      <IdentCon UId="69" />
+      <NameCon UId="113" Name="in1" />
+    </Wire>
+    <Wire UId="239">
+      <IdentCon UId="70" />
+      <NameCon UId="113" Name="in2" />
+    </Wire>
+    <Wire UId="240">
+      <NameCon UId="113" Name="out" />
+      <IdentCon UId="71" />
+    </Wire>
+    <Wire UId="241">
+      <IdentCon UId="72" />
+      <NameCon UId="114" Name="in1" />
+    </Wire>
+    <Wire UId="242">
+      <IdentCon UId="73" />
+      <NameCon UId="114" Name="in2" />
+    </Wire>
+    <Wire UId="243">
+      <NameCon UId="114" Name="out" />
+      <NameCon UId="115" Name="in" />
+    </Wire>
+    <Wire UId="244">
+      <IdentCon UId="74" />
+      <NameCon UId="115" Name="operand" />
+    </Wire>
+    <Wire UId="245">
+      <IdentCon UId="75" />
+      <NameCon UId="116" Name="operand" />
+    </Wire>
+    <Wire UId="246">
+      <NameCon UId="116" Name="out" />
+      <NameCon UId="117" Name="en" />
+    </Wire>
+    <Wire UId="247">
+      <IdentCon UId="76" />
+      <NameCon UId="117" Name="CLK" />
+    </Wire>
+    <Wire UId="248">
+      <NameCon UId="117" Name="Q" />
+      <IdentCon UId="77" />
+    </Wire>
+    <Wire UId="249">
+      <IdentCon UId="78" />
+      <NameCon UId="119" Name="operand" />
+    </Wire>
+    <Wire UId="250">
+      <NameCon UId="119" Name="out" />
+      <NameCon UId="120" Name="in" />
+    </Wire>
+    <Wire UId="251">
+      <IdentCon UId="79" />
+      <NameCon UId="120" Name="operand" />
+    </Wire>
+    <Wire UId="252">
+      <NameCon UId="120" Name="out" />
+      <NameCon UId="121" Name="in" />
+    </Wire>
+    <Wire UId="253">
+      <IdentCon UId="80" />
+      <NameCon UId="121" Name="operand" />
+    </Wire>
+    <Wire UId="254">
+      <IdentCon UId="81" />
+      <NameCon UId="122" Name="operand" />
+    </Wire>
+    <Wire UId="255">
+      <NameCon UId="122" Name="out" />
+      <NameCon UId="123" Name="in" />
+    </Wire>
+    <Wire UId="256">
+      <IdentCon UId="82" />
+      <NameCon UId="123" Name="operand" />
+    </Wire>
+    <Wire UId="257">
+      <NameCon UId="123" Name="out" />
+      <NameCon UId="124" Name="in" />
+    </Wire>
+    <Wire UId="258">
+      <IdentCon UId="83" />
+      <NameCon UId="124" Name="operand" />
+    </Wire>
+  </Wires>
+</FlgNet></NetworkSource>
+          <ProgrammingLanguage>LAD</ProgrammingLanguage>
+        </AttributeList>
+        <ObjectList>
+          <MultilingualText ID="4" CompositionName="Comment">
+            <ObjectList>
+              <MultilingualTextItem ID="5" CompositionName="Items">
+                <AttributeList>
+                  <Culture>en-US</Culture>
+                  <Text />
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+          <MultilingualText ID="6" CompositionName="Title">
+            <ObjectList>
+              <MultilingualTextItem ID="7" CompositionName="Items">
+                <AttributeList>
+                  <Culture>en-US</Culture>
+                  <Text />
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+        </ObjectList>
+      </SW.Blocks.CompileUnit>
+      <MultilingualText ID="8" CompositionName="Title">
+        <ObjectList>
+          <MultilingualTextItem ID="9" CompositionName="Items">
+            <AttributeList>
+              <Culture>en-US</Culture>
+              <Text />
+            </AttributeList>
+          </MultilingualTextItem>
+        </ObjectList>
+      </MultilingualText>
+    </ObjectList>
+  </SW.Blocks.FB>
+</Document>
