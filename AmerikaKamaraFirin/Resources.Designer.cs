@@ -1554,6 +1554,18 @@ namespace AmerikaKamaraFirin {
             }
         }
         
+        public static string m_kilavuz {
+            get {
+                return ResourceManager.GetString("m_kilavuz", resourceCulture);
+            }
+        }
+        
+        public static string m_gecerliDeger {
+            get {
+                return ResourceManager.GetString("m_gecerliDeger", resourceCulture);
+            }
+        }
+        
         public static string m_ayarlar {
             get {
                 return ResourceManager.GetString("m_ayarlar", resourceCulture);

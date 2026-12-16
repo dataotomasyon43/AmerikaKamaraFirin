@@ -29,7 +29,7 @@ internal static class Program
         try
         {
             Shot.Watchdog(120);
-            var tr = new CultureInfo("tr-TR");
+            var tr = new CultureInfo(args.Length > 1 ? args[1] : "tr-TR");
             CultureInfo.DefaultThreadCurrentCulture = tr;
             CultureInfo.DefaultThreadCurrentUICulture = tr;
             Thread.CurrentThread.CurrentCulture = tr;
@@ -139,10 +139,12 @@ internal static class Program
         MainPage.SetSetting("ModernAcik", 0);
     }
 
+    private static int Dil => CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "tr" ? 1 : 0;
+
     private static Window OpenModern(string navButton, out ModernMainWindow window)
     {
         window = new ModernMainWindow(); // Loaded çalışmaz: zamanlayıcılar ve PLC döngüsü başlamaz
-        ((ComboBox)window.FindName("cmbLanguage")).SelectedIndex = 1; // TR
+        ((ComboBox)window.FindName("cmbLanguage")).SelectedIndex = Dil; // TR/EN
         var host = Shot.Adopt(window, 1024, 768);
         if (navButton != null)
             Invoke(window, "btnNavbar_Click", window.FindName(navButton), new RoutedEventArgs());
@@ -199,7 +201,7 @@ internal static class Program
     {
         var window = new MainWindow(); // yalnızca InitializeComponent; Loaded olayı (PLC zamanlayıcıları) pencere gösterilmediği için çalışmaz
         window.ActivePage = activePage;
-        ((ComboBox)window.FindName("cmbLanguage")).SelectedIndex = 1; // TR (ilkacilis=true olduğundan lang.txt yazılmaz/yeniden başlatma olmaz)
+        ((ComboBox)window.FindName("cmbLanguage")).SelectedIndex = Dil; // TR/EN (ilkacilis=true olduğundan lang.txt yazılmaz/yeniden başlatma olmaz)
         // Frame'in XAML'deki Source="/View/MainPage.xaml" yönlendirmesi sıraya alınmıştır; iptal edip sayfa nesnesiyle kendimiz yönlendiririz
         ((Frame)window.FindName("Pages")).StopLoading();
         return window;
@@ -228,11 +230,13 @@ internal static class Demo
         return r;
     }
 
+    private static string Ad(string tr, string en) => CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "tr" ? tr : en;
+
     private static readonly Recete[] Recipes =
     [
-        R("Boya Kürü 240", (180, 175, 40, 30, 30), (200, 195, 40, 35, 35), (220, 215, 60, 40, 40), (240, 235, 60, 40, 45), (200, 195, 40, 60, 60)),
-        R("Kurutma 180-210", (180, 178, 30, 20, 20), (195, 190, 45, 25, 25), (210, 205, 60, 30, 30), (190, 188, 30, 50, 50)),
-        R("Pişirim Yüksek", (200, 195, 30, 30, 30), (225, 220, 60, 40, 40), (240, 238, 90, 45, 45), (210, 205, 40, 70, 70)),
+        R(Ad("Boya Kürü 240", "Paint Cure 240"), (180, 175, 40, 30, 30), (200, 195, 40, 35, 35), (220, 215, 60, 40, 40), (240, 235, 60, 40, 45), (200, 195, 40, 60, 60)),
+        R(Ad("Kurutma 180-210", "Drying 180-210"), (180, 178, 30, 20, 20), (195, 190, 45, 25, 25), (210, 205, 60, 30, 30), (190, 188, 30, 50, 50)),
+        R(Ad("Pişirim Yüksek", "High Bake"), (200, 195, 30, 30, 30), (225, 220, 60, 40, 40), (240, 238, 90, 45, 45), (210, 205, 40, 70, 70)),
     ];
 
     public static void CreateRecipes()
@@ -320,9 +324,9 @@ internal static class Demo
     public static void FillAlarms()
     {
         // Globals.UpdateStatus yerine alan doğrudan doldurulur (UpdateStatus status_log.txt'ye yazardı)
-        Globals.HataBasligi = "Bir Hatayla Karşılaşıldı!";
-        Globals.HataIcerigi = "/2025-03-14 09:42:17 - Grup 2 Faz 3 akım hatası"
-                            + "/2025-03-14 09:47:03 - TC2 sıcaklık sensörü hatalı";
+        Globals.HataBasligi = Ad("Bir Hatayla Karşılaşıldı!", "An error occurred!");
+        Globals.HataIcerigi = "/2025-03-14 09:42:17 - " + Ad("Grup 2 Faz 3 akım hatası", "Group 2 Phase 3 current error")
+                            + "/2025-03-14 09:47:03 - " + Ad("TC2 sıcaklık sensörü hatalı", "Group 2 Temperature Sensor Error");
     }
 
     public static Recete FirstRecipe => Recipes[0];
@@ -350,10 +354,10 @@ internal static class Demo
     public static void CreateStatusLog() =>
         File.WriteAllLines(Path.Combine(BaseDir, "status_log.txt"),
         [
-            "2025-03-12 16:05:11 - Fan termik hatası",
-            "2025-03-13 08:30:45 - Acil stop basıldı",
-            "2025-03-14 09:42:17 - Grup 2 Faz 3 akım hatası",
-            "2025-03-14 09:47:03 - TC2 sıcaklık sensörü hatalı",
+            "2025-03-12 16:05:11 - " + Ad("Fan termik hatası", "Fan overload fault"),
+            "2025-03-13 08:30:45 - " + Ad("Acil stop basıldı", "Emergency Stop is Active"),
+            "2025-03-14 09:42:17 - " + Ad("Grup 2 Faz 3 akım hatası", "Group 2 Phase 3 current error"),
+            "2025-03-14 09:47:03 - " + Ad("TC2 sıcaklık sensörü hatalı", "Group 2 Temperature Sensor Error"),
         ]);
 
     public static void Cleanup()

@@ -21,8 +21,8 @@ namespace AmerikaKamaraFirin
         {
             base.OnStartup(e);
 
-            // config.json ya da başka bir yerden oku (örnek için varsayılan tr-TR)
-            string language = "en-EN";
+            // Varsayılan İngilizce; seçim lang.txt dosyasında
+            string language = "en-US";
 
             if (File.Exists("lang.txt"))
             {

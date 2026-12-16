@@ -84,7 +84,10 @@
     <Grid>
         <Border Width="720" Margin="0,38,0,0" HorizontalAlignment="Center" VerticalAlignment="Top" Style="{StaticResource CardStyle}">
             <StackPanel Margin="22,0,22,8">
-                <TextBlock Height="60" Padding="0,16,0,0" FontSize="24" FontWeight="Bold" Foreground="{DynamicResource PrimaryText}" Text="{x:Static resx:Resources.ayarlar}" />
+                <DockPanel Height="60">
+                    <Button Height="46" Padding="18,0" Click="btnKilavuz_Click" Content="{x:Static resx:Resources.m_kilavuz}" DockPanel.Dock="Right" Style="{StaticResource CommandButtonStyle}" />
+                    <TextBlock VerticalAlignment="Center" FontSize="24" FontWeight="Bold" Foreground="{DynamicResource PrimaryText}" Text="{x:Static resx:Resources.ayarlar}" />
+                </DockPanel>
 
                 <Border Style="{StaticResource SatirCizgisi}">
                     <DockPanel>

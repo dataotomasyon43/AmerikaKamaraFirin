@@ -484,7 +484,7 @@
     <value>Grup 2</value>
   </data>
   <data name="AktifAlarm" xml:space="preserve">
-    <value>Alarmlar</value>
+    <value>Aktif Alarmlar</value>
   </data>
   <data name="GecmisAlarm" xml:space="preserve">
     <value>Geçmiş Alarmlar</value>
@@ -511,7 +511,7 @@
     <value>Reçete G1</value>
   </data>
   <data name="receteDegeri2" xml:space="preserve">
-    <value>Recete G2</value>
+    <value>Reçete G2</value>
   </data>
   <data name="recetede_en_az_1_adim_olmalı" xml:space="preserve">
     <value>Reçetede en az 1 adım olmalı...</value>
@@ -556,7 +556,7 @@
     <value>Grup 2 Faz 3 akım hatası!</value>
   </data>
   <data name="kapi_acikken_min_sicaklik_asildi" xml:space="preserve">
-    <value>Minimum sıcaklığa ulaşmadan kapıyı açamazsınız!</value>
+    <value>Fırın sıcaklığı kapı açma sınırının altına inmeden kapı açılamaz!</value>
   </data>
   <data name="inverterError" xml:space="preserve">
     <value>Hidrolik Pompa Sürücü Hatası</value>
@@ -571,7 +571,7 @@
     <value>Adım Geçen Zaman</value>
   </data>
   <data name="sirenSustur" xml:space="preserve">
-    <value>Sireni Sustur.</value>
+    <value>Sireni Sustur</value>
   </data>
   <data name="recete_silinecek_onay" xml:space="preserve">
     <value>Bu reçeteyi silmek istediğinizden emin misiniz?</value>
@@ -628,7 +628,7 @@
     <value>Pompa Hızı</value>
   </data>
   <data name="m_minKapiSicaklik" xml:space="preserve">
-    <value>Minimum Kapı Açma Sıcaklığı</value>
+    <value>Kapı Açma Sıcaklık Sınırı</value>
   </data>
   <data name="m_tcToleransi" xml:space="preserve">
     <value>Termokupl Hata Toleransı</value>
@@ -664,7 +664,7 @@
     <value>Güncelleme başarısız:</value>
   </data>
   <data name="m_guncellemeKilitli" xml:space="preserve">
-    <value>Fırın çalışırken güncelleme yapılamaz</value>
+    <value>Fırın çalışırken veya duraklatılmışken güncelleme yapılamaz</value>
   </data>
   <data name="m_adimReceteYok" xml:space="preserve">
     <value>Adım yüklenemedi: seçili reçete yok</value>
@@ -674,5 +674,11 @@
   </data>
   <data name="m_adimSuresiEnAz" xml:space="preserve">
     <value>Adım süresi en az 1 dakika olmalı</value>
+  </data>
+  <data name="m_kilavuz" xml:space="preserve">
+    <value>KULLANIM KILAVUZU</value>
+  </data>
+  <data name="m_gecerliDeger" xml:space="preserve">
+    <value>Geçerli bir sıcaklık ve en az 1 dakikalık süre giriniz.</value>
   </data>
 </root>

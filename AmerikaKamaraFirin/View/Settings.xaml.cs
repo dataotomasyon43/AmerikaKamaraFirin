@@ -136,6 +136,11 @@ namespace AmerikaKamaraFirin.View
             btn_guncelle.IsEnabled = true;
         }
 
+        private void btnKilavuz_Click(object sender, RoutedEventArgs e)
+        {
+            new Kilavuz().ShowDialog();
+        }
+
         private void button_Click(object sender, RoutedEventArgs e)
         {
                 int max = 9999;

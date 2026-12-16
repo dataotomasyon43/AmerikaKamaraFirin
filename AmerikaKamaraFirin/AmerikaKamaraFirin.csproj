@@ -111,6 +111,8 @@
   <ItemGroup>
     <None Remove="View\Modern\images\*.png" />
     <Resource Include="View\Modern\images\*.png" />
+    <Resource Include="Kilavuz\*.txt" />
+    <Resource Include="Kilavuz\img\**\*.jpg" />
   </ItemGroup>
 
   <ItemGroup>

@@ -202,7 +202,7 @@ namespace AmerikaKamaraFirin.View
             }
 
             TimeSpan elapsed = TimeSpan.FromSeconds(Plc.r_total_elapsed_time);
-            TimeSpan elapsedstep = TimeSpan.FromSeconds(Plc.r_total_elapsed_time);
+            TimeSpan elapsedstep = TimeSpan.FromSeconds(Plc.r_elapsedTime);
 
             ElapsedTime.Content = $"{AmerikaKamaraFirin.Resources.gecenZaman} : {elapsed.Hours:D2}:{elapsed.Minutes:D2}:{elapsed.Seconds:D2}";
             ElapsedTimeStep.Content = $"{AmerikaKamaraFirin.Resources.recipegecenZaman} : {elapsedstep.Hours:D2}:{elapsedstep.Minutes:D2}:{elapsedstep.Seconds:D2}";

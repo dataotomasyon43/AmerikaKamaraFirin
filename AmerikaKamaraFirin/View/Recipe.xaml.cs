@@ -65,12 +65,12 @@ namespace AmerikaKamaraFirin.View
             // DELETE BUTTON
             var delButton = new Button
             {
-                Content = "DEL",
+                Content = AmerikaKamaraFirin.Resources.delete.Trim().ToUpper(),
                 Background = Brushes.Red,
                 Foreground = Brushes.White,
                 FontWeight = FontWeights.Bold,
                 BorderBrush = Brushes.DarkRed,
-                Width = 50,
+                Width = 72,
                 Height = 35,
                 Margin = new Thickness(5,0,0,0),
                 HorizontalAlignment = HorizontalAlignment.Left,
@@ -79,7 +79,7 @@ namespace AmerikaKamaraFirin.View
             };
             delButton.Click += (s, e) =>
             {
-                if (MessageBox.Show($"'{recete.Adi}' {AmerikaKamaraFirin.Resources.recete_silinecek_onay}", "Silme Onayı", MessageBoxButton.YesNo, MessageBoxImage.Warning) == MessageBoxResult.Yes)
+                if (MessageBox.Show($"'{recete.Adi}' {AmerikaKamaraFirin.Resources.recete_silinecek_onay}", AmerikaKamaraFirin.Resources.confirm_deletion, MessageBoxButton.YesNo, MessageBoxImage.Warning) == MessageBoxResult.Yes)
                 {
                     ReceteSil(recete);
                 }

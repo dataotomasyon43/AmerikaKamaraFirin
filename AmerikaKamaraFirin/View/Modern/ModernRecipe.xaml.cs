@@ -97,7 +97,7 @@ namespace AmerikaKamaraFirin.View.Modern
             sil.SetResourceReference(ForegroundProperty, "ErrorColor");
             sil.Click += (s, e) =>
             {
-                if (MessageBox.Show($"'{recete.Adi}' {AmerikaKamaraFirin.Resources.recete_silinecek_onay}", "Silme Onayı", MessageBoxButton.YesNo, MessageBoxImage.Warning) == MessageBoxResult.Yes)
+                if (MessageBox.Show($"'{recete.Adi}' {AmerikaKamaraFirin.Resources.recete_silinecek_onay}", AmerikaKamaraFirin.Resources.confirm_deletion, MessageBoxButton.YesNo, MessageBoxImage.Warning) == MessageBoxResult.Yes)
                     ReceteSil(recete);
                 e.Handled = true;
             };

@@ -93,6 +93,11 @@ namespace AmerikaKamaraFirin.View.Modern
             btnGuncelle.IsEnabled = true;
         }
 
+        private void btnKilavuz_Click(object sender, RoutedEventArgs e)
+        {
+            new Kilavuz().ShowDialog();
+        }
+
         private void btnServis_Click(object sender, RoutedEventArgs e)
         {
             var num = new Numpad("", 0, 9999);

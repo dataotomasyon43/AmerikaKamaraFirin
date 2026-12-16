@@ -124,7 +124,7 @@
     <value>Alarms  </value>
   </data>
   <data name="anasayfa" xml:space="preserve">
-    <value>Homepage  </value>
+    <value>Home</value>
   </data>
   <data name="ayarlar" xml:space="preserve">
     <value>Settings  </value>
@@ -163,7 +163,7 @@
     <value>Target Temperature  (C)</value>
   </data>
   <data name="kamara_firin" xml:space="preserve">
-    <value>Chamber Oven  </value>
+    <value>Chamber Furnace</value>
   </data>
   <data name="kaydet" xml:space="preserve">
     <value>Save  </value>
@@ -469,13 +469,13 @@
     <value>Flue Damper Opening (%)</value>
   </data>
   <data name="Machine_Statu" xml:space="preserve">
-    <value>Furnace Statu :</value>
+    <value>Furnace Status :</value>
   </data>
   <data name="calisiyor" xml:space="preserve">
     <value>Running</value>
   </data>
   <data name="durduruldu" xml:space="preserve">
-    <value>Stopping</value>
+    <value>Stopped</value>
   </data>
   <data name="G1degeri" xml:space="preserve">
     <value>Group 1 </value>
@@ -484,13 +484,13 @@
     <value>Group 2</value>
   </data>
   <data name="AktifAlarm" xml:space="preserve">
-    <value>Alarms</value>
+    <value>Active Alarms</value>
   </data>
   <data name="GecmisAlarm" xml:space="preserve">
     <value>Previous Alarms</value>
   </data>
   <data name="logyok" xml:space="preserve">
-    <value>Log File Not Found</value>
+    <value>Log file not found</value>
   </data>
   <data name="Temizle" xml:space="preserve">
     <value>Reset Alarms</value>
@@ -556,28 +556,28 @@
     <value>Group 2 Phase 3 current error!</value>
   </data>
   <data name="kapi_acikken_min_sicaklik_asildi" xml:space="preserve">
-    <value>You cannot open the door before reaching the minimum temperature!</value>
+    <value>The door cannot be opened until the furnace cools below the door opening temperature limit!</value>
   </data>
   <data name="inverterError" xml:space="preserve">
     <value>Hydraulic pump inverter fault</value>
   </data>
   <data name="rezistansError" xml:space="preserve">
-    <value>Heater is faulty</value>
+    <value>Heating element fault</value>
   </data>
   <data name="receteTamam" xml:space="preserve">
     <value>The recipe has been completed.</value>
   </data>
   <data name="recipegecenZaman" xml:space="preserve">
-    <value>Elapsed Time for Step</value>
+    <value>Step Elapsed Time</value>
   </data>
   <data name="sirenSustur" xml:space="preserve">
-    <value>Silence the siren.</value>
+    <value>Silence Siren</value>
   </data>
   <data name="recete_silinecek_onay" xml:space="preserve">
     <value>Are you sure you want to delete this recipe?</value>
   </data>
   <data name="durakladi" xml:space="preserve">
-    <value>Process paused</value>
+    <value>Paused</value>
   </data>
   <data name="tema" xml:space="preserve">
     <value>Theme</value>
@@ -628,7 +628,7 @@
     <value>Pump Speed</value>
   </data>
   <data name="m_minKapiSicaklik" xml:space="preserve">
-    <value>Minimum Door Opening Temperature</value>
+    <value>Door Opening Temperature Limit</value>
   </data>
   <data name="m_tcToleransi" xml:space="preserve">
     <value>Thermocouple Error Tolerance</value>
@@ -637,7 +637,7 @@
     <value>Between 0 and 60</value>
   </data>
   <data name="m_enCok900" xml:space="preserve">
-    <value>900 at most</value>
+    <value>Maximum 900</value>
   </data>
   <data name="m_aralik0_200" xml:space="preserve">
     <value>Between 5 and 200</value>
@@ -664,7 +664,7 @@
     <value>Update failed:</value>
   </data>
   <data name="m_guncellemeKilitli" xml:space="preserve">
-    <value>Cannot update while the oven is running</value>
+    <value>Cannot update while the furnace is running or paused</value>
   </data>
   <data name="m_adimReceteYok" xml:space="preserve">
     <value>Step not loaded: no recipe selected</value>
@@ -674,5 +674,11 @@
   </data>
   <data name="m_adimSuresiEnAz" xml:space="preserve">
     <value>Step duration must be at least 1 minute</value>
+  </data>
+  <data name="m_kilavuz" xml:space="preserve">
+    <value>USER MANUAL</value>
+  </data>
+  <data name="m_gecerliDeger" xml:space="preserve">
+    <value>Please enter a valid temperature and a duration of at least 1 minute.</value>
   </data>
 </root>

@@ -129,7 +129,7 @@ namespace AmerikaKamaraFirin.View
             }
             else
             {
-                MessageBox.Show("Geçerli bir sıcaklık ve süre giriniz.");
+                MessageBox.Show(AmerikaKamaraFirin.Resources.m_gecerliDeger);
             }
         }
         private void Close_Click(object sender, RoutedEventArgs e)

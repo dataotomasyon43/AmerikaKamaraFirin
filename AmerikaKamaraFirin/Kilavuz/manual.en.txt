@@ -1,0 +1,124 @@
+= Introduction
+This manual explains the safe and efficient use of the SER-MAK Industrial Chamber Furnace and its control screen.
+## Important warnings
+! Only authorized and trained personnel may operate the machine.
+! Installation and electrical connections must be done by qualified technicians.
+! Read this manual completely before operating the furnace.
+- Pay attention to the safety signs and to the alarms shown on the screen.
+- Unauthorized modifications void the warranty and create serious safety hazards.
+
+= Safety
+## General
+- Do not keep flammable, explosive or hazardous materials near the furnace.
+- Keep the working area tidy, clean and well ventilated.
+## Electrical
+- Never operate the furnace without proper grounding.
+- Before maintenance, disconnect the power and attach a "Do Not Operate - Under Maintenance" tag.
+- Inspect cables and connections regularly.
+## Mechanical and thermal
+! High temperatures occur during operation. Use protective gloves and safety glasses.
+! Do not disable covers or safety interlocks.
+! Never put hands, arms or objects into the furnace or the door mechanism while it is operating.
+- Know where the emergency stop button is and keep it accessible.
+## Maintenance and cleaning
+- Work only when the furnace is switched off and cold.
+- Do not clean with flammable solvents.
+- Use original spare parts and refit all guards after maintenance.
+
+= Installation
+## Placement
+The cooking trolley must be able to enter and leave easily, and personnel must have an escape area. Install the furnace and its equipment together with authorized service personnel.
+## Electrical connection
+- Installed power is about 135 kW. A qualified technician must size the supply cable (3 phases, neutral and ground).
+- Phase to phase (L1-L2, L1-L3, L2-L3): 370 - 400 V.
+- Phase to neutral (L1-N, L2-N, L3-N): 210 - 230 V.
+! If any measurement is outside these ranges, do not operate the furnace. Call a qualified technician.
+- Switch on the main breaker and all circuit breakers, and release the emergency stop buttons.
+## Technical data
+- 2 heating groups, phase-neutral connection (220 V AC)
+- Per phase: 2 resistances of about 11 kW, 50 A, connected in parallel
+- Per group: about 66 kW, about 100 A
+- Total: about 135 kW, about 200 A
+- Control voltage: 220 V AC / 24 V DC
+
+= Screens
+[home]
+The HOME screen shows both doors, both flue dampers, temperatures, the recipe graph, times and group currents.
+- Menu: HOME, ALARMS, RECIPES and SETTINGS. In the Modern theme, SETTINGS is the gear button at the top right.
+- Language: choose EN or TR at the top. The program restarts.
+- Left-hand controls belong to the left door and damper, right-hand controls to the right side, as seen from the control panel.
+
+= Daily operation
+## Starting a cycle
+- 1. Load the trolley and close both doors.
+- 2. On HOME, choose the recipe and press SAVE.
+- 3. Check that there is no active alarm.
+- 4. Press the START button on the control cabinet.
+! The furnace starts only when both doors are closed and there is no stopping fault.
+## Pausing and resuming
+- Press the STOP button on the cabinet once to pause. Time and step are kept.
+- Press START to continue. Both doors must be closed.
+## Cancelling a cycle
+- Keep STOP pressed for about 5 seconds. A countdown appears on the screen. The cycle returns to the beginning.
+## End of cycle
+- When the last step is finished the furnace stops and "The recipe has been completed." is shown.
+## Signal lamps
+- Green: running. Yellow: stopped or paused. Red: fault, with an intermittent siren.
+
+= Doors
+- Tap a door button once. The door moves until it reaches its end position.
+- OPEN and CLOSE work only when the door is fully DOWN.
+- UP and DOWN work only when the door is fully OPEN.
+- To open the way: OPEN, then UP. To close the furnace: DOWN, then CLOSE.
+! A door can be opened only when both temperatures are below the "Door Opening Temperature Limit" in Settings. Otherwise an alarm is raised.
+! Keep clear of the doors while they move. In an emergency, press the emergency stop.
+- Button colors: grey = already in that position, orange = command active, green = available.
+
+= Flue dampers
+- While the furnace is stopped or paused you can enter the opening (0 - 100 %) in the boxes above the dampers.
+- While it is running, each recipe step sets the dampers automatically and the boxes are locked.
+- The value under each damper picture shows the actual opening.
+
+= Graph and values
+- Recipe G1 / G2: target temperatures from the recipe. Group 1 / 2: measured temperatures.
+- The vertical lines on the graph separate the recipe steps. The full width is the whole recipe.
+- Elapsed Time: total time of the cycle. Step Elapsed Time: time in the current step.
+- A (ampere) values: current drawn by each heating group.
+
+= Recipes
+[recipes]
+- Open RECIPES to see the saved recipes. Each card shows the temperature curves and total duration.
+- Add a new recipe with the "New Recipe" card. Tap a card to edit it. Use DELETE to remove it.
+[edit]
+## Editing a recipe
+- Tap the name to type it with the on-screen keyboard.
+- For every step set: target temperature of Group 1 and Group 2, duration in minutes (at least 1) and damper openings.
+- ADD appends a step, DELETE removes one, SAVE stores the recipe.
+- The temperature rises or falls gradually to the step target during the step time. Steps advance by time.
+## Using a recipe
+! After choosing a recipe on HOME you must press SAVE. A recipe cannot be changed while the furnace is running or paused.
+- The saved recipe is remembered when the program is restarted.
+
+= Alarms
+[alarms]
+- An active alarm is shown on the screen and listed on the ALARMS page. Previous alarms are kept with date and time.
+- SILENCE SIREN stops the sound.
+! First remove the cause, then press RESET.
+! RESET also returns the recipe to step 0 and clears the elapsed time. A paused cycle cannot be continued after RESET.
+## Common alarms
+- Emergency Stop is Active: release the emergency stop after making the area safe, then RESET.
+- Temperature Sensor Error: the two thermocouples of a group differ too much. Check the thermocouples and wiring.
+- Heating element fault: phase currents of a group are unbalanced. Call an electrician.
+- Hydraulic pump inverter fault: check the pump inverter in the cabinet.
+- Door opening temperature limit: wait for the furnace to cool.
+- PLC or Modbus communication errors: check cables and power, then call service.
+
+= Settings
+- Pump Speed (0 - 60 Hz): speed of the hydraulic door pump.
+- Theme: Classic or Modern. It cannot be changed while the furnace is running or paused.
+- Service values and UPDATE are opened by authorized service personnel only.
+- UPDATE installs a new program version from the internet, only when you confirm it. Recipes and settings are kept.
+
+= Support
+SER-MAK Makine - www.sermakmakina.com.tr - info@srmmakina.com
+DATA Otomasyon - www.dataotomasyon.com - info@dataotomasyon.com

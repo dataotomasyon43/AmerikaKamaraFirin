@@ -1,0 +1,124 @@
+= Giriş
+Bu kılavuz, SER-MAK Endüstriyel Kamara Fırın ve kontrol ekranının güvenli ve verimli kullanımını anlatır.
+## Önemli uyarılar
+! Makineyi yalnızca yetkili ve eğitimli personel çalıştırmalıdır.
+! Kurulum ve elektrik bağlantıları ehliyetli teknisyenler tarafından yapılmalıdır.
+! Fırını çalıştırmadan önce bu kılavuzu tamamen okuyun.
+- Güvenlik işaretlerine ve ekrandaki alarmlara dikkat edin.
+- Yetkisiz değişiklikler garantiyi geçersiz kılar ve ciddi güvenlik tehlikesi oluşturur.
+
+= Güvenlik
+## Genel
+- Fırının yakınında yanıcı, patlayıcı veya tehlikeli madde bulundurmayın.
+- Çalışma alanını düzenli, temiz ve havalandırılmış tutun.
+## Elektrik
+- Topraklama yapılmadan fırını kesinlikle çalıştırmayın.
+- Bakımdan önce elektriği kesin ve "Çalışmayın - Bakım Var" etiketi takın.
+- Kablo ve bağlantıları düzenli kontrol edin.
+## Mekanik ve ısı
+! Çalışma sırasında yüksek sıcaklık oluşur. Koruyucu eldiven ve gözlük kullanın.
+! Kapak ve emniyet kilitlerini devre dışı bırakmayın.
+! Çalışırken fırının veya kapı mekanizmasının içine el, kol veya cisim sokmayın.
+- Acil durdurma butonunun yerini bilin ve önünü açık tutun.
+## Bakım ve temizlik
+- Yalnızca fırın kapalı ve soğukken çalışın.
+- Yanıcı solventle temizlik yapmayın.
+- Orijinal yedek parça kullanın, bakımdan sonra tüm koruyucuları takın.
+
+= Kurulum
+## Yerleşim
+Pişirme arabası kolayca girip çıkabilmeli, personelin kaçış alanı olmalıdır. Fırın ve ekipmanları yetkili servisle birlikte kurulmalıdır.
+## Elektrik bağlantısı
+- Kurulu güç yaklaşık 135 kW'tır. Besleme kablosunu (3 faz, nötr, toprak) ehliyetli teknisyen hesaplamalıdır.
+- Faz - faz (L1-L2, L1-L3, L2-L3): 370 - 400 V.
+- Faz - nötr (L1-N, L2-N, L3-N): 210 - 230 V.
+! Ölçümler bu aralıkların dışındaysa fırını çalıştırmayın, ehliyetli teknisyene başvurun.
+- Ana şalteri ve tüm otomatları açın, acil stop butonlarını serbest bırakın.
+## Teknik veriler
+- 2 ısıtma grubu, faz-nötr bağlantı (220 V AC)
+- Her fazda: paralel bağlı 2 adet, yaklaşık 11 kW, 50 A rezistans
+- Her grupta: yaklaşık 66 kW, yaklaşık 100 A
+- Toplam: yaklaşık 135 kW, yaklaşık 200 A
+- Kumanda gerilimi: 220 V AC / 24 V DC
+
+= Ekranlar
+[home]
+ANA SAYFA iki kapıyı, iki baca klapesini, sıcaklıkları, reçete grafiğini, süreleri ve grup akımlarını gösterir.
+- Menü: ANA SAYFA, ALARMLAR, REÇETELER ve AYARLAR. Modern temada AYARLAR sağ üstteki dişli butonudur.
+- Dil: üstten EN veya TR seçin. Program yeniden açılır.
+- Panoya bakarken soldaki kumandalar sol kapı ve klapeye, sağdakiler sağ tarafa aittir.
+
+= Günlük kullanım
+## Pişirimi başlatma
+- 1. Arabayı yerleştirin ve iki kapıyı kapatın.
+- 2. ANA SAYFA'da reçeteyi seçip KAYDET'e basın.
+- 3. Aktif alarm olmadığını kontrol edin.
+- 4. Pano üzerindeki START butonuna basın.
+! Fırın yalnızca iki kapı kapalıyken ve durdurucu arıza yokken çalışır.
+## Duraklatma ve devam
+- Duraklatmak için panodaki STOP butonuna bir kez basın. Süre ve adım korunur.
+- Devam için START'a basın. İki kapı kapalı olmalıdır.
+## Pişirimi iptal etme
+- STOP butonunu yaklaşık 5 saniye basılı tutun. Ekranda geri sayım görünür. Pişirim başa döner.
+## Pişirim sonu
+- Son adım bitince fırın durur ve "Reçete Tamamlandı." mesajı gelir.
+## İkaz lambaları
+- Yeşil: çalışıyor. Sarı: duruyor veya duraklatılmış. Kırmızı: arıza, aralıklı siren.
+
+= Kapılar
+- Kapı butonuna bir kez dokunun. Kapı son konumuna kadar hareket eder.
+- AÇ ve KAPAT yalnızca kapı tam AŞAĞIDAYKEN çalışır.
+- YUKARI ve AŞAĞI yalnızca kapı tam AÇIKKEN çalışır.
+- Yolu açmak için: AÇ, sonra YUKARI. Fırını kapatmak için: AŞAĞI, sonra KAPAT.
+! Kapı yalnızca iki sıcaklık da Ayarlar'daki "Kapı Açma Sıcaklık Sınırı"nın altındayken açılır. Aksi halde alarm verilir.
+! Kapılar hareket ederken uzak durun. Acil durumda acil stop butonuna basın.
+- Buton renkleri: gri = o konumda, turuncu = komut aktif, yeşil = kullanılabilir.
+
+= Baca klapeleri
+- Fırın dururken veya duraklatılmışken klapelerin üstündeki kutulara açıklık (%0 - 100) girebilirsiniz.
+- Çalışırken her reçete adımı klapeleri otomatik ayarlar, kutular kilitlenir.
+- Klape görselinin altındaki değer gerçek açıklıktır.
+
+= Grafik ve değerler
+- Reçete G1 / G2: reçetedeki hedef sıcaklıklar. Grup 1 / 2: ölçülen sıcaklıklar.
+- Grafikteki dikey çizgiler adımları ayırır. Toplam genişlik reçetenin tamamıdır.
+- Geçen Zaman: pişirimin toplam süresi. Adım Geçen Zaman: mevcut adımda geçen süre.
+- A (amper) değerleri: her ısıtma grubunun çektiği akım.
+
+= Reçeteler
+[recipes]
+- REÇETELER sayfasında kayıtlı reçeteler görünür. Her kartta sıcaklık eğrileri ve toplam süre vardır.
+- "Yeni Reçete" kartıyla reçete ekleyin. Düzenlemek için karta dokunun. Silmek için SİL'i kullanın.
+[edit]
+## Reçete düzenleme
+- Adı ekran klavyesiyle yazmak için ada dokunun.
+- Her adım için Grup 1 ve Grup 2 hedef sıcaklığını, dakika olarak süreyi (en az 1) ve klape açıklıklarını girin.
+- EKLE adım ekler, SİL adımı siler, KAYDET reçeteyi saklar.
+- Sıcaklık, adım süresi boyunca hedefe kademeli olarak yükselir veya düşer. Adımlar süreye göre ilerler.
+## Reçeteyi kullanma
+! ANA SAYFA'da reçete seçtikten sonra KAYDET'e basmalısınız. Fırın çalışırken veya duraklatılmışken reçete değiştirilemez.
+- Kaydedilen reçete program yeniden açıldığında hatırlanır.
+
+= Alarmlar
+[alarms]
+- Aktif alarm ekranda görünür ve ALARMLAR sayfasında listelenir. Geçmiş alarmlar tarih ve saatle saklanır.
+- SİRENİ SUSTUR sesi keser.
+! Önce arızanın sebebini giderin, sonra RESET'e basın.
+! RESET reçeteyi 0. adıma döndürür ve geçen süreyi sıfırlar. RESET'ten sonra duraklatılmış pişirime devam edilemez.
+## Sık görülen alarmlar
+- Acil Stop Aktif: alanı güvenli hale getirip acil stop butonunu serbest bırakın, sonra RESET.
+- Sıcaklık Sensörü Hatalı: gruptaki iki termokupl arasındaki fark çok büyük. Termokupl ve kablolarını kontrol edin.
+- Rezistans Hatası: gruptaki faz akımları dengesiz. Elektrikçi çağırın.
+- Hidrolik Pompa Sürücü Hatası: panodaki pompa sürücüsünü kontrol edin.
+- Kapı açma sıcaklık sınırı: fırının soğumasını bekleyin.
+- PLC veya Modbus haberleşme hataları: kablo ve beslemeyi kontrol edin, sonra servisi arayın.
+
+= Ayarlar
+- Pompa Hızı (0 - 60 Hz): hidrolik kapı pompasının hızı.
+- Tema: Klasik veya Modern. Fırın çalışırken veya duraklatılmışken değiştirilemez.
+- Servis değerleri ve GÜNCELLE yalnızca yetkili servis personeli tarafından açılır.
+- GÜNCELLE, yalnızca siz onaylarsanız internetten yeni program sürümü kurar. Reçeteler ve ayarlar korunur.
+
+= Destek
+SER-MAK Makine - www.sermakmakina.com.tr - info@srmmakina.com
+DATA Otomasyon - www.dataotomasyon.com - info@dataotomasyon.com

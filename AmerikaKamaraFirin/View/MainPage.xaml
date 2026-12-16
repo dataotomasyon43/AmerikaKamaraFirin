@@ -436,7 +436,7 @@
                 <Label
                     x:Name="label"
                     Margin="198,63,50,56"
-                    Content="Group 2"
+                    Content="{x:Static resx:Resources.G2Degeri}"
                     Foreground="White" />
                 <Label
                     x:Name="lblG2Akim"
@@ -448,7 +448,7 @@
                 <Label
                     x:Name="label2"
                     Margin="53,63,195,56"
-                    Content="Group 1"
+                    Content="{x:Static resx:Resources.G1degeri}"
                     Foreground="White" />
                 <Label
                     x:Name="lblG1Akim"
