@@ -42,6 +42,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Resource Include="View\Fonts\*.ttf" />
     <Resource Include="View\firin.png" />
     <Resource Include="View\images\sagacikassa.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>

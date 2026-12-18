@@ -141,7 +141,7 @@
                         Click="btnNavbar_Click"
                         Content="{x:Static resx:Resources.anasayfa}"
                         Cursor="Hand"
-                        FontFamily="Montserrat"
+                        FontFamily="pack://application:,,,/View/Fonts/#Montserrat"
                         FontSize="20"
                         FontWeight="Bold"
                         Foreground="White">
@@ -180,7 +180,7 @@
                         Click="btnNavbar_Click"
                         Content="{x:Static resx:Resources.alarmlar}"
                         Cursor="Hand"
-                        FontFamily="Montserrat"
+                        FontFamily="pack://application:,,,/View/Fonts/#Montserrat"
                         FontSize="20"
                         FontWeight="Bold"
                         Foreground="White">
@@ -219,7 +219,7 @@
                         Click="btnNavbar_Click"
                         Content="{x:Static resx:Resources.receteler}"
                         Cursor="Hand"
-                        FontFamily="Montserrat"
+                        FontFamily="pack://application:,,,/View/Fonts/#Montserrat"
                         FontSize="20"
                         FontWeight="Bold"
                         Foreground="White">
@@ -258,7 +258,7 @@
                         Click="btnNavbar_Click"
                         Content="{x:Static resx:Resources.kayitlar}"
                         Cursor="Hand"
-                        FontFamily="Montserrat"
+                        FontFamily="pack://application:,,,/View/Fonts/#Montserrat"
                         FontSize="20"
                         FontWeight="Bold"
                         Foreground="White">
@@ -297,7 +297,7 @@
                         Click="btnNavbar_Click"
                         Content="{x:Static resx:Resources.ayarlar}"
                         Cursor="Hand"
-                        FontFamily="Montserrat"
+                        FontFamily="pack://application:,,,/View/Fonts/#Montserrat"
                         FontSize="20"
                         FontWeight="Bold"
                         Foreground="White">
