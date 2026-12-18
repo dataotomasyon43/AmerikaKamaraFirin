@@ -199,7 +199,9 @@ namespace AmerikaKamaraFirin.View
 
             }
 
-            SureTakip.TabloyuDoldur(this, Visibility.Hidden);
+            SureTakip.TabloyuDoldur(this, Visibility.Hidden, (t, duraklamada) =>
+                t.Foreground = duraklamada ? System.Windows.Media.Brushes.Yellow
+                    : new SolidColorBrush(t.Name == "txtDuraklamaEtiket" ? Color.FromRgb(0xB4, 0xB4, 0xB4) : Color.FromRgb(0xFD, 0xFD, 0xFD)));
 
             if (Plc.r_solKapiAssada && Plc.r_solKapiKapali)
             {

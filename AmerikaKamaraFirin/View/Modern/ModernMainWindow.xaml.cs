@@ -163,7 +163,7 @@ namespace AmerikaKamaraFirin.View.Modern
 
         private void btnNavbar_Click(object sender, RoutedEventArgs e)
         {
-            foreach (var btn in new[] { btnMainPage, btnAlarms, btnRecipe })
+            foreach (var btn in new[] { btnMainPage, btnAlarms, btnRecipe, btnKayitlar })
                 btn.Tag = btn == sender ? "Active" : null;
             btnSettings.Tag = sender == btnSettings ? "Active" : null;
 
@@ -173,6 +173,8 @@ namespace AmerikaKamaraFirin.View.Modern
                 Pages.Navigate(new ModernAlarms());
             else if (sender == btnRecipe)
                 Pages.Navigate(new ModernRecipe());
+            else if (sender == btnKayitlar)
+                Pages.Navigate(new ModernKayitlar());
             else
                 Pages.Navigate(new ModernSettings());
         }

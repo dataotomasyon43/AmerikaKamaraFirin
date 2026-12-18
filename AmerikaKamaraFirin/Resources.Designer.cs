@@ -558,6 +558,78 @@ namespace AmerikaKamaraFirin {
             }
         }
         
+        public static string kayit_baslik {
+            get {
+                return ResourceManager.GetString("kayit_baslik", resourceCulture);
+            }
+        }
+        
+        public static string m_kayitlar {
+            get {
+                return ResourceManager.GetString("m_kayitlar", resourceCulture);
+            }
+        }
+        
+        public static string kayitlar {
+            get {
+                return ResourceManager.GetString("kayitlar", resourceCulture);
+            }
+        }
+        
+        public static string kayit_tarih {
+            get {
+                return ResourceManager.GetString("kayit_tarih", resourceCulture);
+            }
+        }
+        
+        public static string kayit_saat {
+            get {
+                return ResourceManager.GetString("kayit_saat", resourceCulture);
+            }
+        }
+        
+        public static string kayit_calisma {
+            get {
+                return ResourceManager.GetString("kayit_calisma", resourceCulture);
+            }
+        }
+        
+        public static string kayit_max {
+            get {
+                return ResourceManager.GetString("kayit_max", resourceCulture);
+            }
+        }
+        
+        public static string kayit_sonuc {
+            get {
+                return ResourceManager.GetString("kayit_sonuc", resourceCulture);
+            }
+        }
+        
+        public static string kayit_tamamlandi {
+            get {
+                return ResourceManager.GetString("kayit_tamamlandi", resourceCulture);
+            }
+        }
+        
+        public static string kayit_kesildi {
+            get {
+                return ResourceManager.GetString("kayit_kesildi", resourceCulture);
+            }
+        }
+        
+        public static string kayit_yok {
+            get {
+                return ResourceManager.GetString("kayit_yok", resourceCulture);
+            }
+        }
+        
+        public static string kayit_adet {
+            get {
+                return ResourceManager.GetString("kayit_adet", resourceCulture);
+            }
+        }
+        
         /// <summary>
         ///   General System Error! benzeri yerelleştirilmiş bir dize arar.
         /// </summary>

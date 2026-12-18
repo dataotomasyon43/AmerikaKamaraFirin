@@ -98,9 +98,9 @@ namespace AmerikaKamaraFirin.View.Modern
             }
 
             // ---- Süreler ----
-            SureTakip.TabloyuDoldur(this, Visibility.Collapsed);
-            // Duraklamada ısıtma kapalı (akım 0); akım satırının yerini duraklama satırı alır.
-            AkimSatiri.Visibility = SureTakip.Duraklamada ? Visibility.Collapsed : Visibility.Visible;
+            SureTakip.TabloyuDoldur(this, Visibility.Collapsed, (t, duraklamada) =>
+                t.SetResourceReference(TextBlock.ForegroundProperty,
+                    duraklamada ? "WarningColor" : t.Name == "txtDuraklamaEtiket" ? "SecondaryText" : "PrimaryText"));
 
             // ---- Akımlar ----
             lblG1Akim.Text = Plc.r_akim1Ort + " A";

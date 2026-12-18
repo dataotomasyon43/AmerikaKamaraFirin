@@ -543,6 +543,42 @@
   <data name="sure_duraklama" xml:space="preserve">
     <value>Duraklama</value>
   </data>
+  <data name="kayit_baslik" xml:space="preserve">
+    <value>Çalışma Kayıtları</value>
+  </data>
+  <data name="m_kayitlar" xml:space="preserve">
+    <value>KAYITLAR</value>
+  </data>
+  <data name="kayitlar" xml:space="preserve">
+    <value>Kayıtlar  </value>
+  </data>
+  <data name="kayit_tarih" xml:space="preserve">
+    <value>Tarih</value>
+  </data>
+  <data name="kayit_saat" xml:space="preserve">
+    <value>Başlama - Bitiş</value>
+  </data>
+  <data name="kayit_calisma" xml:space="preserve">
+    <value>Çalışma</value>
+  </data>
+  <data name="kayit_max" xml:space="preserve">
+    <value>En yüksek °C</value>
+  </data>
+  <data name="kayit_sonuc" xml:space="preserve">
+    <value>Sonuç</value>
+  </data>
+  <data name="kayit_tamamlandi" xml:space="preserve">
+    <value>Tamamlandı</value>
+  </data>
+  <data name="kayit_kesildi" xml:space="preserve">
+    <value>Yarıda kesildi</value>
+  </data>
+  <data name="kayit_yok" xml:space="preserve">
+    <value>Henüz kayıt yok.</value>
+  </data>
+  <data name="kayit_adet" xml:space="preserve">
+    <value>çalışma</value>
+  </data>
   <data name="genel_sistem_hatasi" xml:space="preserve">
     <value>Genel Sistem Hatası!</value>
   </data>

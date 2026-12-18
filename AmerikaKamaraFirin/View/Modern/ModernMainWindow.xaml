@@ -88,7 +88,7 @@
 
         <!--  Alt menü  -->
         <Border Grid.Row="2" Background="{DynamicResource SidebarBackground}">
-            <UniformGrid Columns="3">
+            <UniformGrid Columns="4">
                 <Button x:Name="btnMainPage" Click="btnNavbar_Click" Style="{StaticResource NavButtonStyle}" Tag="Active">
                     <StackPanel Orientation="Horizontal">
                         <Path Margin="0,0,10,0" Data="M3,11 L12,3 L21,11 M5,9.5 L5,21 L10,21 L10,15 L14,15 L14,21 L19,21 L19,9.5" Style="{StaticResource ButtonIconPathStyle}" />
@@ -105,6 +105,12 @@
                     <StackPanel Orientation="Horizontal">
                         <Path Margin="0,0,10,0" Data="M5,3 L19,3 L19,21 L5,21 Z M9,8 L15,8 M9,12 L15,12 M9,16 L13,16" Style="{StaticResource ButtonIconPathStyle}" />
                         <TextBlock VerticalAlignment="Center" Text="{x:Static resx:Resources.m_receteler}" />
+                    </StackPanel>
+                </Button>
+                <Button x:Name="btnKayitlar" Click="btnNavbar_Click" Style="{StaticResource NavButtonStyle}">
+                    <StackPanel Orientation="Horizontal">
+                        <Path Margin="0,0,10,0" Data="M12,3 A9,9 0 1 1 11.99,3 M12,7 L12,12 L15.5,14" Style="{StaticResource ButtonIconPathStyle}" />
+                        <TextBlock VerticalAlignment="Center" Text="{x:Static resx:Resources.m_kayitlar}" />
                     </StackPanel>
                 </Button>
             </UniformGrid>

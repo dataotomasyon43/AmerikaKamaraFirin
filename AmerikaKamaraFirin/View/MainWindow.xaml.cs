@@ -201,6 +201,11 @@ namespace AmerikaKamaraFirin.View
                 Pages.Navigate(new Recipe());
                 ActivePage = "btnRecipe";
             }
+            else if (btn.Name == "btnKayitlar")
+            {
+                Pages.Navigate(new Kayitlar());
+                ActivePage = "btnKayitlar";
+            }
             else if (btn.Name == "btnSettings")
             {
                 Pages.Navigate(new Settings());

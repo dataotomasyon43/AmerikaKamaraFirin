@@ -543,6 +543,42 @@
   <data name="sure_duraklama" xml:space="preserve">
     <value>Paused</value>
   </data>
+  <data name="kayit_baslik" xml:space="preserve">
+    <value>Run History</value>
+  </data>
+  <data name="m_kayitlar" xml:space="preserve">
+    <value>HISTORY</value>
+  </data>
+  <data name="kayitlar" xml:space="preserve">
+    <value>History  </value>
+  </data>
+  <data name="kayit_tarih" xml:space="preserve">
+    <value>Date</value>
+  </data>
+  <data name="kayit_saat" xml:space="preserve">
+    <value>Start - End</value>
+  </data>
+  <data name="kayit_calisma" xml:space="preserve">
+    <value>Run time</value>
+  </data>
+  <data name="kayit_max" xml:space="preserve">
+    <value>Max °C</value>
+  </data>
+  <data name="kayit_sonuc" xml:space="preserve">
+    <value>Result</value>
+  </data>
+  <data name="kayit_tamamlandi" xml:space="preserve">
+    <value>Completed</value>
+  </data>
+  <data name="kayit_kesildi" xml:space="preserve">
+    <value>Stopped early</value>
+  </data>
+  <data name="kayit_yok" xml:space="preserve">
+    <value>No records yet.</value>
+  </data>
+  <data name="kayit_adet" xml:space="preserve">
+    <value>runs</value>
+  </data>
   <data name="genel_sistem_hatasi" xml:space="preserve">
     <value>General System Error!</value>
   </data>
