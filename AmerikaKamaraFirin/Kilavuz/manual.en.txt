@@ -86,6 +86,7 @@ The HOME screen shows both doors, both flue dampers, temperatures, the recipe gr
 - Recipe G1 / G2: target temperatures from the recipe. Group 1 / 2: measured temperatures.
 - The vertical lines on the graph separate the recipe steps. The full width is the whole recipe.
 ## Time panel
+[pano]
 While the furnace is running or paused, a time panel replaces the recipe selection (a table at the top right in the Classic theme).
 - Recipe: start time, elapsed and remaining time of the cycle.
 - Step (for example 2/5): start time, elapsed and remaining time of the current step.
@@ -110,10 +111,12 @@ While the furnace is running or paused, a time panel replaces the recipe selecti
 - The saved recipe is remembered when the program is restarted.
 
 = History
+[kayitlar]
 - The HISTORY page lists past cycles, newest first: date, start - end time, recipe, completed steps, run and pause time, highest temperatures and result.
 - Result: Completed (green) or Stopped early (yellow). The number next to the pause time is how many times the cycle was paused.
 - A cycle that ended the next day shows (+1) after the end time. An end time of "?" means the cycle ended while the program was closed.
 - Tap a row to open the trend of that cycle. Dashed lines are the recipe targets, solid lines are the measured temperatures. Orange vertical lines are pauses.
+[trend]
 - The history is kept in CalismaKayitlari.csv in the program folder and opens in Excel. Trends are kept for 5 years or up to 100 MB in total, then the oldest are deleted.
 
 = Alarms

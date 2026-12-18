@@ -151,6 +151,8 @@ namespace AmerikaKamaraFirin.View
 
 
 
+        private static readonly TranslateTransform AkimKaydir = new(0, 30);
+
         public async void TimerAction()
         {
             if (Plc.r_firinDurum)
@@ -202,6 +204,13 @@ namespace AmerikaKamaraFirin.View
             SureTakip.TabloyuDoldur(this, Visibility.Hidden, (o, duraklamada) =>
                 o.SetValue(TextBlock.ForegroundProperty, duraklamada ? System.Windows.Media.Brushes.Yellow
                     : new SolidColorBrush(SureTakip.Ad(o) == "txtDuraklamaEtiket" ? Color.FromRgb(0xB4, 0xB4, 0xB4) : Color.FromRgb(0xFD, 0xFD, 0xFD))));
+
+            // Duraklama satırı açılınca tablo akım etiketlerinin üstüne uzar: etiketler aşağı kayar, yer açmak için "Reçete Seç" başlığı gizlenir
+            // (KAYDET uyarısı gösteriliyorsa kalır).
+            bool durSatiri = DuraklamaSatiri.Visibility == Visibility.Visible;
+            lblReceteSec.Visibility = durSatiri && !FirinKontrol.KayitBekliyor(comboBox.SelectedItem) ? Visibility.Hidden : Visibility.Visible;
+            foreach (var e in new UIElement[] { label, lblG2Akim, label2, lblG1Akim })
+                e.RenderTransform = durSatiri ? AkimKaydir : Transform.Identity;
 
             if (Plc.r_solKapiAssada && Plc.r_solKapiKapali)
             {

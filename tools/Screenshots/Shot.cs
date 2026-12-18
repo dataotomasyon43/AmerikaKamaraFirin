@@ -143,6 +143,31 @@ internal static class Shot
         Write((FrameworkElement)host.Content, path);
     }
 
+    /// <summary>Kılavuz için 1024x768 JPG: 2x çizilip yüksek kaliteyle küçültülür (yazılar keskin kalsın).</summary>
+    public static void SaveJpg(Window host, string path)
+    {
+        Pump(500);
+        host.UpdateLayout();
+        var element = (FrameworkElement)host.Content;
+        int w = (int)Math.Round(element.ActualWidth), h = (int)Math.Round(element.ActualHeight);
+        var big = new RenderTargetBitmap(w * 2, h * 2, 192, 192, PixelFormats.Pbgra32);
+        big.Render(element);
+        var visual = new DrawingVisual();
+        RenderOptions.SetBitmapScalingMode(visual, BitmapScalingMode.Fant);
+        using (var dc = visual.RenderOpen())
+        {
+            dc.DrawRectangle(Brushes.White, null, new Rect(0, 0, w, h));
+            dc.DrawImage(big, new Rect(0, 0, w, h));
+        }
+        var small = new RenderTargetBitmap(w, h, 96, 96, PixelFormats.Pbgra32);
+        small.Render(visual);
+        var encoder = new JpegBitmapEncoder { QualityLevel = 90 };
+        encoder.Frames.Add(BitmapFrame.Create(small));
+        Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+        using (var file = File.Create(path)) encoder.Save(file);
+        Console.WriteLine($"OK  {path}  ({w}x{h})");
+    }
+
     private static void Write(FrameworkElement element, string path)
     {
         var bitmap = new RenderTargetBitmap(

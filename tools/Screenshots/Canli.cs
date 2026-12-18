@@ -256,7 +256,7 @@ internal static class Canli
     }
 
     /// <summary>Kayıtlar sayfası boş görünmesin diye geçmiş günlerden uydurma çalışmalar.</summary>
-    private static void OrnekKayitlar()
+    internal static void OrnekKayitlar()
     {
         string yol = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "CalismaKayitlari.csv");
         var s = new StringBuilder("Baslama;Bitis;BaslamaTahmini;Recete;Adim;AdimSayisi;CalismaSn;DuraklamaSn;DuraklamaSayisi;MaxTc1;MaxTc2;Sonuc\r\n");
@@ -273,13 +273,13 @@ internal static class Canli
             var bit = bas.AddMinutes(calismaDk + durDk);
             s.Append($"{bas:yyyy-MM-dd HH:mm:ss};{(bitisBilinmiyor ? "" : bit.ToString("yyyy-MM-dd HH:mm:ss"))};0;{ad};{yapilan};{adimSayi};{calismaDk * 60};{durDk * 60};{durSayi};{m1};{m2};{(tamam ? "T" : "K")}\r\n");
         }
-        K(7, 7, 30, "Boya Kürü 240", 5, 5, 240, 0, 0, 243, 237, true);
-        K(6, 8, 5, "Kurutma 180-210", 4, 4, 165, 12, 1, 212, 207, true);
-        K(5, 7, 45, "Pişirim Yüksek", 2, 4, 70, 0, 0, 226, 219, false);
-        K(5, 10, 10, "Pişirim Yüksek", 4, 4, 220, 25, 2, 242, 239, true);
-        K(3, 6, 50, "Boya Kürü 240", 5, 5, 240, 8, 1, 241, 236, true, bitisBilinmiyor: true);
-        K(2, 22, 15, "Kurutma 180-210", 4, 4, 165, 0, 0, 211, 206, true);
-        K(1, 8, 0, "Boya Kürü 240", 3, 5, 130, 41, 3, 222, 216, false);
+        K(7, 7, 30, Demo.Recipes[0].Adi, 5, 5, 240, 0, 0, 243, 237, true);
+        K(6, 8, 5, Demo.Recipes[1].Adi, 4, 4, 165, 12, 1, 212, 207, true);
+        K(5, 7, 45, Demo.Recipes[2].Adi, 2, 4, 70, 0, 0, 226, 219, false);
+        K(5, 10, 10, Demo.Recipes[2].Adi, 4, 4, 220, 25, 2, 242, 239, true);
+        K(3, 6, 50, Demo.Recipes[0].Adi, 5, 5, 240, 8, 1, 241, 236, true, bitisBilinmiyor: true);
+        K(2, 22, 15, Demo.Recipes[1].Adi, 4, 4, 165, 0, 0, 211, 206, true);
+        K(1, 8, 0, Demo.Recipes[0].Adi, 3, 5, 130, 41, 3, 222, 216, false);
         File.WriteAllText(yol, s.ToString(), new UTF8Encoding(true));
     }
 }

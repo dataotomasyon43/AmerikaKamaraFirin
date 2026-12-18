@@ -86,6 +86,7 @@ ANA SAYFA iki kapıyı, iki baca klapesini, sıcaklıkları, reçete grafiğini,
 - Reçete G1 / G2: reçetedeki hedef sıcaklıklar. Grup 1 / 2: ölçülen sıcaklıklar.
 - Grafikteki dikey çizgiler adımları ayırır. Toplam genişlik reçetenin tamamıdır.
 ## Süre panosu
+[pano]
 Fırın çalışırken veya duraklatılmışken reçete seçimi yerine süre panosu görünür (klasik temada sağ üstte tablo).
 - Reçete: pişirimin başlama saati, geçen ve kalan süresi.
 - Adım (örneğin 2/5): mevcut adımın başlama saati, geçen ve kalan süresi.
@@ -110,10 +111,12 @@ Fırın çalışırken veya duraklatılmışken reçete seçimi yerine süre pan
 - Kaydedilen reçete program yeniden açıldığında hatırlanır.
 
 = Kayıtlar
+[kayitlar]
 - KAYITLAR sayfası geçmiş pişirimleri en yenisi üstte listeler: tarih, başlama - bitiş saati, reçete, tamamlanan adım, çalışma ve duraklama süresi, en yüksek sıcaklıklar ve sonuç.
 - Sonuç: Tamamlandı (yeşil) veya Yarıda kesildi (sarı). Duraklamanın yanındaki sayı kaç kez duraklatıldığını gösterir.
 - Ertesi gün biten pişirimde bitiş saatinin yanında (+1) yazar. Bitiş saati "?" ise pişirim program kapalıyken bitmiştir.
 - Bir satıra dokunun: o pişirimin trendi açılır. Kesikli çizgiler reçete hedefi, düz çizgiler ölçülen sıcaklıklardır. Turuncu dikey çizgiler duraklamalardır.
+[trend]
 - Kayıtlar program klasöründeki CalismaKayitlari.csv dosyasında tutulur ve Excel ile açılabilir. Trendler 5 yıl veya toplam 100 MB'a kadar saklanır, sonra en eskileri silinir.
 
 = Alarmlar

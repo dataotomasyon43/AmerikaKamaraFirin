@@ -31,6 +31,8 @@ internal static class Program
             return 0;
         }
 
+        bool kilavuz = args.Length > 0 && args[0] == "--kilavuz"; // kullanım kılavuzu resimleri (Kilavuz.cs)
+        if (kilavuz) args = args[1..];
         var outDir = Path.GetFullPath(args.Length > 0 ? args[0] : Path.Combine("docs", "screenshots"));
         try
         {
@@ -53,6 +55,14 @@ internal static class Program
 
             Demo.CreateRecipes();
             Demo.FillPlcValues();
+
+            if (kilavuz)
+            {
+                Kilavuz.Cek(outDir);
+                Demo.Cleanup();
+                Environment.Exit(0);
+                return 0;
+            }
 
             // 1) Ana fırın operatör ekranı + canlı sıcaklık trendi
             var window = NewWindow("btnMainPage");
@@ -147,7 +157,7 @@ internal static class Program
 
     private static int Dil => CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "tr" ? 1 : 0;
 
-    private static Window OpenModern(string navButton, out ModernMainWindow window)
+    internal static Window OpenModern(string navButton, out ModernMainWindow window)
     {
         window = new ModernMainWindow(); // Loaded çalışmaz: zamanlayıcılar ve PLC döngüsü başlamaz
         ((ComboBox)window.FindName("cmbLanguage")).SelectedIndex = Dil; // TR/EN
@@ -200,10 +210,10 @@ internal static class Program
         Shot.Pump(300);
     }
 
-    private static void Invoke(object target, string method, params object[] args) =>
+    internal static void Invoke(object target, string method, params object[] args) =>
         target.GetType().GetMethod(method, Private)!.Invoke(target, args);
 
-    private static MainWindow NewWindow(string activePage)
+    internal static MainWindow NewWindow(string activePage)
     {
         var window = new MainWindow(); // yalnızca InitializeComponent; Loaded olayı (PLC zamanlayıcıları) pencere gösterilmediği için çalışmaz
         window.ActivePage = activePage;
