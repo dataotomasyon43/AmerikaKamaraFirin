@@ -19,6 +19,13 @@ namespace AmerikaKamaraFirin
 
         protected override void OnStartup(StartupEventArgs e)
         {
+            // Tek kopya, uyku/kilit engeli, Windows ile otomatik başlama, çökünce yeniden açılma (SistemServisi).
+            if (!SistemServisi.Baslat(this, e.Args))
+            {
+                Environment.Exit(0); // başka kopya zaten açık
+                return;
+            }
+
             base.OnStartup(e);
 
             // Varsayılan İngilizce; seçim lang.txt dosyasında
