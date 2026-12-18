@@ -44,7 +44,8 @@ The cooking trolley must be able to enter and leave easily, and personnel must h
 = Screens
 [home]
 The HOME screen shows both doors, both flue dampers, temperatures, the recipe graph, times and group currents.
-- Menu: HOME, ALARMS, RECIPES and SETTINGS. In the Modern theme, SETTINGS is the gear button at the top right.
+- Menu: HOME, ALARMS, RECIPES, HISTORY and SETTINGS. In the Modern theme, SETTINGS is the gear button at the top right.
+- The date and time are shown at the top right. Times in the history use this clock.
 - Language: choose EN or TR at the top. The program restarts.
 - Left-hand controls belong to the left door and damper, right-hand controls to the right side, as seen from the control panel.
 
@@ -58,10 +59,12 @@ The HOME screen shows both doors, both flue dampers, temperatures, the recipe gr
 ## Pausing and resuming
 - Press the STOP button on the cabinet once to pause. Time and step are kept.
 - Press START to continue. Both doors must be closed.
+- The pause time is shown on the time panel on HOME and adds up until the cycle ends.
 ## Cancelling a cycle
 - Keep STOP pressed for about 5 seconds. A countdown appears on the screen. The cycle returns to the beginning.
 ## End of cycle
 - When the last step is finished the furnace stops and "The recipe has been completed." is shown.
+- The cycle is added to the HISTORY page.
 ## Signal lamps
 - Green: running. Yellow: stopped or paused. Red: fault, with an intermittent siren.
 
@@ -82,7 +85,14 @@ The HOME screen shows both doors, both flue dampers, temperatures, the recipe gr
 = Graph and values
 - Recipe G1 / G2: target temperatures from the recipe. Group 1 / 2: measured temperatures.
 - The vertical lines on the graph separate the recipe steps. The full width is the whole recipe.
-- Elapsed Time: total time of the cycle. Step Elapsed Time: time in the current step.
+## Time panel
+While the furnace is running or paused, a time panel replaces the recipe selection (a table at the top right in the Classic theme).
+- Recipe: start time, elapsed and remaining time of the cycle.
+- Step (for example 2/5): start time, elapsed and remaining time of the current step.
+- Paused: appears after the first pause. Time of the last pause and total pause time. Yellow while paused.
+- Times only run while the furnace is heating. During a pause elapsed and remaining time wait, so the real end time can move.
+- A "~" before a time means it is estimated because the program was closed at that moment.
+- The panel is cleared when the furnace stops.
 - A (ampere) values: current drawn by each heating group.
 
 = Recipes
@@ -99,6 +109,13 @@ The HOME screen shows both doors, both flue dampers, temperatures, the recipe gr
 ! After choosing a recipe on HOME you must press SAVE. A recipe cannot be changed while the furnace is running or paused.
 - The saved recipe is remembered when the program is restarted.
 
+= History
+- The HISTORY page lists past cycles, newest first: date, start - end time, recipe, completed steps, run and pause time, highest temperatures and result.
+- Result: Completed (green) or Stopped early (yellow). The number next to the pause time is how many times the cycle was paused.
+- A cycle that ended the next day shows (+1) after the end time. An end time of "?" means the cycle ended while the program was closed.
+- Tap a row to open the trend of that cycle. Dashed lines are the recipe targets, solid lines are the measured temperatures. Orange vertical lines are pauses.
+- The history is kept in CalismaKayitlari.csv in the program folder and opens in Excel. Trends are kept for 5 years or up to 100 MB in total, then the oldest are deleted.
+
 = Alarms
 [alarms]
 - An active alarm is shown on the screen and listed on the ALARMS page. Previous alarms are kept with date and time.
@@ -106,8 +123,10 @@ The HOME screen shows both doors, both flue dampers, temperatures, the recipe gr
 ! First remove the cause, then press RESET.
 ! RESET also returns the recipe to step 0 and clears the elapsed time. A paused cycle cannot be continued after RESET.
 ## Common alarms
-- Emergency Stop is Active: release the emergency stop after making the area safe, then RESET.
-- Temperature Sensor Error: the two thermocouples of a group differ too much. Check the thermocouples and wiring.
+- Emergency Stop is Active: heating and doors stop at once. Make the area safe, release the emergency stop, press RESET, then START again.
+- Furnace overheated: the temperature went 50 °C above the highest value in the saved recipes and heating was cut. RESET is not accepted until the furnace cools down. Call service.
+- Safety fault is latched: a safety fault stopped the furnace. Fix the cause, then press RESET. The furnace does not start before RESET.
+- Temperature Sensor Error: the two thermocouples of a group differ too much. If this lasts 10 seconds the cycle stops. Check the thermocouples and wiring.
 - Heating element fault: phase currents of a group are unbalanced. Call an electrician.
 - Hydraulic pump inverter fault: check the pump inverter in the cabinet.
 - Door opening temperature limit: wait for the furnace to cool.
@@ -116,6 +135,11 @@ The HOME screen shows both doors, both flue dampers, temperatures, the recipe gr
 = Settings
 - Pump Speed (0 - 60 Hz): speed of the hydraulic door pump.
 - Theme: Classic or Modern. It cannot be changed while the furnace is running or paused.
+
+= Computer
+- The program starts by itself when Windows starts.
+- While the program is open the computer does not sleep and the screen does not lock.
+- If the program closes unexpectedly it opens again by itself.
 
 = Support
 SER-MAK Makine - www.sermakmakina.com.tr - info@srmmakina.com

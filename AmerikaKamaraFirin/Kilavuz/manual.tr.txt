@@ -44,7 +44,8 @@ Pişirme arabası kolayca girip çıkabilmeli, personelin kaçış alanı olmal�
 = Ekranlar
 [home]
 ANA SAYFA iki kapıyı, iki baca klapesini, sıcaklıkları, reçete grafiğini, süreleri ve grup akımlarını gösterir.
-- Menü: ANA SAYFA, ALARMLAR, REÇETELER ve AYARLAR. Modern temada AYARLAR sağ üstteki dişli butonudur.
+- Menü: ANA SAYFA, ALARMLAR, REÇETELER, KAYITLAR ve AYARLAR. Modern temada AYARLAR sağ üstteki dişli butonudur.
+- Tarih ve saat sağ üstte görünür. Kayıtlardaki saatler bu saate göredir.
 - Dil: üstten EN veya TR seçin. Program yeniden açılır.
 - Panoya bakarken soldaki kumandalar sol kapı ve klapeye, sağdakiler sağ tarafa aittir.
 
@@ -58,10 +59,12 @@ ANA SAYFA iki kapıyı, iki baca klapesini, sıcaklıkları, reçete grafiğini,
 ## Duraklatma ve devam
 - Duraklatmak için panodaki STOP butonuna bir kez basın. Süre ve adım korunur.
 - Devam için START'a basın. İki kapı kapalı olmalıdır.
+- Duraklama süresi ANA SAYFA'daki süre panosunda görünür ve pişirim bitene kadar toplanır.
 ## Pişirimi iptal etme
 - STOP butonunu yaklaşık 5 saniye basılı tutun. Ekranda geri sayım görünür. Pişirim başa döner.
 ## Pişirim sonu
 - Son adım bitince fırın durur ve "Reçete Tamamlandı." mesajı gelir.
+- Pişirim KAYITLAR sayfasına eklenir.
 ## İkaz lambaları
 - Yeşil: çalışıyor. Sarı: duruyor veya duraklatılmış. Kırmızı: arıza, aralıklı siren.
 
@@ -82,7 +85,14 @@ ANA SAYFA iki kapıyı, iki baca klapesini, sıcaklıkları, reçete grafiğini,
 = Grafik ve değerler
 - Reçete G1 / G2: reçetedeki hedef sıcaklıklar. Grup 1 / 2: ölçülen sıcaklıklar.
 - Grafikteki dikey çizgiler adımları ayırır. Toplam genişlik reçetenin tamamıdır.
-- Geçen Zaman: pişirimin toplam süresi. Adım Geçen Zaman: mevcut adımda geçen süre.
+## Süre panosu
+Fırın çalışırken veya duraklatılmışken reçete seçimi yerine süre panosu görünür (klasik temada sağ üstte tablo).
+- Reçete: pişirimin başlama saati, geçen ve kalan süresi.
+- Adım (örneğin 2/5): mevcut adımın başlama saati, geçen ve kalan süresi.
+- Duraklama: ilk duraklamadan sonra görünür. Son duraklamanın saati ve toplam duraklama süresi. Duraklarken sarı yanar.
+- Süreler yalnız fırın ısıtırken ilerler. Duraklamada geçen ve kalan süre bekler, bu yüzden gerçek bitiş saati kayabilir.
+- Saatin başındaki "~" işareti: o an program kapalı olduğu için saat tahminidir.
+- Fırın durunca pano sıfırlanır.
 - A (amper) değerleri: her ısıtma grubunun çektiği akım.
 
 = Reçeteler
@@ -99,6 +109,13 @@ ANA SAYFA iki kapıyı, iki baca klapesini, sıcaklıkları, reçete grafiğini,
 ! ANA SAYFA'da reçete seçtikten sonra KAYDET'e basmalısınız. Fırın çalışırken veya duraklatılmışken reçete değiştirilemez.
 - Kaydedilen reçete program yeniden açıldığında hatırlanır.
 
+= Kayıtlar
+- KAYITLAR sayfası geçmiş pişirimleri en yenisi üstte listeler: tarih, başlama - bitiş saati, reçete, tamamlanan adım, çalışma ve duraklama süresi, en yüksek sıcaklıklar ve sonuç.
+- Sonuç: Tamamlandı (yeşil) veya Yarıda kesildi (sarı). Duraklamanın yanındaki sayı kaç kez duraklatıldığını gösterir.
+- Ertesi gün biten pişirimde bitiş saatinin yanında (+1) yazar. Bitiş saati "?" ise pişirim program kapalıyken bitmiştir.
+- Bir satıra dokunun: o pişirimin trendi açılır. Kesikli çizgiler reçete hedefi, düz çizgiler ölçülen sıcaklıklardır. Turuncu dikey çizgiler duraklamalardır.
+- Kayıtlar program klasöründeki CalismaKayitlari.csv dosyasında tutulur ve Excel ile açılabilir. Trendler 5 yıl veya toplam 100 MB'a kadar saklanır, sonra en eskileri silinir.
+
 = Alarmlar
 [alarms]
 - Aktif alarm ekranda görünür ve ALARMLAR sayfasında listelenir. Geçmiş alarmlar tarih ve saatle saklanır.
@@ -106,8 +123,10 @@ ANA SAYFA iki kapıyı, iki baca klapesini, sıcaklıkları, reçete grafiğini,
 ! Önce arızanın sebebini giderin, sonra RESET'e basın.
 ! RESET reçeteyi 0. adıma döndürür ve geçen süreyi sıfırlar. RESET'ten sonra duraklatılmış pişirime devam edilemez.
 ## Sık görülen alarmlar
-- Acil Stop Aktif: alanı güvenli hale getirip acil stop butonunu serbest bırakın, sonra RESET.
-- Sıcaklık Sensörü Hatalı: gruptaki iki termokupl arasındaki fark çok büyük. Termokupl ve kablolarını kontrol edin.
+- Acil Stop Aktif: ısıtma ve kapılar hemen durur. Alanı güvenli hale getirip acil stop butonunu serbest bırakın, RESET'e basın, sonra START ile yeniden başlatın.
+- Fırın aşırı ısındı: sıcaklık kayıtlı reçetelerin en yüksek değerinin 50 °C üstüne çıktı ve ısıtma kesildi. Fırın soğumadan RESET kabul edilmez. Servisi arayın.
+- Güvenlik hatası kilitli: bir güvenlik hatası fırını durdurdu. Nedenini giderip RESET'e basın. RESET'e basılmadan fırın başlamaz.
+- Sıcaklık Sensörü Hatalı: gruptaki iki termokupl arasındaki fark çok büyük. 10 saniye sürerse pişirim durur. Termokupl ve kablolarını kontrol edin.
 - Rezistans Hatası: gruptaki faz akımları dengesiz. Elektrikçi çağırın.
 - Hidrolik Pompa Sürücü Hatası: panodaki pompa sürücüsünü kontrol edin.
 - Kapı açma sıcaklık sınırı: fırının soğumasını bekleyin.
@@ -116,6 +135,11 @@ ANA SAYFA iki kapıyı, iki baca klapesini, sıcaklıkları, reçete grafiğini,
 = Ayarlar
 - Pompa Hızı (0 - 60 Hz): hidrolik kapı pompasının hızı.
 - Tema: Klasik veya Modern. Fırın çalışırken veya duraklatılmışken değiştirilemez.
+
+= Bilgisayar
+- Program Windows açılınca kendiliğinden başlar.
+- Program açıkken bilgisayar uykuya geçmez ve ekran kilitlenmez.
+- Program beklenmedik şekilde kapanırsa kendini yeniden açar.
 
 = Destek
 SER-MAK Makine - www.sermakmakina.com.tr - info@srmmakina.com
