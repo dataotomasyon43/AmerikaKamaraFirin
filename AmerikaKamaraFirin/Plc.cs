@@ -393,6 +393,7 @@ namespace AmerikaKamaraFirin
             // Reçete sıfırlandıysa (zaman geri gittiyse)
             if (now < Globals.lastRecordedTime)
             {
+                Globals.SonCalismaVerisi = Globals.LiveDataList.ToList();
                 Globals.LiveDataList.Clear();
                 Globals.lastRecordedTime = 0;
                 try { File.Delete(Globals.LiveDataJsonPath); } catch { }

@@ -199,9 +199,9 @@ namespace AmerikaKamaraFirin.View
 
             }
 
-            SureTakip.TabloyuDoldur(this, Visibility.Hidden, (t, duraklamada) =>
-                t.Foreground = duraklamada ? System.Windows.Media.Brushes.Yellow
-                    : new SolidColorBrush(t.Name == "txtDuraklamaEtiket" ? Color.FromRgb(0xB4, 0xB4, 0xB4) : Color.FromRgb(0xFD, 0xFD, 0xFD)));
+            SureTakip.TabloyuDoldur(this, Visibility.Hidden, (o, duraklamada) =>
+                o.SetValue(TextBlock.ForegroundProperty, duraklamada ? System.Windows.Media.Brushes.Yellow
+                    : new SolidColorBrush(SureTakip.Ad(o) == "txtDuraklamaEtiket" ? Color.FromRgb(0xB4, 0xB4, 0xB4) : Color.FromRgb(0xFD, 0xFD, 0xFD))));
 
             if (Plc.r_solKapiAssada && Plc.r_solKapiKapali)
             {
@@ -317,6 +317,13 @@ namespace AmerikaKamaraFirin.View
             var last = Globals.LiveDataList.Last();
             double x = last.Time * xScale;
             if (x > trendGraph.Width) return;
+
+            // Yeni reçete başladıysa (süre geri gittiyse) önceki çalışmanın eğrisi silinir; yoksa sondan başa çizgi çekilir.
+            if (polylineLiveTemp1.Points.Count > 0 && x < polylineLiveTemp1.Points[^1].X - 0.5)
+            {
+                polylineLiveTemp1.Points.Clear();
+                polylineLiveTemp2.Points.Clear();
+            }
 
             double y1 = trendGraph.Height - (last.Tc1 * yScale);
             double y2 = trendGraph.Height - (last.Tc2 * yScale);

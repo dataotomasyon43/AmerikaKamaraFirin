@@ -12,6 +12,18 @@ namespace AmerikaKamaraFirin.View
         {
             InitializeComponent();
             TimerAction();
+
+            // Satıra dokununca o çalışmanın trendi açılır; parmakla kaydırma (10 px'ten fazla hareket) açmaz.
+            System.Windows.Point? basilan = null;
+            lstKayit.PreviewMouseLeftButtonDown += (_, e) => basilan = e.GetPosition(lstKayit);
+            lstKayit.PreviewMouseLeftButtonUp += (_, e) =>
+            {
+                if (basilan is not System.Windows.Point b) return;
+                basilan = null;
+                if ((e.GetPosition(lstKayit) - b).Length > 10) return;
+                if ((e.OriginalSource as System.Windows.FrameworkElement)?.DataContext is SureTakip.CalismaKaydi kayit)
+                    AmerikaKamaraFirin.View.TrendPenceresi.Ac(this, kayit);
+            };
         }
 
         public void TimerAction()

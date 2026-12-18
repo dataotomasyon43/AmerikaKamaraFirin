@@ -630,6 +630,24 @@ namespace AmerikaKamaraFirin {
             }
         }
         
+        public static string sure_toplam {
+            get {
+                return ResourceManager.GetString("sure_toplam", resourceCulture);
+            }
+        }
+        
+        public static string kayit_ipucu {
+            get {
+                return ResourceManager.GetString("kayit_ipucu", resourceCulture);
+            }
+        }
+        
+        public static string kayit_trendYok {
+            get {
+                return ResourceManager.GetString("kayit_trendYok", resourceCulture);
+            }
+        }
+        
         /// <summary>
         ///   General System Error! benzeri yerelleştirilmiş bir dize arar.
         /// </summary>

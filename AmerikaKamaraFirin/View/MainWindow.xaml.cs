@@ -21,7 +21,8 @@ namespace AmerikaKamaraFirin.View
     /// <summary>
     /// Interaction logic for MainWindow.xaml
     /// </summary>
-    public partial class MainWindow : Window
+    // INotifyPropertyChanged: alt menüde seçili sayfanın rengi (ActivePage bağlaması) sayfa değişince güncellensin.
+    public partial class MainWindow : Window, INotifyPropertyChanged
     {
         private string _activePage;
         private DispatcherTimer UItimer;

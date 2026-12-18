@@ -27,7 +27,7 @@
         </Style>
         <DataTemplate x:Key="Satir">
             <Grid>
-                <Grid.ColumnDefinitions><ColumnDefinition Width="110" /><ColumnDefinition Width="140" /><ColumnDefinition Width="*" /><ColumnDefinition Width="70" /><ColumnDefinition Width="100" /><ColumnDefinition Width="140" /><ColumnDefinition Width="110" /><ColumnDefinition Width="140" /></Grid.ColumnDefinitions>
+                <Grid.ColumnDefinitions><ColumnDefinition Width="112" /><ColumnDefinition Width="160" /><ColumnDefinition Width="*" /><ColumnDefinition Width="62" /><ColumnDefinition Width="82" /><ColumnDefinition Width="112" /><ColumnDefinition Width="112" /><ColumnDefinition Width="136" /></Grid.ColumnDefinitions>
                     <TextBlock Grid.Column="0" Margin="10,0,0,0" VerticalAlignment="Center" FontFamily="Consolas" FontSize="16" Foreground="White" Text="{Binding Tarih}" TextTrimming="CharacterEllipsis" />
                     <TextBlock Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Center" FontFamily="Consolas" FontSize="16" Foreground="White" Text="{Binding Saatler}" TextTrimming="CharacterEllipsis" />
                     <TextBlock Grid.Column="2" Margin="10,0,0,0" VerticalAlignment="Center" FontSize="16" Foreground="White" Text="{Binding Recete}" TextTrimming="CharacterEllipsis" />
@@ -58,10 +58,11 @@
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
         <TextBlock VerticalAlignment="Center" FontSize="22" FontWeight="Bold" Foreground="White" Text="{x:Static resx:Resources.kayit_baslik}" />
+        <TextBlock Margin="230,0,0,0" VerticalAlignment="Center" FontSize="14" Foreground="#FFB4B4B4" Text="{x:Static resx:Resources.kayit_ipucu}" />
         <TextBlock x:Name="txtAdet" HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="16" Foreground="#FFB4B4B4" />
         <Border Grid.Row="1" Background="#FF2D2D3D" CornerRadius="4,4,0,0">
             <Grid Margin="0,0,18,0">
-                <Grid.ColumnDefinitions><ColumnDefinition Width="110" /><ColumnDefinition Width="140" /><ColumnDefinition Width="*" /><ColumnDefinition Width="70" /><ColumnDefinition Width="100" /><ColumnDefinition Width="140" /><ColumnDefinition Width="110" /><ColumnDefinition Width="140" /></Grid.ColumnDefinitions>
+                <Grid.ColumnDefinitions><ColumnDefinition Width="112" /><ColumnDefinition Width="160" /><ColumnDefinition Width="*" /><ColumnDefinition Width="62" /><ColumnDefinition Width="82" /><ColumnDefinition Width="112" /><ColumnDefinition Width="112" /><ColumnDefinition Width="136" /></Grid.ColumnDefinitions>
                 <TextBlock Grid.Column="0" Margin="10,0,0,0" VerticalAlignment="Center" FontSize="14" FontWeight="Bold" Foreground="#FFB4B4B4" Text="{x:Static resx:Resources.kayit_tarih}" />
                 <TextBlock Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Center" FontSize="14" FontWeight="Bold" Foreground="#FFB4B4B4" Text="{x:Static resx:Resources.kayit_saat}" />
                 <TextBlock Grid.Column="2" Margin="10,0,0,0" VerticalAlignment="Center" FontSize="14" FontWeight="Bold" Foreground="#FFB4B4B4" Text="{x:Static resx:Resources.sure_recete}" />

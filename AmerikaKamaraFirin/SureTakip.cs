@@ -34,7 +34,22 @@ namespace AmerikaKamaraFirin
             public int MaxTc1 { get; set; }
             public int MaxTc2 { get; set; }
             public bool Tamamlandi { get; set; }
+            public Recete? ReceteKopya { get; set; }
+            public List<int> DuraklamaNoktalari { get; set; } = new();
         }
+
+        /// <summary>Bir çalışmanın trend dosyası (Kayitlar\yyyy-MM-dd_HHmmss.json).</summary>
+        public class TrendKaydi
+        {
+            public Recete? Recete { get; set; }
+            public List<LiveDataPoint> Noktalar { get; set; } = new();
+            public List<int> Duraklamalar { get; set; } = new();
+        }
+
+        /// <summary>Trend dosyaları: 5 yıldan eskiler ve toplam 100 MB'ı aşınca en eskiler silinir.</summary>
+        private const long TrendSiniriBayt = 100L * 1024 * 1024;
+        private static string TrendKlasoru => Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Kayitlar");
+        private static string TrendYolu(DateTime baslama) => Path.Combine(TrendKlasoru, baslama.ToString("yyyy-MM-dd_HHmmss") + ".json");
 
         /// <summary>Bu saniyeden kısa geçen süre, başlangıcın o an görüldüğü anlamına gelir.</summary>
         private const int KesinSinirSn = 5;
@@ -46,6 +61,8 @@ namespace AmerikaKamaraFirin
         private static Durum durum = Yukle();
         private static bool ilkTik = true;
         private static DateTime? adimBekleme;
+        private static bool durmusGoruldu;
+        private static int sonAdimGecen = -1;
         private static DateTime sonKayit;
 
         public static bool Durduruldu => !Plc.r_firinDurum && Plc.r_total_elapsed_time == 0;
@@ -63,6 +80,7 @@ namespace AmerikaKamaraFirin
 
             if (Durduruldu)
             {
+                durmusGoruldu = true;
                 if (durum.ReceteBaslama != null)
                 {
                     durum.Tamamlandi |= tamam;
@@ -87,16 +105,21 @@ namespace AmerikaKamaraFirin
                 if (durum.ReceteBaslama == null)
                 {
                     durum.ReceteBaslama = simdi.AddSeconds(-toplam);
-                    durum.ReceteTahmini = toplam > KesinSinirSn;
+                    // Fırının durmuş hali bu oturumda görüldüyse başlangıç anı kaçmamıştır.
+                    durum.ReceteTahmini = toplam > KesinSinirSn && !durmusGoruldu;
                     durum.ReceteAdi = Globals.seciliRecete?.Adi ?? "";
                     durum.AdimSayisi = Globals.seciliRecete?.Adimlar?.Count ?? 0;
+                    if (Globals.seciliRecete != null)
+                        durum.ReceteKopya = JsonSerializer.Deserialize<Recete>(JsonSerializer.Serialize(Globals.seciliRecete));
                     degisti = true;
                 }
 
                 if (adim != durum.Adim)
                 {
                     // Adım değişince PLC adım süresini ~2 sn sonra sıfırlar; sıfırlanınca kesin saat alınır.
-                    if (adimGecen <= KesinSinirSn)
+                    // Geçişi canlı izlerken adım süresi önceki okumadan küçüldüyse sayaç sıfırlanmıştır: kesin.
+                    bool sifirlandi = !ilkTik && sonAdimGecen >= 0 && adimGecen < sonAdimGecen;
+                    if (adimGecen <= KesinSinirSn || sifirlandi)
                     {
                         AdimBaslat(adim, simdi.AddSeconds(-adimGecen), false);
                         degisti = true;
@@ -120,6 +143,7 @@ namespace AmerikaKamaraFirin
                         durum.SonDuraklamaBaslama = simdi;
                         durum.DuraklamaTahmini = ilkTik;
                         durum.DuraklamaSayisi++;
+                        durum.DuraklamaNoktalari.Add(toplam);
                         degisti = true;
                     }
                 }
@@ -130,6 +154,7 @@ namespace AmerikaKamaraFirin
                     degisti = true;
                 }
 
+                sonAdimGecen = adimGecen;
                 durum.SonToplam = toplam;
                 durum.SonAdim = adim;
                 durum.MaxTc1 = Math.Max(durum.MaxTc1, Plc.r_Tc1);
@@ -161,11 +186,12 @@ namespace AmerikaKamaraFirin
         /// SureTablosu, DuraklamaSatiri, txtSureAdimEtiket, txtRecete*/txtAdim* (Baslama/Gecen/Kalan),
         /// txtDuraklamaEtiket/Baslama/Sure. renk(eleman, duraklamada): duraklama satırının rengini sayfa verir.
         /// </summary>
-        public static void TabloyuDoldur(FrameworkElement sayfa, Visibility gizli, Action<TextBlock, bool> renk)
+        public static void TabloyuDoldur(FrameworkElement sayfa, Visibility gizli, Action<DependencyObject, bool> renk)
         {
             void Yaz(string ad, string metin)
             {
                 if (sayfa.FindName(ad) is TextBlock t && t.Text != metin) t.Text = metin;
+                else if (sayfa.FindName(ad) is System.Windows.Documents.Run r && r.Text != metin) r.Text = metin;
             }
 
             var adimlar = Globals.seciliRecete?.Adimlar;
@@ -173,6 +199,7 @@ namespace AmerikaKamaraFirin
             bool receteVar = adimlar?.Count > 0;
             bool adimVar = receteVar && adim >= 0 && adim < adimlar!.Count;
 
+            Yaz("txtCalisanRecete", Globals.seciliRecete?.Adi ?? "");
             Yaz("txtSureAdimEtiket", receteVar ? $"{Resources.sure_adim} {adim + 1}/{adimlar!.Count}" : Resources.sure_adim);
 
             Yaz("txtReceteBaslama", Saat(durum.ReceteBaslama, durum.ReceteTahmini));
@@ -187,13 +214,22 @@ namespace AmerikaKamaraFirin
             Yaz("txtDuraklamaBaslama", Saat(durum.SonDuraklamaBaslama, durum.DuraklamaTahmini && durum.DuraklamaBaslama != null));
             Yaz("txtDuraklamaSure", Sure(DuraklamaToplamSn(DateTime.Now)));
             foreach (string ad in new[] { "txtDuraklamaEtiket", "txtDuraklamaBaslama", "txtDuraklamaSure" })
-                if (sayfa.FindName(ad) is TextBlock t) renk(t, Duraklamada);
+                if (sayfa.FindName(ad) is DependencyObject o) renk(o, Duraklamada);
 
             if (sayfa.FindName("SureTablosu") is UIElement tablo)
                 tablo.Visibility = Durduruldu ? gizli : Visibility.Visible;
             if (sayfa.FindName("DuraklamaSatiri") is UIElement satir)
                 satir.Visibility = !Durduruldu && durum.DuraklamaSayisi > 0 ? Visibility.Visible : Visibility.Collapsed;
         }
+
+        /// <summary>TextBlock ya da Run (metin içi parça) için tema renk anahtarı.</summary>
+        public static void RenkAnahtari(DependencyObject o, string anahtar)
+        {
+            if (o is FrameworkElement fe) fe.SetResourceReference(TextBlock.ForegroundProperty, anahtar);
+            else if (o is FrameworkContentElement fc) fc.SetResourceReference(TextBlock.ForegroundProperty, anahtar);
+        }
+
+        public static string Ad(DependencyObject o) => o is FrameworkElement fe ? fe.Name : (o as FrameworkContentElement)?.Name ?? "";
 
         private static string Saat(DateTime? t, bool tahmini) =>
             t is DateTime s ? (tahmini ? "~" : "") + s.ToString("HH:mm") : "--:--";
@@ -203,6 +239,12 @@ namespace AmerikaKamaraFirin
         {
             if (saniye < 0) saniye = 0;
             return $"{saniye / 3600:D2}:{saniye / 60 % 60:D2}:{saniye % 60:D2}";
+        }
+
+        private static string SaatDk(int saniye)
+        {
+            if (saniye < 0) saniye = 0;
+            return $"{saniye / 3600:D2}:{saniye / 60 % 60:D2}";
         }
 
         // ---- Çalışma kayıtları ----
@@ -237,10 +279,46 @@ namespace AmerikaKamaraFirin
             {
                 Globals.UpdateStatus($"CalismaKayitlari.csv: {ex.Message}", true);
             }
+            TrendYaz(baslama);
+        }
+
+        private static void TrendYaz(DateTime baslama)
+        {
+            try
+            {
+                // Çalışmanın noktaları: PLC döngüsü yeni çalışma başlarken listeyi silip SonCalismaVerisi'ne taşır.
+                var canli = Globals.LiveDataList.ToList();
+                var noktalar = canli.Count > 0 && canli[^1].Time >= durum.SonToplam - 120 ? canli : Globals.SonCalismaVerisi.ToList();
+                var kayit = new TrendKaydi { Recete = durum.ReceteKopya, Noktalar = noktalar, Duraklamalar = durum.DuraklamaNoktalari };
+                Directory.CreateDirectory(TrendKlasoru);
+                File.WriteAllText(TrendYolu(baslama), JsonSerializer.Serialize(kayit));
+                TrendTemizle();
+            }
+            catch { } // trend yazılamazsa kayıt satırı yine durur
+        }
+
+        private static void TrendTemizle()
+        {
+            var dosyalar = new DirectoryInfo(TrendKlasoru).GetFiles("*.json").OrderBy(f => f.Name).ToList(); // ad = başlama zamanı
+            long toplamBayt = dosyalar.Sum(f => f.Length);
+            DateTime sinir = DateTime.Now.AddYears(-5);
+            foreach (var f in dosyalar)
+            {
+                bool eski = DateTime.TryParseExact(Path.GetFileNameWithoutExtension(f.Name), "yyyy-MM-dd_HHmmss",
+                    System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, out var t) && t < sinir;
+                if (!eski && toplamBayt <= TrendSiniriBayt) break;
+                try { toplamBayt -= f.Length; f.Delete(); } catch { }
+            }
+        }
+
+        public static TrendKaydi? TrendOku(string yol)
+        {
+            try { return File.Exists(yol) ? JsonSerializer.Deserialize<TrendKaydi>(File.ReadAllText(yol)) : null; }
+            catch { return null; }
         }
 
         public sealed record CalismaKaydi(string Tarih, string Saatler, string Recete, string Adim,
-            string Calisma, string Duraklama, string MaxSicaklik, string Sonuc, bool Tamamlandi);
+            string Calisma, string Duraklama, string MaxSicaklik, string Sonuc, bool Tamamlandi, string TrendYolu);
 
         /// <summary>En yeni başta, en fazla 1000 çalışma.</summary>
         public static List<CalismaKaydi> KayitlariOku()
@@ -263,14 +341,15 @@ namespace AmerikaKamaraFirin
                 bool tamam = p[11] == "T";
                 liste.Add(new CalismaKaydi(
                     bas.ToString("dd.MM.yyyy"),
-                    $"{tahmin}{bas:HH:mm} - {(bitisVar ? (bit.Date != bas.Date ? bit.ToString("dd.MM HH:mm") : bit.ToString("HH:mm")) : "?")}",
+                    $"{tahmin}{bas:HH:mm} - {(bitisVar ? bit.ToString("HH:mm") + (bit.Date > bas.Date ? $" (+{(bit.Date - bas.Date).Days})" : "") : "?")}",
                     p[3],
                     $"{p[4]}/{p[5]}",
-                    Sure(calisma),
-                    durSayi > 0 ? $"{Sure(duraklama)} ({durSayi})" : "-",
+                    SaatDk(calisma),
+                    durSayi > 0 ? $"{SaatDk(duraklama)} ({durSayi})" : "-",
                     $"{p[9]} / {p[10]}",
                     tamam ? Resources.kayit_tamamlandi : Resources.kayit_kesildi,
-                    tamam));
+                    tamam,
+                    TrendYolu(bas)));
             }
             return liste;
         }

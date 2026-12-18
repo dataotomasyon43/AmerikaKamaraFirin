@@ -579,6 +579,15 @@
   <data name="kayit_adet" xml:space="preserve">
     <value>runs</value>
   </data>
+  <data name="sure_toplam" xml:space="preserve">
+    <value>Total</value>
+  </data>
+  <data name="kayit_ipucu" xml:space="preserve">
+    <value>Tap a row to see its trend</value>
+  </data>
+  <data name="kayit_trendYok" xml:space="preserve">
+    <value>No trend recorded for this run.</value>
+  </data>
   <data name="genel_sistem_hatasi" xml:space="preserve">
     <value>General System Error!</value>
   </data>

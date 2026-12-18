@@ -25,6 +25,12 @@ internal static class Program
     [STAThread]
     private static int Main(string[] args)
     {
+        if (args.Length > 0 && args[0] == "--canli")
+        {
+            Canli.Calistir(); // tools\demo.ps1: arayüzü uydurma verilerle canlı açar (PLC'ye bağlanmaz)
+            return 0;
+        }
+
         var outDir = Path.GetFullPath(args.Length > 0 ? args[0] : Path.Combine("docs", "screenshots"));
         try
         {
@@ -232,7 +238,7 @@ internal static class Demo
 
     private static string Ad(string tr, string en) => CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "tr" ? tr : en;
 
-    private static readonly Recete[] Recipes =
+    internal static readonly Recete[] Recipes =
     [
         R(Ad("Boya Kürü 240", "Paint Cure 240"), (180, 175, 40, 30, 30), (200, 195, 40, 35, 35), (220, 215, 60, 40, 40), (240, 235, 60, 40, 45), (200, 195, 40, 60, 60)),
         R(Ad("Kurutma 180-210", "Drying 180-210"), (180, 178, 30, 20, 20), (195, 190, 45, 25, 25), (210, 205, 60, 30, 30), (190, 188, 30, 50, 50)),

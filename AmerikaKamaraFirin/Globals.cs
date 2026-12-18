@@ -42,6 +42,8 @@ namespace AmerikaKamaraFirin
 
         public static List<LiveDataPoint> LiveDataList = new List<LiveDataPoint>();
         public static double lastRecordedTime = 0;
+        /// <summary>Yeni reçete başlayınca silinen önceki çalışmanın trendi (çalışma kaydına yazılmak için, SureTakip).</summary>
+        public static List<LiveDataPoint> SonCalismaVerisi = new List<LiveDataPoint>();
 
         public static string LiveDataJsonPath =>
             Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "LiveTempData.json");

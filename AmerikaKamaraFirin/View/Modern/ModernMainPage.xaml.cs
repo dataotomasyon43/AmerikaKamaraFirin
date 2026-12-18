@@ -98,9 +98,13 @@ namespace AmerikaKamaraFirin.View.Modern
             }
 
             // ---- Süreler ----
-            SureTakip.TabloyuDoldur(this, Visibility.Collapsed, (t, duraklamada) =>
-                t.SetResourceReference(TextBlock.ForegroundProperty,
-                    duraklamada ? "WarningColor" : t.Name == "txtDuraklamaEtiket" ? "SecondaryText" : "PrimaryText"));
+            SureTakip.TabloyuDoldur(this, Visibility.Collapsed, (o, duraklamada) =>
+                SureTakip.RenkAnahtari(o, duraklamada ? "WarningColor" : SureTakip.Ad(o) == "txtDuraklamaEtiket" ? "SecondaryText" : "PrimaryText"));
+            // Çalışırken reçete seçimi zaten kilitli: yerini süre panosu alır, reçete adı panonun başında yazar.
+            var secimGorunum = SureTakip.Durduruldu ? Visibility.Visible : Visibility.Collapsed;
+            txtReceteSec.Visibility = secimGorunum;
+            comboBox.Visibility = secimGorunum;
+            btnReceteSec.Visibility = secimGorunum;
 
             // ---- Akımlar ----
             lblG1Akim.Text = Plc.r_akim1Ort + " A";
@@ -437,6 +441,13 @@ namespace AmerikaKamaraFirin.View.Modern
             var last = Globals.LiveDataList.Last();
             double x = last.Time * xScale;
             if (x > trendGraph.Width) return;
+
+            // Yeni reçete başladıysa (süre geri gittiyse) önceki çalışmanın eğrisi silinir; yoksa sondan başa çizgi çekilir.
+            if (polylineLiveTemp1.Points.Count > 0 && x < polylineLiveTemp1.Points[^1].X - 0.5)
+            {
+                polylineLiveTemp1.Points.Clear();
+                polylineLiveTemp2.Points.Clear();
+            }
 
             polylineLiveTemp1.Points.Add(new Point(x, trendGraph.Height - (last.Tc1 * yScale)));
             polylineLiveTemp2.Points.Add(new Point(x, trendGraph.Height - (last.Tc2 * yScale)));
