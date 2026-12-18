@@ -41,6 +41,25 @@
                         MouseDown="Image_MouseDown"
                         Source="/View/images/logo.png"
                         Stretch="Fill" />
+                    <!--  Tarih ve saat (UItimerTick günceller)  -->
+                    <StackPanel
+                        Margin="0,0,100,0"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Center">
+                        <TextBlock
+                            x:Name="txtSaat"
+                            HorizontalAlignment="Right"
+                            FontFamily="Consolas"
+                            FontSize="22"
+                            FontWeight="Bold"
+                            Foreground="White"
+                            Text="00:00:00" />
+                        <TextBlock
+                            x:Name="txtTarih"
+                            HorizontalAlignment="Right"
+                            FontSize="13"
+                            Foreground="#FFD0D8E8" />
+                    </StackPanel>
                     <ComboBox
                         x:Name="cmbLanguage"
                         Width="80"

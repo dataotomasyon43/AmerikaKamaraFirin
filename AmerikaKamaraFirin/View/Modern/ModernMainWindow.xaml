@@ -37,6 +37,11 @@
                 </StackPanel>
                 <uc:DataLogo Height="62" HorizontalAlignment="Center" VerticalAlignment="Center" />
                 <StackPanel Margin="0,0,10,0" HorizontalAlignment="Right" VerticalAlignment="Center" Orientation="Horizontal">
+                    <!--  Tarih ve saat (UItimerTick günceller)  -->
+                    <StackPanel Margin="0,0,18,0" VerticalAlignment="Center">
+                        <TextBlock x:Name="txtSaat" HorizontalAlignment="Right" FontFamily="Consolas" FontSize="22" FontWeight="Bold" Foreground="{DynamicResource PrimaryText}" Text="00:00:00" />
+                        <TextBlock x:Name="txtTarih" HorizontalAlignment="Right" FontSize="13" Foreground="{DynamicResource SecondaryText}" />
+                    </StackPanel>
                     <Button x:Name="btnTema" Width="56" Height="56" Margin="0,0,12,0" Click="btnTema_Click" Style="{StaticResource CommandButtonStyle}">
                         <Path x:Name="temaSimge" Style="{StaticResource ButtonIconPathStyle}" />
                     </Button>

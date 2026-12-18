@@ -74,6 +74,9 @@ namespace AmerikaKamaraFirin.View.Modern
 
         private void UItimerTick(object? sender, EventArgs e)
         {
+            var simdi = DateTime.Now;
+            txtSaat.Text = simdi.ToString("HH:mm:ss");
+            txtTarih.Text = simdi.ToString("dd.MM.yyyy  dddd", System.Globalization.CultureInfo.CurrentUICulture);
             AlarmCubuguGuncelle();
 
             if (FirinKontrol.Tik())
