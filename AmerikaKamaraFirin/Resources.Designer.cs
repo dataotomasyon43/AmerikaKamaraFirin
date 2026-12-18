@@ -522,6 +522,42 @@ namespace AmerikaKamaraFirin {
             }
         }
         
+        public static string sure_baslama {
+            get {
+                return ResourceManager.GetString("sure_baslama", resourceCulture);
+            }
+        }
+        
+        public static string sure_gecen {
+            get {
+                return ResourceManager.GetString("sure_gecen", resourceCulture);
+            }
+        }
+        
+        public static string sure_kalan {
+            get {
+                return ResourceManager.GetString("sure_kalan", resourceCulture);
+            }
+        }
+        
+        public static string sure_recete {
+            get {
+                return ResourceManager.GetString("sure_recete", resourceCulture);
+            }
+        }
+        
+        public static string sure_adim {
+            get {
+                return ResourceManager.GetString("sure_adim", resourceCulture);
+            }
+        }
+        
+        public static string sure_duraklama {
+            get {
+                return ResourceManager.GetString("sure_duraklama", resourceCulture);
+            }
+        }
+        
         /// <summary>
         ///   General System Error! benzeri yerelleştirilmiş bir dize arar.
         /// </summary>

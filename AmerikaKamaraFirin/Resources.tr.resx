@@ -525,6 +525,24 @@
   <data name="hata_kilitli" xml:space="preserve">
     <value>Güvenlik hatası kilitli. Nedeni giderip RESET'e basın.</value>
   </data>
+  <data name="sure_baslama" xml:space="preserve">
+    <value>Başlama</value>
+  </data>
+  <data name="sure_gecen" xml:space="preserve">
+    <value>Geçen</value>
+  </data>
+  <data name="sure_kalan" xml:space="preserve">
+    <value>Kalan</value>
+  </data>
+  <data name="sure_recete" xml:space="preserve">
+    <value>Reçete</value>
+  </data>
+  <data name="sure_adim" xml:space="preserve">
+    <value>Adım</value>
+  </data>
+  <data name="sure_duraklama" xml:space="preserve">
+    <value>Duraklama</value>
+  </data>
   <data name="genel_sistem_hatasi" xml:space="preserve">
     <value>Genel Sistem Hatası!</value>
   </data>

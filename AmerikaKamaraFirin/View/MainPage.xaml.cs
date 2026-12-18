@@ -158,8 +158,6 @@ namespace AmerikaKamaraFirin.View
                 string statuMachine = AmerikaKamaraFirin.Resources.Machine_Statu + " " + AmerikaKamaraFirin.Resources.calisiyor + "(" + AmerikaKamaraFirin.Resources.adim + ":" + Plc.r_step + ")";
                 MachineStatu.Foreground = new SolidColorBrush(Color.FromArgb(255, 0, 255, 0));
                 string statuMachine2 = "";
-                ElapsedTime.Visibility = Visibility.Visible;
-                ElapsedTimeStep.Visibility = Visibility.Visible;
 
                 if (Globals.seciliRecete != null && Plc.r_step >= 0 && Plc.r_step < Globals.seciliRecete.Adimlar.Count)
                 {
@@ -190,8 +188,6 @@ namespace AmerikaKamaraFirin.View
                     MachineStatu.Content = AmerikaKamaraFirin.Resources.Machine_Statu + " " + AmerikaKamaraFirin.Resources.durduruldu;
                     MachineStatu.Foreground = new SolidColorBrush(Color.FromArgb(255, 255, 0, 0));
 
-                    ElapsedTime.Visibility = Visibility.Hidden;
-                    ElapsedTimeStep.Visibility = Visibility.Hidden;
                     comboBox.IsEnabled = true;
                     btnReceteSec.IsEnabled = true;
                 }
@@ -203,11 +199,7 @@ namespace AmerikaKamaraFirin.View
 
             }
 
-            TimeSpan elapsed = TimeSpan.FromSeconds(Plc.r_total_elapsed_time);
-            TimeSpan elapsedstep = TimeSpan.FromSeconds(Plc.r_elapsedTime);
-
-            ElapsedTime.Content = $"{AmerikaKamaraFirin.Resources.gecenZaman} : {elapsed.Hours:D2}:{elapsed.Minutes:D2}:{elapsed.Seconds:D2}";
-            ElapsedTimeStep.Content = $"{AmerikaKamaraFirin.Resources.recipegecenZaman} : {elapsedstep.Hours:D2}:{elapsedstep.Minutes:D2}:{elapsedstep.Seconds:D2}";
+            SureTakip.TabloyuDoldur(this, Visibility.Hidden);
 
             if (Plc.r_solKapiAssada && Plc.r_solKapiKapali)
             {

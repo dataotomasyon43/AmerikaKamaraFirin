@@ -525,6 +525,24 @@
   <data name="hata_kilitli" xml:space="preserve">
     <value>Safety fault is latched. Fix the cause, then press RESET.</value>
   </data>
+  <data name="sure_baslama" xml:space="preserve">
+    <value>Start</value>
+  </data>
+  <data name="sure_gecen" xml:space="preserve">
+    <value>Elapsed</value>
+  </data>
+  <data name="sure_kalan" xml:space="preserve">
+    <value>Remaining</value>
+  </data>
+  <data name="sure_recete" xml:space="preserve">
+    <value>Recipe</value>
+  </data>
+  <data name="sure_adim" xml:space="preserve">
+    <value>Step</value>
+  </data>
+  <data name="sure_duraklama" xml:space="preserve">
+    <value>Paused</value>
+  </data>
   <data name="genel_sistem_hatasi" xml:space="preserve">
     <value>General System Error!</value>
   </data>

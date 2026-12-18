@@ -339,15 +339,29 @@
                 <TextBlock x:Name="txtReceteSec" Margin="0,0,0,6" DockPanel.Dock="Bottom" FontSize="16" FontWeight="Bold" Foreground="{DynamicResource PrimaryText}" Text="{x:Static resx:Resources.recete_sec}" />
 
                 <StackPanel VerticalAlignment="Top">
-                    <Grid x:Name="ElapsedTime" Height="36" Visibility="Collapsed">
-                        <TextBlock VerticalAlignment="Center" FontSize="15" Foreground="{DynamicResource SecondaryText}" Text="{x:Static resx:Resources.gecenZaman}" />
-                        <TextBlock x:Name="txtGecenZaman" HorizontalAlignment="Right" VerticalAlignment="Center" FontFamily="Consolas" FontSize="22" FontWeight="Bold" Foreground="{DynamicResource PrimaryText}" Text="00:00:00" />
+                    <!--  Süre tablosu: başlama saati / geçen / kalan; duraklamada duraklama satırı (SureTakip)  -->
+                    <Grid x:Name="SureTablosu" Margin="0,0,0,4" Visibility="Collapsed">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="70" /><ColumnDefinition Width="46" /><ColumnDefinition Width="68" /><ColumnDefinition Width="68" /></Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions><RowDefinition Height="18" /><RowDefinition Height="26" /><RowDefinition Height="26" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+                        <TextBlock Grid.Row="0" Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Bottom" FontSize="12" Foreground="{DynamicResource SecondaryText}" Text="{x:Static resx:Resources.sure_baslama}" />
+                        <TextBlock Grid.Row="0" Grid.Column="2" HorizontalAlignment="Right" VerticalAlignment="Bottom" FontSize="12" Foreground="{DynamicResource SecondaryText}" Text="{x:Static resx:Resources.sure_gecen}" />
+                        <TextBlock Grid.Row="0" Grid.Column="3" HorizontalAlignment="Right" VerticalAlignment="Bottom" FontSize="12" Foreground="{DynamicResource SecondaryText}" Text="{x:Static resx:Resources.sure_kalan}" />
+                        <TextBlock Grid.Row="1" Grid.Column="0" VerticalAlignment="Center" FontSize="14" Foreground="{DynamicResource SecondaryText}" Text="{x:Static resx:Resources.sure_recete}" TextTrimming="CharacterEllipsis" />
+                        <TextBlock x:Name="txtReceteBaslama" Grid.Row="1" Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Center" FontFamily="Consolas" FontSize="15" FontWeight="Bold" Foreground="{DynamicResource PrimaryText}" Text="--:--" />
+                        <TextBlock x:Name="txtReceteGecen" Grid.Row="1" Grid.Column="2" HorizontalAlignment="Right" VerticalAlignment="Center" FontFamily="Consolas" FontSize="15" FontWeight="Bold" Foreground="{DynamicResource PrimaryText}" Text="00:00:00" />
+                        <TextBlock x:Name="txtReceteKalan" Grid.Row="1" Grid.Column="3" HorizontalAlignment="Right" VerticalAlignment="Center" FontFamily="Consolas" FontSize="15" FontWeight="Bold" Foreground="{DynamicResource PrimaryText}" Text="00:00:00" />
+                        <TextBlock x:Name="txtSureAdimEtiket" Grid.Row="2" Grid.Column="0" VerticalAlignment="Center" FontSize="14" Foreground="{DynamicResource SecondaryText}" Text="{x:Static resx:Resources.sure_adim}" TextTrimming="CharacterEllipsis" />
+                        <TextBlock x:Name="txtAdimBaslama" Grid.Row="2" Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Center" FontFamily="Consolas" FontSize="15" FontWeight="Bold" Foreground="{DynamicResource PrimaryText}" Text="--:--" />
+                        <TextBlock x:Name="txtAdimGecen" Grid.Row="2" Grid.Column="2" HorizontalAlignment="Right" VerticalAlignment="Center" FontFamily="Consolas" FontSize="15" FontWeight="Bold" Foreground="{DynamicResource PrimaryText}" Text="00:00:00" />
+                        <TextBlock x:Name="txtAdimKalan" Grid.Row="2" Grid.Column="3" HorizontalAlignment="Right" VerticalAlignment="Center" FontFamily="Consolas" FontSize="15" FontWeight="Bold" Foreground="{DynamicResource PrimaryText}" Text="00:00:00" />
+                        <Grid x:Name="DuraklamaSatiri" Grid.Row="3" Grid.ColumnSpan="4" Height="26" Visibility="Collapsed">
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="70" /><ColumnDefinition Width="46" /><ColumnDefinition Width="68" /><ColumnDefinition Width="68" /></Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" VerticalAlignment="Center" FontSize="14" Foreground="{DynamicResource WarningColor}" Text="{x:Static resx:Resources.sure_duraklama}" TextTrimming="CharacterEllipsis" />
+                            <TextBlock x:Name="txtDuraklamaBaslama" Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Center" FontFamily="Consolas" FontSize="15" FontWeight="Bold" Foreground="{DynamicResource WarningColor}" Text="--:--" />
+                            <TextBlock x:Name="txtDuraklamaSure" Grid.Column="2" HorizontalAlignment="Right" VerticalAlignment="Center" FontFamily="Consolas" FontSize="15" FontWeight="Bold" Foreground="{DynamicResource WarningColor}" Text="00:00:00" />
+                        </Grid>
                     </Grid>
-                    <Grid x:Name="ElapsedTimeStep" Height="36" Visibility="Collapsed">
-                        <TextBlock VerticalAlignment="Center" FontSize="15" Foreground="{DynamicResource SecondaryText}" Text="{x:Static resx:Resources.recipegecenZaman}" />
-                        <TextBlock x:Name="txtAdimGecenZaman" HorizontalAlignment="Right" VerticalAlignment="Center" FontFamily="Consolas" FontSize="22" FontWeight="Bold" Foreground="{DynamicResource PrimaryText}" Text="00:00:00" />
-                    </Grid>
-                    <UniformGrid Margin="0,4,0,0" Columns="2">
+                    <UniformGrid x:Name="AkimSatiri" Margin="0,4,0,0" Columns="2">
                         <Border Height="36" Margin="0,0,5,0" Padding="10,0" Background="{DynamicResource AppBackground}" CornerRadius="6">
                             <DockPanel>
                                 <TextBlock VerticalAlignment="Center" FontSize="14" Foreground="{DynamicResource SecondaryText}" Text="{x:Static resx:Resources.G1degeri}" />

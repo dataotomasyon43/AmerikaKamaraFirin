@@ -98,11 +98,9 @@ namespace AmerikaKamaraFirin.View.Modern
             }
 
             // ---- Süreler ----
-            Visibility sureGorunum = durduruldu ? Visibility.Collapsed : Visibility.Visible;
-            ElapsedTime.Visibility = sureGorunum;
-            ElapsedTimeStep.Visibility = sureGorunum;
-            txtGecenZaman.Text = SureYaz(Plc.r_total_elapsed_time);
-            txtAdimGecenZaman.Text = SureYaz(Plc.r_elapsedTime);
+            SureTakip.TabloyuDoldur(this, Visibility.Collapsed);
+            // Duraklamada ısıtma kapalı (akım 0); akım satırının yerini duraklama satırı alır.
+            AkimSatiri.Visibility = SureTakip.Duraklamada ? Visibility.Collapsed : Visibility.Visible;
 
             // ---- Akımlar ----
             lblG1Akim.Text = Plc.r_akim1Ort + " A";

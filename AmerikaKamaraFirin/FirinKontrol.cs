@@ -29,6 +29,7 @@ namespace AmerikaKamaraFirin
             bool receteBitti = AyarSenkronVeReceteBitti();
             AktifReceteTazele();
             AdimYukle();
+            SureTakip.Guncelle();
             return receteBitti;
         }
 

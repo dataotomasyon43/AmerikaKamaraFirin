@@ -352,31 +352,28 @@
                     <RowDefinition Height="50" />
                     <RowDefinition Height="70" />
                 </Grid.RowDefinitions>
-                <Label
-                    x:Name="ElapsedTime"
-                    Grid.Row="0"
-                    Height="35"
-                    HorizontalAlignment="Right"
-                    VerticalAlignment="Top"
-                    Background="{x:Null}"
-                    BorderBrush="{x:Null}"
-                    Content="{x:Static resx:Resources.gecenZaman}"
-                    FontSize="18"
-                    FontWeight="Bold"
-                    Foreground="#FFFDFDFD" />
-                <Label
-                    x:Name="ElapsedTimeStep"
-                    Grid.Row="0"
-                    Height="35"
-                    Margin="0,31,0,0"
-                    HorizontalAlignment="Right"
-                    VerticalAlignment="Top"
-                    Background="{x:Null}"
-                    BorderBrush="{x:Null}"
-                    Content="{x:Static resx:Resources.recipegecenZaman}"
-                    FontSize="18"
-                    FontWeight="Bold"
-                    Foreground="#FFFDFDFD" />
+                <!--  Süre tablosu: başlama saati / geçen / kalan; duraklamada duraklama satırı (SureTakip)  -->
+                <Grid x:Name="SureTablosu" Grid.Row="0" Margin="0,2,6,0" HorizontalAlignment="Right" VerticalAlignment="Top" Visibility="Hidden">
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="92" /><ColumnDefinition Width="58" /><ColumnDefinition Width="84" /><ColumnDefinition Width="84" /></Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions><RowDefinition Height="18" /><RowDefinition Height="24" /><RowDefinition Height="24" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+                    <TextBlock Grid.Row="0" Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Bottom" FontSize="12" Foreground="#FFB4B4B4" Text="{x:Static resx:Resources.sure_baslama}" />
+                    <TextBlock Grid.Row="0" Grid.Column="2" HorizontalAlignment="Right" VerticalAlignment="Bottom" FontSize="12" Foreground="#FFB4B4B4" Text="{x:Static resx:Resources.sure_gecen}" />
+                    <TextBlock Grid.Row="0" Grid.Column="3" HorizontalAlignment="Right" VerticalAlignment="Bottom" FontSize="12" Foreground="#FFB4B4B4" Text="{x:Static resx:Resources.sure_kalan}" />
+                    <TextBlock Grid.Row="1" Grid.Column="0" VerticalAlignment="Center" FontSize="15" FontWeight="Bold" Foreground="#FFB4B4B4" Text="{x:Static resx:Resources.sure_recete}" TextTrimming="CharacterEllipsis" />
+                    <TextBlock x:Name="txtReceteBaslama" Grid.Row="1" Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Center" FontFamily="Consolas" FontSize="16" FontWeight="Bold" Foreground="#FFFDFDFD" Text="--:--" />
+                    <TextBlock x:Name="txtReceteGecen" Grid.Row="1" Grid.Column="2" HorizontalAlignment="Right" VerticalAlignment="Center" FontFamily="Consolas" FontSize="16" FontWeight="Bold" Foreground="#FFFDFDFD" Text="00:00:00" />
+                    <TextBlock x:Name="txtReceteKalan" Grid.Row="1" Grid.Column="3" HorizontalAlignment="Right" VerticalAlignment="Center" FontFamily="Consolas" FontSize="16" FontWeight="Bold" Foreground="#FFFDFDFD" Text="00:00:00" />
+                    <TextBlock x:Name="txtSureAdimEtiket" Grid.Row="2" Grid.Column="0" VerticalAlignment="Center" FontSize="15" FontWeight="Bold" Foreground="#FFB4B4B4" Text="{x:Static resx:Resources.sure_adim}" TextTrimming="CharacterEllipsis" />
+                    <TextBlock x:Name="txtAdimBaslama" Grid.Row="2" Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Center" FontFamily="Consolas" FontSize="16" FontWeight="Bold" Foreground="#FFFDFDFD" Text="--:--" />
+                    <TextBlock x:Name="txtAdimGecen" Grid.Row="2" Grid.Column="2" HorizontalAlignment="Right" VerticalAlignment="Center" FontFamily="Consolas" FontSize="16" FontWeight="Bold" Foreground="#FFFDFDFD" Text="00:00:00" />
+                    <TextBlock x:Name="txtAdimKalan" Grid.Row="2" Grid.Column="3" HorizontalAlignment="Right" VerticalAlignment="Center" FontFamily="Consolas" FontSize="16" FontWeight="Bold" Foreground="#FFFDFDFD" Text="00:00:00" />
+                    <Grid x:Name="DuraklamaSatiri" Grid.Row="3" Grid.ColumnSpan="4" Height="24" Visibility="Collapsed">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="92" /><ColumnDefinition Width="58" /><ColumnDefinition Width="84" /><ColumnDefinition Width="84" /></Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0" VerticalAlignment="Center" FontSize="15" FontWeight="Bold" Foreground="#FFFFFF00" Text="{x:Static resx:Resources.sure_duraklama}" TextTrimming="CharacterEllipsis" />
+                        <TextBlock x:Name="txtDuraklamaBaslama" Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Center" FontFamily="Consolas" FontSize="16" FontWeight="Bold" Foreground="#FFFFFF00" Text="--:--" />
+                        <TextBlock x:Name="txtDuraklamaSure" Grid.Column="2" HorizontalAlignment="Right" VerticalAlignment="Center" FontFamily="Consolas" FontSize="16" FontWeight="Bold" Foreground="#FFFFFF00" Text="00:00:00" />
+                    </Grid>
+                </Grid>
 
                 <Label
                     x:Name="lblReceteSec"
